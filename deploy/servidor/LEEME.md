@@ -22,14 +22,14 @@ Si el dominio está en Cloudflare, deja la nube en gris (solo DNS) mientras se s
 ## Instalar la página
 
 ```bash
-git clone git@github.com:mmrobeerto-ops/creador-web.git
-cd creador-web
+git clone https://github.com/mmrobeerto-ops/sitios-clientes.git /root/creador-web
+cd /root/creador-web
 sudo ADMIN_USER=martin bash deploy/servidor/instalar-sitio.sh  bigs  bigslawn.com  tu@correo.com  8101
-sudo bash deploy/servidor/cargar-bigs.sh  bigs
+git clone https://github.com/mmrobeerto-ops/bigs-lawn-.git /root/bigs-lawn && sudo bash /root/bigs-lawn/cargar.sh  bigs
 ```
 
 El primer comando deja la página corriendo, con HTTPS si el DNS ya apunta, y al final te muestra la
-contraseña del panel. Guárdala. El segundo carga todo lo de BIG'S (servicios, fotos, videos,
+contraseña del panel. Guárdala. El segundo (desde el repo del cliente) carga todo lo de BIG'S (servicios, fotos, videos,
 reseñas, logo y el español).
 
 Si el DNS todavía no estaba listo, cuando ya apunte vuelve a correr el primer comando y se activa el
