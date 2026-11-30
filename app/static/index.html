@@ -192,7 +192,8 @@ function renderStatic() {
   $("#about-values").innerHTML = (s.about_values.length ? s.about_values : s.trust_badges).map(v => `<div class="value">${esc(v)}</div>`).join("");
   // faq + zonas
   $("#faq-list").innerHTML = site.faqs.map(f => `<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join("");
-  $("#ziplist").innerHTML = s.zip_codes.map(z => `<span>${esc(z)}</span>`).join("");
+  // con muchos ZIP la lista estorba: basta el buscador y las ciudades
+  $("#ziplist").innerHTML = s.zip_codes.length > 24 ? "" : s.zip_codes.map(z => `<span>${esc(z)}</span>`).join("");
   $("#area-cities").innerHTML = s.area_cities.map(c => `<span>${esc(c)}</span>`).join("");
 
   // selects del cotizador
