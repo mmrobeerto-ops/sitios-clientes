@@ -5,6 +5,10 @@ Una fila por página web. Sin contraseñas aquí: esas van en el gestor de contr
 | Cliente | Carpeta | Dominio | Servidor | Puerto | Estado |
 |---|---|---|---|---|---|
 | BIG'S Lawn Service LLC (Salem, OR) | `clientes/bigs-lawn-service` | bigslawn.com (GoDaddy) | DigitalOcean SFO2 "Bigs-pro" · 167.99.160.90 | 8101 | Activo |
+| DiDi Aliado Tijuana · Aliado Zona Este | repo `mmrobeerto-ops/didialiado` (carpeta `docs/`, estática) | didialiadotijuana.com (GoDaddy) | DigitalOcean SFO2 "Bigs-pro" · 167.99.160.90 | — (nginx directo) | Instalando |
+
+## Página estática (solo HTML, de otro repo)
+`bash deploy/servidor/instalar-estatico.sh <slug> <dominio> <repo_url> [carpeta]`. Se actualiza con `git -C /opt/sitios/<slug> pull`.
 
 ## Cliente nuevo, paso a paso
 1. Copia `clientes/bigs-lawn-service` a `clientes/<nombre>` y cambia los datos en su `setup_*.py` y `PERFIL.md`.
