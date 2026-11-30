@@ -126,6 +126,14 @@ EOF
   sed -i "s/__DOMINIO__/$DOMINIO/g; s/__SLUG__/$SLUG/g; s/__PUERTO__/$PUERTO/g" "$CONF"
   ln -sf "$CONF" "/etc/nginx/sites-enabled/sitio-$SLUG.conf"
 fi
+echo "==> Cabeceras de seguridad (HSTS, CSP, anti-clickjacking, nosniff, referrer) y ocultar versión de nginx"
+SEG="/etc/nginx/conf.d/sitios-seguridad.conf"
+cp "$SRC/deploy/servidor/nginx-seguridad.conf" "$SEG"
+grep -qsE '^[[:space:]]*server_tokens[[:space:]]+off' /etc/nginx/nginx.conf || echo 'server_tokens off;' >> "$SEG"
+if ! nginx -t 2>/dev/null; then
+  echo "   OJO: nginx no aceptó las cabeceras; se quitan para no tumbar la página."
+  rm -f "$SEG"
+fi
 nginx -t
 systemctl reload nginx
 

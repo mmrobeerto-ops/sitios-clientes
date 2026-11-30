@@ -45,6 +45,9 @@ La app está en `/opt/sitios/bigs`. Los datos (cotizaciones, reservas, fotos) es
 `/var/backups/sitios/bigs` que guarda 14 días. La contraseña y las llaves están en
 `/etc/sitios/bigs.env`, que solo root puede leer.
 
+Las cabeceras de seguridad (HSTS, CSP, anti-clickjacking, nosniff, referrer) están en
+`/etc/nginx/conf.d/sitios-seguridad.conf` y aplican a todas las páginas del servidor.
+
 Comandos útiles:
 
 ```bash
