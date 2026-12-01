@@ -18,9 +18,9 @@ LINEA = re.compile(r'(?P<ip>\S+) \S+ \S+ \[(?P<t>[^\]]+)\] "(?P<m>\S+) (?P<path>
                    r'(?P<st>\d{3}) \S+ "(?P<ref>[^"]*)" "(?P<ua>[^"]*)"')
 ROBOT = re.compile(r'bot|crawl|spider|slurp|curl|wget|python|go-http|java|okhttp|scan|httpclient|'
                    r'headless|lighthouse|facebookexternalhit|whatsapp|preview|monitor|uptime|zgrab|'
-                   r'masscan|nmap|nikto|sqlmap|^-?$', re.I)
+                   r'masscan|nmap|nikto|sqlmap|let.?s ?encrypt|acme|certbot|censys|expanse|shodan|^-?$', re.I)
 ESTATICO = re.compile(r'\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|mp4|webm|map|txt|xml|json)$', re.I)
-SOSPECHOSO = re.compile(r'(\.env|\.git|wp-|xmlrpc|phpmyadmin|\.php|config|backup|\.sql|/admin)', re.I)
+SOSPECHOSO = re.compile(r'(/\.well-known/|\.env|\.git|wp-|xmlrpc|phpmyadmin|\.php|config|backup|\.sql|/admin)', re.I)
 
 
 def lineas(slug):
@@ -79,6 +79,7 @@ def main():
     vistas = Counter()                  # día -> páginas vistas
     disp, orig, paginas = Counter(), Counter(), Counter()
     vistos, robots, ataques = set(), 0, 0
+    confirmados = set()               # quienes pidieron /v.gif (solo un navegador con JavaScript lo hace)
     propios = dominios_propios(slug)
 
     for ln in lineas(slug):
@@ -92,6 +93,10 @@ def main():
         if t < desde:
             continue
         path, ua, st = m["path"], m["ua"], m["st"]
+        if path.startswith("/v.gif"):
+            if not ROBOT.search(ua):
+                confirmados.add((m["ip"], ua))
+            continue
         if SOSPECHOSO.search(path):
             ataques += 1
             continue
@@ -118,7 +123,12 @@ def main():
     if not vistos:
         print("  Todavía no hay visitas de personas en este periodo.")
     else:
-        print(f"  Personas distintas: {len(vistos)}   ·   Páginas vistas: {sum(vistas.values())}")
+        if confirmados:
+            print(f"  Personas confirmadas (navegador real): {len(confirmados)}")
+            print(f"  Visitantes sin confirmar (pueden incluir robots disfrazados): {len(vistos)}")
+        else:
+            print(f"  Visitantes: {len(vistos)}   ·   Páginas vistas: {sum(vistas.values())}")
+            print("  OJO: sin el contador de la página no se puede separar a personas de robots disfrazados.")
         print("\n  Por día (personas · páginas vistas):")
         for d in sorted(por_dia):
             barra = "█" * min(len(por_dia[d]), 40)

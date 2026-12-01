@@ -43,6 +43,7 @@ server {
     access_log /var/log/nginx/access.log;      # el vigilante de TZANIX lee este
     access_log /var/log/nginx/sitio-$SLUG.access.log;
 
+    location = /v.gif { return 204; }          # contador de visitas de la página (visitas.py)
     location / { try_files \$uri \$uri/ =404; }
     location ~ /\. { deny all; }               # nunca servir .git, .env, etc.
 }
