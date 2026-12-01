@@ -7,6 +7,9 @@ Una fila por página web. Sin contraseñas aquí: esas van en el gestor de contr
 | BIG'S Lawn Service LLC (Salem, OR) | repo `mmrobeerto-ops/bigs-lawn-` | bigslawn.com (GoDaddy) | DigitalOcean SFO2 "sitios-sfo" · 167.99.160.90 | 8101 | Activo |
 | DiDi Aliado Tijuana · Aliado Zona Este | repo `mmrobeerto-ops/didialiado` (carpeta `docs/`, estática) | didialiadotijuana.com (GoDaddy) | DigitalOcean SFO2 "sitios-sfo" · 167.99.160.90 | — (nginx directo) | Activo |
 
+## Ver visitas de una página
+`python3 /root/sitios-clientes/deploy/servidor/visitas.py <slug> [días]` — personas reales por día, origen y dispositivo (sin robots ni ataques).
+
 ## Página estática (solo HTML, de otro repo)
 `bash deploy/servidor/instalar-estatico.sh <slug> <dominio> <repo_url> [carpeta]`. Se actualiza con `git -C /opt/sitios/<slug> pull`.
 
