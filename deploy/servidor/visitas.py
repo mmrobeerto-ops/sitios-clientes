@@ -8,6 +8,10 @@ Uso en el servidor:
 
 Lee /var/log/nginx/sitio-<SLUG>.access.log (y sus copias rotadas .1, .2.gz, ...).
 Solo lee: no cambia nada. No guarda ni muestra IPs completas.
+
+Tus propias visitas no se cuentan si pones tus IPs (una por línea, o el inicio, ej. 200.68.162.)
+en /etc/sitios/ips-propias.txt. Para agregar la IP desde la que estás conectado ahora:
+    echo "${SSH_CLIENT%% *}" >> /etc/sitios/ips-propias.txt
 """
 import glob, gzip, re, sys
 from collections import Counter, defaultdict
@@ -46,6 +50,13 @@ def dominios_propios(slug):
     return doms
 
 
+def ips_propias():
+    try:
+        return tuple(l.split("#")[0].strip() for l in open("/etc/sitios/ips-propias.txt") if l.split("#")[0].strip())
+    except OSError:
+        return ()
+
+
 def dispositivo(ua):
     u = ua.lower()
     if "ipad" in u or "tablet" in u:
@@ -81,6 +92,7 @@ def main():
     vistos, robots, ataques = set(), 0, 0
     confirmados = set()               # quienes pidieron /v.gif (solo un navegador con JavaScript lo hace)
     propios = dominios_propios(slug)
+    mias, propias_n = ips_propias(), 0
 
     for ln in lineas(slug):
         m = LINEA.match(ln)
@@ -93,6 +105,9 @@ def main():
         if t < desde:
             continue
         path, ua, st = m["path"], m["ua"], m["st"]
+        if mias and m["ip"].startswith(mias):
+            propias_n += 1
+            continue
         if path.startswith("/v.gif"):
             if not ROBOT.search(ua):
                 confirmados.add((m["ip"], ua))
@@ -143,7 +158,7 @@ def main():
             print("\n  Páginas más vistas:")
             for p, n in paginas.most_common(5):
                 print(f"   {n:>4}  {p}")
-    print(f"\n  (No se cuentan: {robots} visitas de robots y {ataques} intentos sospechosos)")
+    print(f"\n  (No se cuentan: {robots} visitas de robots, {ataques} intentos sospechosos y {propias_n} tuyas)")
     print("=" * 60)
 
 
