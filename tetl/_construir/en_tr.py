@@ -379,4 +379,11 @@ EN = {
 'es un equipo de Tijuana que construye sus propias herramientas, para que tu negocio no dependa de nadie más.': "is a Tijuana team that builds its own tools, so your business doesn't depend on anyone else.",
 'estar en medio': 'being in between',
 'piedra': 'stone',
+"Sin hosting compartido": "No shared hosting",
+"Servidor propio": "Own server",
+"HTTPS · respaldos": "HTTPS · backups",
+"Diagrama: cada visita pasa por TZANIX antes de llegar a nuestro servidor y a tu sitio; los ataques se bloquean en TZANIX": "Diagram: every visit passes through TZANIX before reaching our server and your site; attacks are blocked at TZANIX",
+"Diagrama: cada visita pasa por TZANIX antes de llegar a nuestro servidor y a tu sitio": "Diagram: every visit passes through TZANIX before reaching our server and your site",
+"Motor de detección, código abierto": "Detection engine, open source",
+"La construimos a la medida y la conectamos a TZANIX.": "We build it custom and connect it to TZANIX.",
 }
