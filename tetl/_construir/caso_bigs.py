@@ -22,7 +22,7 @@ css = build_case.css.replace('</style>', '''
 body = '''
 <main id="top">
 <header class="wrap c-head">
-  <span class="label rv"><a href="../index.html#trabajo">Trabajo</a> / Estudio de caso</span>
+  <span class="label rv"><a href="../index.html#trabajo">Trabajo</a> / Proyecto</span>
   <h1 class="rv">Big's Lawn Service</h1>
   <p class="lead rv">Un sitio bilingüe que da precio al instante y convierte visitas en reservas para un negocio de jardinería en Oregon.</p>
   <div class="c-meta rv">
@@ -133,7 +133,7 @@ js = '''<script>
 </script>
 '''
 
-html = head("Big's Lawn Service · Estudio de caso · Tetl Digital",
+html = head("Big's Lawn Service · Proyecto · Tetl Digital",
             "Cómo Tetl hizo el sitio bilingüe con estimador de precio y reserva en línea de Big's Lawn Service en Salem, Oregon.",
             R, css) + nav(R, False) + body + footer(R, False) + js + "</body>\n</html>\n"
 open(B + 'casos/bigs-lawn-service.html', 'w').write(html)

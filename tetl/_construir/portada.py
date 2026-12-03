@@ -188,11 +188,11 @@ css = '''<style>
   .price+.price{border-top:1px solid var(--line)}
 }
 
-/* ===== Portada clara (orden tipo estudio) ===== */
+/* ===== Portada clara ===== */
 .home .dark{--bg:#0E0F11;--surface:#1C1E22;--soft:#1C1E22;--ink:#F4F4F2;--ink-2:#8E929B;--ink-3:#5C606A;--line:#2A2D33;--copper-2:#E06D3B;background:#0E0F11;color:#F4F4F2}
 body.home .nav{background:rgba(229,229,224,.86)}
 .hero2{padding:clamp(56px,9vw,140px) 0 clamp(32px,4vw,56px)}
-.hero2 h1{max-width:14ch;font-size:clamp(44px,7.4vw,120px)}
+.hero2 h1{max-width:17ch;font-size:clamp(44px,7.4vw,120px)}
 .reel2-box{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#ECEAE4}
 .reel2-box video{width:100%;height:100%;object-fit:cover;display:block}
 .reel2-full{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(14,15,17,.72);color:#F4F4F2;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s}
@@ -290,7 +290,7 @@ body = f'''
 
 <section class="hero2">
   <div class="wrap">
-    <h1 class="rv">Tetl es un estudio de páginas web e IA.</h1>
+    <h1 class="rv">Tetl Digital: páginas web e IA que le traen clientes a tu negocio.</h1>
   </div>
 </section>
 
@@ -316,12 +316,12 @@ body = f'''
   <div class="wrap">
     <span class="label rv">Servicios</span>
     <div class="acc big rv" data-acc>
-      <details open><summary>Sitios web <span class="chev"></span></summary><div class="body">Páginas y tiendas en línea a la medida, pensadas primero para el celular, que abren al instante y llevan al cliente directo a contactarte.<ul><li>Sitios corporativos</li><li>Tiendas en línea</li><li>UI/UX</li><li>Migraciones</li></ul><img class="obj3d" src="img/objetos/web.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Agentes de IA <span class="chev"></span></summary><div class="body">Asistentes que atienden a tus clientes por WhatsApp día y noche, responden dudas, registran prospectos y pasan a una persona cuando hace falta.<ul><li>Atención 24/7</li><li>Seguimiento de ventas</li><li>WhatsApp</li></ul><img class="obj3d" src="img/objetos/ia.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Campañas con IA <span class="chev"></span></summary><div class="body">Estrategia, anuncios y análisis apoyados en IA para llegar a la gente correcta y saber qué funciona.<ul><li>Estrategia</li><li>Segmentación</li><li>Creación de anuncios</li><li>Análisis de resultados</li></ul><img class="obj3d" src="img/objetos/campanas.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Automatización y paneles <span class="chev"></span></summary><div class="body">Paneles, cuentas de usuario y lectores de reportes para que tu equipo deje de trabajar con mensajes sueltos y hojas de cálculo.<ul><li>Paneles internos</li><li>Reportes automáticos</li><li>Integraciones</li></ul><img class="obj3d" src="img/objetos/automatizacion.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Servidores y seguridad <span class="chev"></span></summary><div class="body">Tu sitio corre en nuestros servidores con aether-core, o cuidamos el que ya tienes: monitoreo de TZANIX 24/7, actualizaciones, respaldos y HTTPS.<ul><li>Renta de servidores</li><li>Mantenimiento</li><li>Seguridad 24/7</li><li>Respaldos</li></ul><img class="obj3d" src="img/objetos/servidores.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Diseño y marca <span class="chev"></span></summary><div class="body">Te ayudamos con la imagen: logo, colores, piezas para redes y todo lo que tu marca necesita para verse profesional.<ul><li>Identidad visual</li><li>Piezas para redes</li><li>Presentaciones</li></ul><img class="obj3d" src="img/objetos/marca.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details open><summary>Página web <span class="chev"></span></summary><div class="body">Tu negocio en línea, pensado primero para el celular: abre al instante y lleva al cliente directo a escribirte o llamarte.<ul><li>Diseño para celular</li><li>Botón de WhatsApp</li><li>Formulario de cotización</li><li>Bilingüe</li></ul><img class="obj3d" src="img/objetos/web.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Administración y cambios <span class="chev"></span></summary><div class="body">Tu página siempre funcionando: la revisamos, la actualizamos y hacemos los cambios que nos pidas por WhatsApp, para que nunca se caiga.<ul><li>Monitoreo</li><li>Actualizaciones</li><li>Cambios por WhatsApp</li><li>Respaldos</li></ul><img class="obj3d" src="img/objetos/marca.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Alojamiento con TZANIX <span class="chev"></span></summary><div class="body">Tu página vive en nuestros propios servidores, no en un hosting compartido. TZANIX la vigila las 24 horas y frena los ataques antes de que lleguen.<ul><li>Servidores propios</li><li>Protección 24/7</li><li>HTTPS</li><li>Dominio</li></ul><img class="obj3d" src="img/objetos/servidores.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Manejo de publicidad <span class="chev"></span></summary><div class="body">Creamos y manejamos tus anuncios en Meta y Google para llegar a la gente correcta, y te decimos qué está funcionando.<ul><li>Facebook e Instagram</li><li>Google</li><li>Creación de anuncios</li><li>Reporte de resultados</li></ul><img class="obj3d" src="img/objetos/campanas.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Agente de IA <span class="chev"></span></summary><div class="body">Atiende a tus clientes por WhatsApp día y noche: responde dudas, aparta citas, registra prospectos y te pasa la plática cuando hace falta una persona.<ul><li>Atención 24/7</li><li>WhatsApp</li><li>Registro de prospectos</li><li>Pasa a una persona</li></ul><img class="obj3d" src="img/objetos/ia.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Optimizador <span class="chev"></span></summary><div class="body">Para negocios con equipo en la calle: reparte a tus conductores, cuadrillas o técnicos por zona y horario para que hagan más trabajos con menos vueltas, y les manda su plan por WhatsApp.<ul><li>Conductores y cuadrillas</li><li>Zonas y horarios</li><li>Plan diario por WhatsApp</li></ul><img class="obj3d" src="img/objetos/automatizacion.webp" alt="" width="600" height="600" loading="lazy"></div></details>
     </div>
   </div>
 </section>
@@ -349,7 +349,7 @@ body = f'''
   <div class="wrap sec-head rv"><h2>Trabajo</h2><span class="label">Proyectos en vivo</span></div>
 
   <article class="wrap case-wrap case">
-    <a class="stage bg-orange rv" href="casos/aliado-zona-este.html" aria-label="Estudio de caso: Aliado Zona Este">
+    <a class="stage bg-orange rv" href="casos/aliado-zona-este.html" aria-label="Proyecto: Aliado Zona Este">
       <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/aliado-desktop.webp" alt="Aliado Zona Este en computadora" width="1440" height="900" loading="lazy"></div>
       <div class="phone"><img src="img/aliado-movil.webp" alt="Aliado Zona Este en celular" width="780" height="1688" loading="lazy"></div>
     </a>
@@ -359,13 +359,13 @@ body = f'''
         <p>Registro y seguimiento de conductores para un aliado autorizado de DiDi en Tijuana.</p>
         <div class="tags">Sitio web · Agente de IA · Panel · Desarrollo</div>
         <div class="facts"><div><b>6</b><span>herramientas del agente Zoe</span></div><div><b>24/7</b><span>atención por WhatsApp</span></div><div><b>25</b><span>pruebas automáticas</span></div><div><b>0</b><span>documentos pedidos por chat</span></div></div>
-        <a class="more" href="casos/aliado-zona-este.html"><span>Ver estudio de caso</span><i>→</i></a>
+        <a class="more" href="casos/aliado-zona-este.html"><span>Ver el proyecto</span><i>→</i></a>
       </div>
     </div>
   </article>
 
   <article class="wrap case-wrap case">
-    <a class="stage bg-green rv" href="casos/bigs-lawn-service.html" aria-label="Estudio de caso: Big's Lawn Service">
+    <a class="stage bg-green rv" href="casos/bigs-lawn-service.html" aria-label="Proyecto: Big's Lawn Service">
       <div class="duo">
         <div class="phone solo scroller"><div class="screen"><img src="img/bigs/movil-largo.webp" alt="Sitio de Big's Lawn Service en celular" width="600" height="2384" loading="lazy"></div></div>
         <div class="phone solo"><img src="img/bigs/estimador.webp" alt="Estimador de precio de Big's Lawn Service" width="780" height="1688" loading="lazy"></div>
@@ -377,7 +377,7 @@ body = f'''
         <p>Sitio bilingüe con estimador de precio y reserva en línea para jardinería en Salem, Oregon.</p>
         <div class="tags">Sitio web · Estimador de precios · Bilingüe · Diseño móvil</div>
         <div class="facts"><div><b>4</b><span>preguntas para un precio</span></div><div><b>2</b><span>idiomas, un solo sitio</span></div><div><b>4</b><span>formas de contacto en un toque</span></div></div>
-        <a class="more" href="casos/bigs-lawn-service.html"><span>Ver estudio de caso</span><i>→</i></a>
+        <a class="more" href="casos/bigs-lawn-service.html"><span>Ver el proyecto</span><i>→</i></a>
       </div>
     </div>
   </article>
@@ -539,7 +539,7 @@ body = f'''
         <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
         <div class="field"><label for="f-negocio">Negocio</label><input id="f-negocio" name="negocio" required autocomplete="organization"></div>
         <div class="field"><label for="f-tipo">Qué necesitas</label>
-          <select id="f-tipo" name="tipo"><option>Página web nueva</option><option>Rehacer mi página</option><option>Renta o cuidado de servidor</option><option>Agente de IA</option><option>Campaña publicitaria con IA</option><option>Diseño y marca</option><option>Varias cosas</option></select>
+          <select id="f-tipo" name="tipo"><option>Página web nueva</option><option>Rehacer mi página</option><option>Administración y cambios</option><option>Alojamiento con TZANIX</option><option>Manejo de publicidad</option><option>Agente de IA</option><option>Optimizador</option><option>Varias cosas</option></select>
         </div>
         <div class="form-foot"><small id="note">Sin compromiso.</small><button class="pill" type="submit">Enviar</button></div>
       </form>
