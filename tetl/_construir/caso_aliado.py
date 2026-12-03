@@ -26,7 +26,7 @@ css = '''<style>
 .f-media .browser{width:86%}
 .f-media .phone.solo{width:min(31%,240px)}
 .f-text .n{font-size:14px;color:var(--ink-2)}
-.f-text h3{font-size:clamp(26px,2.6vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.08;margin:14px 0 16px}
+.f-text h3{font-family:var(--serif);font-size:clamp(28px,2.7vw,42px);font-weight:500;letter-spacing:-.015em;line-height:1.08;margin:14px 0 16px}
 .f-text p{color:var(--ink-2);font-size:clamp(16px,1.3vw,18px);max-width:46ch}
 .f-text ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
 .f-text li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
@@ -49,7 +49,7 @@ css = '''<style>
 .outcome .grid3 p{color:var(--ink-2)}
 .next{display:block;padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px);border-top:1px solid var(--line)}
 .next .label{display:block;margin-bottom:16px}
-.next b{font-size:clamp(44px,8vw,128px);font-weight:500;letter-spacing:-.055em;line-height:.95;display:inline-flex;gap:.2em;align-items:baseline}
+.next b{font-family:var(--serif);color:var(--copper-2);font-size:clamp(44px,8vw,128px);font-weight:500;letter-spacing:-.025em;line-height:.95;display:inline-flex;gap:.2em;align-items:baseline}
 .next b i{font-style:normal;font-size:.5em;transition:transform .5s var(--ease)}
 .next:hover b i{transform:translateX(10px)}
 @media (max-width:960px){
@@ -70,10 +70,10 @@ body = '''
 <header class="wrap c-head">
   <span class="label rv"><a href="../index.html#trabajo">Trabajo</a> / Proyecto</span>
   <h1 class="rv">Aliado Zona Este</h1>
-  <p class="lead rv">Un sistema completo para registrar, atender y motivar a conductores de DiDi en Tijuana, Tecate y Rosarito.</p>
+  <p class="lead rv">Un sistema completo para registrar, acompañar, cuidar y premiar a conductores de DiDi en Tijuana, Tecate y Rosarito.</p>
   <div class="c-meta rv">
     <div><h4>Cliente</h4>Aliado Zona Este<br><span class="dim">Aliado Autorizado de DiDi</span></div>
-    <div><h4>Servicios</h4>Sitio web · Agente de IA<br>Panel · Desarrollo</div>
+    <div><h4>Servicios</h4>Sitio web · Agente de IA<br>Premios · Red de seguridad</div>
     <div><h4>Ubicación</h4>Tijuana, Tecate y Rosarito</div>
     <div><h4>Sitio</h4><a href="https://didialiadotijuana.com" target="_blank" rel="noopener">didialiadotijuana.com ↗</a></div>
   </div>
@@ -93,21 +93,22 @@ body = '''
     <div class="rv">
       <p>Aliado Zona Este registra conductores nuevos para DiDi y los acompaña hasta su primer viaje. Todo pasaba por un solo WhatsApp: dudas repetidas a cualquier hora, prospectos que se perdían entre mensajes y un reporte semanal en Excel que había que revisar a mano para saber quién ya manejaba.</p>
       <p class="dim">Necesitaban una página que inspirara confianza en segundos, una forma de atender sin estar pegados al celular y una manera de premiar a los conductores con datos reales.</p>
+      <p class="dim">En la versión nueva la página pasó de ser un registro a ser un lugar al que el conductor regresa: un método de trabajo, metas cada mes y una red que lo cuida de noche.</p>
     </div>
   </div>
 </section>
 
 <section class="sec" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv"><h2>La solución</h2><span class="label">Cuatro piezas, un solo sistema</span></div>
+    <div class="sec-head rv"><h2>La solución</h2><span class="label">Seis piezas, un solo sistema</span></div>
 
     <div class="feature">
       <div class="f-media soft stage rv"><div class="phone solo"><img src="../img/aliado/registro-movil.webp" alt="Formulario de registro en celular" width="780" height="1688" loading="lazy"></div></div>
       <div class="f-text rv">
         <span class="n">01</span>
-        <h3>Registro guiado en el celular</h3>
-        <p>Un formulario corto que avanza por pasos (contacto, documentos, registro, primer viaje, premios) para que el conductor sepa siempre dónde va.</p>
-        <ul><li>Nunca pide CURP ni documentos en la página</li><li>Los datos llegan directo a un asesor por WhatsApp</li></ul>
+        <h3>"Hola, futuro socio": registro en un minuto</h3>
+        <p>La página abre con lo que el conductor quiere saber: cuánto puede ganar, con el aviso claro de que no es un sueldo garantizado. Abajo, un registro corto que muestra los cinco pasos hasta los premios.</p>
+        <ul><li>Solo pregunta si tiene auto 2008 o más nuevo, su nombre, su zona y su WhatsApp</li><li>Nunca pide CURP ni documentos en la página</li><li>Los datos llegan directo a un asesor por WhatsApp</li></ul>
       </div>
     </div>
 
@@ -125,28 +126,48 @@ body = '''
       <div class="f-text rv">
         <span class="n">02</span>
         <h3>Zoe, agente de IA en WhatsApp</h3>
-        <p>Una asistente que contesta dudas de registro, requisitos y promociones a cualquier hora, registra a los interesados y le dice a cada conductor cuántos viajes lleva.</p>
+        <p>Una asistente que contesta dudas de registro, requisitos, retos y promociones a cualquier hora, registra a los interesados y le dice a cada conductor cuántos viajes lleva. Está a un toque desde cualquier parte de la página con el botón "Chatea con Zoe".</p>
         <ul><li>Pasa la conversación al asesor cuando hace falta</li><li>Se pausa sola cuando el asesor contesta desde su celular</li><li>Nunca pide documentos ni promete ganancias</li></ul>
       </div>
     </div>
 
     <div class="feature">
-      <div class="f-media dark stage rv"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../img/aliado/premio-desktop.webp" alt="Sección Gran premio del mes" width="1440" height="900" loading="lazy"></div></div>
+      <div class="f-media orange stage rv"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../img/aliado/metodo-desktop.webp" alt="Sección El método Zona Este" width="1440" height="900" loading="lazy"></div></div>
       <div class="f-text rv">
         <span class="n">03</span>
-        <h3>Premios con datos reales</h3>
-        <p>Un lector del reporte semanal de DiDi cruza quién ya maneja y cuántos viajes lleva. Con eso se arma el gran premio del mes, las dinámicas y el top de la semana.</p>
-        <ul><li>El reporte se importa sin CURP ni datos sensibles</li><li>Cada conductor puede elegir no aparecer en el top</li></ul>
+        <h3>El método Zona Este</h3>
+        <p>"Ya no es como antes." La página explica una forma de trabajar que sí deja: retos de 4 horas con viajes cortos en la Zona Este, en mañana, tarde o tarde-noche, para estudiantes o para quien ya tiene trabajo.</p>
+        <ul><li>Un camino para cada caso: conductor nuevo, cuenta inactiva, ya maneja en otra app o no tiene auto</li><li>0% de comisión por 28 días y promociones vigentes en un carrusel</li></ul>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="f-media dark stage rv"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../img/aliado/premio-desktop.webp" alt="Sección Premio Mayor del mes" width="1440" height="900" loading="lazy"></div></div>
+      <div class="f-text rv">
+        <span class="n">04</span>
+        <h3>Premio Mayor y dinámicas del mes</h3>
+        <p>Un lector del reporte semanal de DiDi cruza quién ya maneja y cuántos viajes lleva. Con eso se arma el Premio Mayor del mes con cuenta regresiva, el top 3 de la semana y metas por etapa: Bienvenida, Meta Plata y Meta Oro.</p>
+        <ul><li>Premios en servicios para el auto: afinación, detallado, lavado</li><li>El reporte se importa sin CURP ni datos sensibles</li><li>Cada conductor puede elegir no aparecer en el top</li></ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-media dark stage rv"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../img/aliado/red-desktop.webp" alt="Sección De noche no manejas solo" width="1440" height="900" loading="lazy"></div><div class="phone"><img src="../img/aliado/red-movil.webp" alt="Red de Seguridad en celular" width="780" height="1688" loading="lazy"></div></div>
+      <div class="f-text rv">
+        <span class="n">05</span>
+        <h3>De noche no manejas solo</h3>
+        <p>Una Red de Seguridad 24/7 para quien maneja de noche: el conductor se reporta al iniciar su turno, cada 2 horas le preguntan por WhatsApp si todo va bien y, si no contesta, el grupo recibe su última ubicación.</p>
+        <ul><li>Se suma a las herramientas de la app de DiDi: compartir viaje, audio y botón de emergencia</li><li>Aclara que es acompañamiento, no un servicio de seguridad</li></ul>
       </div>
     </div>
 
     <div class="feature rev" style="margin-bottom:0">
-      <div class="f-media soft stage rv"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../img/aliado/equipo-desktop.webp" alt="Muro Nuestro equipo" width="1440" height="900" loading="lazy"></div></div>
+      <div class="f-media soft stage rv"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../img/aliado/equipo-desktop.webp" alt="Muro Ellos ya manejan con nosotros" width="1440" height="900" loading="lazy"></div></div>
       <div class="f-text rv">
-        <span class="n">04</span>
-        <h3>Comunidad y cuenta personal</h3>
-        <p>Un muro donde los conductores suben su foto y comentario, y una sección "Mi cuenta" con sus viajes, premios e insignias.</p>
-        <ul><li>Fotos revisadas antes de publicarse</li><li>Contador de visitas propio, sin cookies</li></ul>
+        <span class="n">06</span>
+        <h3>Comunidad, inducción y cuenta personal</h3>
+        <p>Un muro donde los conductores suben su foto y comentario con sus viajes de la semana, pláticas de inducción en grupos de 5 con insignia de conductor certificado, y una sección "Mi cuenta" con sus viajes, premios e insignias.</p>
+        <ul><li>Fotos revisadas antes de publicarse</li><li>"Recomienda y gana" para traer a amigos y familiares</li><li>Contador de visitas propio, sin cookies</li></ul>
       </div>
     </div>
   </div>
@@ -169,7 +190,7 @@ body = '''
     <div class="grid3">
       <div class="rv"><b>Atención a cualquier hora</b><p>Las dudas de siempre se resuelven solas y el asesor entra solo cuando aporta.</p></div>
       <div class="rv"><b>Menos trabajo manual</b><p>El reporte semanal ya no se revisa a mano: el sistema cruza quién maneja y cuánto lleva.</p></div>
-      <div class="rv"><b>Conductores motivados</b><p>Premios, top semanal y un muro propio convierten el registro en comunidad.</p></div>
+      <div class="rv"><b>Conductores que regresan</b><p>Retos, metas cada mes, top semanal y un muro propio convierten el registro en comunidad.</p></div>
     </div>
   </div>
 </section>

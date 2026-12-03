@@ -16,7 +16,7 @@ def head(title, desc, root, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0E0F11">
+<meta name="theme-color" content="#1A1817">
 <link rel="icon" href="{root}marca/tetl-app.svg" type="image/svg+xml">
 <link rel="icon" href="{root}marca/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="{root}marca/apple-touch-icon.png">
@@ -30,7 +30,7 @@ def head(title, desc, root, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}tetl.css">
 @@HREFLANG@@
 {extra}</head>

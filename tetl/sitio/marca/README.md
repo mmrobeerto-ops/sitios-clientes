@@ -22,6 +22,7 @@ Frase corta: *Un monolito, no un molde.*
 | `tetl-app.svg`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon.ico` | Ícono de app y pestaña |
 | `og.jpg` | Imagen al compartir el enlace (1200×630) |
 | `tetl-logo-3d.webp` / `.png` | Logo 3D completo (cubo + TETL + "Digital & AI Product"), fondo transparente. Solo sobre fondos claros |
+| `tetl-logo-3d-cobre.webp` / `.png` | El mismo logo 3D en oro rosa, fondo transparente. Para fondos oscuros (es el que usa la página) |
 | `tetl-concepto-3d.jpg` | Render 3D del monolito tallado (pieza de marca, no logo) |
 | `tzanix/` | Logo de TZANIX en negro y crema (PNG transparente) |
 
@@ -39,5 +40,16 @@ Los SVG del símbolo y la palabra salen del logo plano original, trazados a vect
 | Ámbar volcánico | `#E06D3B` | Solo botones principales, enlaces activos y detalles de IA; texto oscuro encima |
 | Cobre metálico | `#C98A6B` | Cuñas del símbolo |
 
-**Tipografía de la página:** Inter Tight (Google Fonts).
+**Paleta de la página web (dic 2026): carbón y oro rosa**
+
+| Rol | Hex | Uso |
+|---|---|---|
+| Carbón | `#1A1817` | Fondo general |
+| Carbón claro | `#232120` | Tarjetas y bloques |
+| Marfil | `#F1EAE3` | Texto sobre oscuro |
+| Oro rosa | `#D2A083` | Botones (en degradado `#F2D6C1 → #D6A487 → #A9705A`), detalles y títulos |
+| Cobre | `#C8957A` | Líneas, íconos y piezas geométricas flotantes |
+| Papel | `#EFE9E2` | Secciones de contraste claras |
+
+**Tipografía de la página:** títulos en Fraunces (serif, en degradado oro rosa) y texto en Inter Tight (Google Fonts).
 **Espacio libre:** deja alrededor del logo al menos la mitad de la altura del símbolo.
