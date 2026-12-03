@@ -68,7 +68,7 @@ css = '''<style>
 body = '''
 <main id="top">
 <header class="wrap c-head">
-  <span class="label rv"><a href="../index.html#trabajo">Trabajo</a> / Estudio de caso</span>
+  <span class="label rv"><a href="../index.html#trabajo">Trabajo</a> / Proyecto</span>
   <h1 class="rv">Aliado Zona Este</h1>
   <p class="lead rv">Un sistema completo para registrar, atender y motivar a conductores de DiDi en Tijuana, Tecate y Rosarito.</p>
   <div class="c-meta rv">
@@ -190,7 +190,7 @@ body = '''
 </main>
 '''
 
-html = head("Aliado Zona Este · Estudio de caso · Tetl Digital",
+html = head("Aliado Zona Este · Proyecto · Tetl Digital",
             "Cómo Tetl construyó el sistema de registro, agente de IA en WhatsApp y premios de Aliado Zona Este en Tijuana.",
             R, css) + nav(R, False) + body + footer(R, False) + "</body>\n</html>\n"
 open(B + 'casos/aliado-zona-este.html', 'w').write(html)
