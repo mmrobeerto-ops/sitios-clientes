@@ -187,6 +187,66 @@ css = '''<style>
   .price,.price+.price{padding:28px 0;border-left:0}
   .price+.price{border-top:1px solid var(--line)}
 }
+
+/* ===== Portada clara (orden tipo estudio) ===== */
+.home .dark{--bg:#0E0F11;--surface:#1C1E22;--soft:#1C1E22;--ink:#F4F4F2;--ink-2:#8E929B;--ink-3:#5C606A;--line:#2A2D33;--copper-2:#E06D3B;background:#0E0F11;color:#F4F4F2}
+body.home .nav{background:rgba(229,229,224,.86)}
+.hero2{padding:clamp(56px,9vw,140px) 0 clamp(32px,4vw,56px)}
+.hero2 h1{max-width:14ch;font-size:clamp(44px,7.4vw,120px)}
+.strip{position:relative}
+.strip-track{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);scrollbar-width:none;scroll-padding:0 var(--gutter)}
+.strip-track::-webkit-scrollbar{display:none}
+.rc{flex:none;width:min(78vw,980px);aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;position:relative;overflow:hidden;scroll-snap-align:start;background:#0E0F11;border-radius:4px}
+.rc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.rc:hover img{transform:scale(1.035)}
+.rc-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.rc-play::before{content:"";border-left:18px solid #F4F4F2;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.rc:hover .rc-play{transform:scale(1.08);background:rgba(20,20,20,.8)}
+.rc-cap{position:absolute;left:16px;bottom:14px;font-size:14px;color:#F4F4F2;background:rgba(14,15,17,.72);padding:6px 12px;border-radius:999px;text-align:left}
+.rc-cap b{font-weight:600}
+.strip-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px}
+.strip-btns{display:flex;gap:8px}
+.strip-btns button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:background .3s}
+.strip-btns button:hover{background:var(--surface)}
+.intro2{padding:clamp(64px,9vw,140px) 0 0}
+.intro2 p{font-size:clamp(22px,2.4vw,36px);line-height:1.3;letter-spacing:-.025em;max-width:30ch}
+.svc2 .label{display:block;margin-bottom:12px}
+.acc.big summary{font-size:clamp(28px,3.4vw,52px);letter-spacing:-.04em;padding:clamp(16px,1.6vw,24px) 0}
+.acc.big .body{max-width:none;display:grid;grid-template-columns:minmax(0,56ch) 1fr;column-gap:clamp(24px,5vw,96px);align-items:start;font-size:clamp(16px,1.2vw,19px)}
+.acc.big .body ul{grid-column:1}
+.acc.big .obj3d{grid-column:2;grid-row:1/span 3;width:min(100%,380px);height:auto;justify-self:center;animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-12px)}}
+.logos{padding:clamp(24px,4vw,64px) 0 clamp(64px,8vw,120px)}
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-bottom:28px}
+.logo-grid a{aspect-ratio:3/2;display:grid;place-items:center;text-align:center;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:500;font-size:clamp(17px,1.4vw,21px)}
+.logo-grid a+a{border-left:1px solid var(--line)}
+.logo-grid img{width:56%;max-height:56%;object-fit:contain;filter:grayscale(1) brightness(.2);opacity:.6;transition:opacity .4s var(--ease),filter .4s var(--ease)}
+.logo-grid a:hover img{opacity:1;filter:none}
+.logo-grid small{display:block;font-size:14px;font-weight:400;margin-top:6px}
+.inds{padding-bottom:clamp(64px,8vw,120px)}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
+.ind{position:relative;overflow:hidden;min-height:clamp(340px,32vw,480px);background:#0E0F11;color:#F4F4F2;padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;border-radius:4px}
+.ind .label{color:#8E929B}
+.ind h2{font-size:clamp(30px,2.8vw,44px);margin-top:14px;max-width:13ch;position:relative;z-index:1}
+.ind-go{margin-top:auto;font-size:15px;color:#8E929B;position:relative;z-index:1;transition:color .3s}
+.ind:hover .ind-go{color:#E06D3B}
+.ind .orb{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#4A4D55 0,#24262B 40%,#111214 80%)}
+.ind .orb::after{content:"";position:absolute;left:30px;top:20px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD2B5 0,#E06D3B 60%,#A2441A 100%);box-shadow:0 0 40px 8px rgba(224,109,59,.4);transition:transform .8s var(--ease)}
+.ind:hover .orb::after{transform:translate(-20px,-14px)}
+@media (max-width:960px){
+  .rc{width:86vw;aspect-ratio:4/3}
+  .acc.big .body{grid-template-columns:1fr}
+  .acc.big .obj3d{grid-column:1;grid-row:auto;width:min(72%,300px);margin-top:20px}
+  .ind-grid{grid-template-columns:1fr}
+  .ind{min-height:300px}
+  .ind .orb{width:150px;height:150px;right:-36px;bottom:-36px}
+  .ind .orb::after{left:14px;top:10px;width:26px;height:26px}
+}
+@media (max-width:560px){
+  .logo-grid{grid-template-columns:1fr 1fr}
+  .logo-grid .you{grid-column:1/-1;aspect-ratio:auto;padding:28px;border-left:0}
+  .strip-nav .label{font-size:13px}
+}
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
 .faq .acc{border-top:1px solid var(--line)}
@@ -238,84 +298,66 @@ css = '''<style>
 body = f'''
 <main id="top">
 
-<section class="hero">
+<section class="hero2">
   <div class="wrap">
-    <p class="tagline rv">Estudio de productos digitales e IA</p>
-    <h1 class="rv" style="margin-top:24px">Creamos plataformas web ultrarrápidas y blindadas.</h1>
-    <div class="hero-row rv">
-      <p>Páginas web, servidores, agentes de IA y campañas con IA, todo en un solo lugar y protegido 24/7 por TZANIX. Desde Tijuana.</p>
-      <a href="#trabajo" class="more"><span>Ver nuestro trabajo</span><i>→</i></a>
-    </div>
+    <h1 class="rv">Tetl es un estudio de páginas web e IA.</h1>
   </div>
 </section>
 
-<figure class="wrap reel-wrap rv">
-  <div class="reel" id="reel">
-    <a class="browser" href="https://didialiadotijuana.com" target="_blank" rel="noopener" aria-label="Abrir didialiadotijuana.com">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div class="view"><picture><source media="(max-width:960px)" srcset="img/aliado-reel-movil.webp" width="600" height="8000"><img src="img/aliado-reel.webp" alt="Recorrido por la página de Aliado Zona Este" width="960" height="4800" fetchpriority="high"></picture></div>
-    </a>
-    <button class="play" id="play" type="button" aria-label="Ver showreel de Tetl"><span>Showreel</span></button>
+<section class="strip" aria-label="Proyectos">
+  <div class="strip-track" id="strip">
+      <button class="rc" type="button" data-reel data-start="0" aria-label="Ver showreel: Showreel"><img src="img/reel/tetl.webp" alt="Showreel de Tetl" width="1280" height="720" loading="eager"><span class="rc-play"></span><span class="rc-cap"><b>Showreel</b> Tetl Digital</span></button>
+      <button class="rc" type="button" data-reel data-start="8.8" aria-label="Ver showreel: Aliado Zona Este"><img src="img/reel/aliado.webp" alt="Página de Aliado Zona Este en computadora" width="1280" height="720" loading="eager"><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Sitio web</span></button>
+      <button class="rc" type="button" data-reel data-start="19.8" aria-label="Ver showreel: Agente de IA"><img src="img/reel/agente.webp" alt="Agente de IA contestando por WhatsApp" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Agente de IA</b> WhatsApp</span></button>
+      <button class="rc" type="button" data-reel data-start="12" aria-label="Ver showreel: Aliado Zona Este"><img src="img/reel/aliado-movil.webp" alt="Página de Aliado Zona Este en celulares" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Diseño móvil</span></button>
+      <button class="rc" type="button" data-reel data-start="16.8" aria-label="Ver showreel: Big's Lawn Service"><img src="img/reel/bigs.webp" alt="Página de Big's Lawn Service en celulares" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Big's Lawn Service</b> Estimador de precios</span></button>
+      <button class="rc" type="button" data-reel data-start="24" aria-label="Ver showreel: TZANIX"><img src="img/reel/tzanix.webp" alt="Diagrama de TZANIX protegiendo un sitio" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>TZANIX</b> Seguridad 24/7</span></button>
+      <button class="rc" type="button" data-reel data-start="6.2" aria-label="Ver showreel: Tetl"><img src="img/reel/piedra.webp" alt="Símbolo de Tetl tallado en piedra" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Tetl</b> Marca</span></button>
   </div>
-  <figcaption class="reel-cap"><span><b>Aliado Zona Este</b> · didialiadotijuana.com</span><span class="live">En vivo</span></figcaption>
-</figure>
+  <div class="wrap strip-nav"><span class="label">Toca un proyecto para ver el showreel</span><span class="strip-btns"><button type="button" id="strip-prev" aria-label="Anterior">←</button><button type="button" id="strip-next" aria-label="Siguiente">→</button></span></div>
+</section>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Showreel de Tetl" hidden>
   <button class="close" id="close" type="button" aria-label="Cerrar"></button>
   <video id="vid" controls playsinline preload="none" poster="video/tetl-showreel-poster.webp"></video>
 </div>
 
-<section class="sec" id="servicios">
-  <div class="wrap svc">
-    <div class="rv">
-      <span class="label">Servicios</span>
-      <div class="acc" data-acc style="margin-top:20px">
-        <p class="pillar">01 · Infraestructura y Web <span>La base</span></p>
-        <details><summary>Diseño y desarrollo web <span class="chev"></span></summary><div class="body">Páginas y tiendas en línea a la medida, pensadas primero para el celular, que abren al instante y llevan al cliente directo a contactarte.<ul><li>Sitios corporativos</li><li>Tiendas en línea</li><li>UI/UX</li><li>Migraciones</li></ul></div></details>
-        <details><summary>Renta y cuidado de servidores <span class="chev"></span></summary><div class="body">Tu sitio corre en nuestros servidores con aether-core, o cuidamos el que ya tienes: monitoreo de TZANIX 24/7, actualizaciones, respaldos y HTTPS.<ul><li>Renta de servidores</li><li>Mantenimiento</li><li>Seguridad 24/7</li><li>Respaldos</li></ul></div></details>
-        <p class="pillar">02 · Inteligencia Artificial <span>La innovación</span></p>
-        <details><summary>Agentes de IA <span class="chev"></span></summary><div class="body">Asistentes que atienden a tus clientes por WhatsApp día y noche, responden dudas, registran prospectos y pasan a una persona cuando hace falta.<ul><li>Atención 24/7</li><li>Seguimiento de ventas</li><li>WhatsApp</li></ul></div></details>
-        <details><summary>Automatización y paneles <span class="chev"></span></summary><div class="body">Paneles, cuentas de usuario y lectores de reportes para que tu equipo deje de trabajar con mensajes sueltos y hojas de cálculo.<ul><li>Paneles internos</li><li>Reportes automáticos</li><li>Integraciones</li></ul></div></details>
-        <p class="pillar">03 · Crecimiento y Publicidad <span>El alcance</span></p>
-        <details><summary>Campañas publicitarias con IA <span class="chev"></span></summary><div class="body">Estrategia, anuncios y análisis apoyados en IA para llegar a la gente correcta y saber qué funciona.<ul><li>Estrategia</li><li>Segmentación</li><li>Creación de anuncios</li><li>Análisis de resultados</li></ul></div></details>
-        <details><summary>Diseño y marca <span class="chev"></span></summary><div class="body">Te ayudamos con la imagen: logo, colores, piezas para redes y todo lo que tu marca necesita para verse profesional.<ul><li>Identidad visual</li><li>Piezas para redes</li><li>Presentaciones</li></ul></div></details>
-      </div>
-    </div>
-    <div class="clients rv" aria-label="Clientes">
-      <a class="client logo-c" href="casos/aliado-zona-este.html"><img src="img/clientes/aliado-crema.png" alt="Aliado Zona Este" width="675" height="545" loading="lazy"></a>
-      <a class="client logo-c" href="casos/bigs-lawn-service.html"><img src="img/clientes/bigs-crema.png" alt="Big's Lawn Service" width="682" height="494" loading="lazy"></a>
-      <a class="client you" href="#contacto">Tu negocio<small>Hablemos →</small></a>
-      <div class="clients-cap"><a href="#trabajo" class="more dim"><span>Ver todos los proyectos</span><i>→</i></a></div>
-    </div>
-  </div>
-</section>
-
-
-<section class="sec" id="demo">
-  <div class="wrap demo">
-    <div class="rv">
-      <span class="label">Prueba un agente de IA</span>
-      <h2 style="margin-top:16px;max-width:13ch">Atiende a tus clientes mientras duermes.</h2>
-      <p class="demo-p">Elige un negocio y toca una pregunta. Así responde un agente de Tetl Digital por WhatsApp: con información de tu negocio, a cualquier hora, y pasando a una persona cuando hace falta.</p>
-      <div class="chips" id="demo-chips" role="tablist" aria-label="Negocio de ejemplo"></div>
-      <p class="demo-note">Demostración guiada con un negocio de ejemplo. Un agente real se entrena con la información de tu negocio.</p>
-    </div>
-    <div class="phone-chat rv" aria-live="polite">
-      <div class="pc-head"><i id="demo-av">T</i><div><b id="demo-name">Taller Ruiz</b><small><span class="dot"></span>Agente de IA · en línea</small></div></div>
-      <div class="pc-body" id="demo-body"></div>
-      <div class="pc-sugs" id="demo-sugs"></div>
-      <form class="pc-input" id="demo-form" hidden><input id="demo-in" placeholder="Escribe tu pregunta" autocomplete="off" maxlength="300"><button class="pill" type="submit" aria-label="Enviar">→</button></form>
-    </div>
-  </div>
-  <script type="application/json" id="demo-data">@@DEMO@@</script>
-</section>
-
-<section class="intro sec light">
+<section class="intro2">
   <div class="wrap">
-    <h2 class="rv">Hacemos crecer negocios con páginas que trabajan.</h2>
-    <div class="rv">
-      <p>Un estudio especializado que diseña, programa y blinda cada proyecto de principio a fin. Trato directo con quien construye tu plataforma: sin intermediarios, sin plantillas y sin dejarte solo después del lanzamiento.</p>
-      <a href="#servicios" class="more"><span>Vea nuestros servicios</span><i>→</i></a>
+    <p class="rv">Creamos páginas web, agentes de IA y servidores para negocios que quieren más clientes y menos trabajo. Diseño, tecnología e inteligencia artificial en un solo equipo, desde Tijuana.</p>
+  </div>
+</section>
+
+<section class="sec svc2" id="servicios">
+  <div class="wrap">
+    <span class="label rv">Servicios</span>
+    <div class="acc big rv" data-acc>
+      <details open><summary>Sitios web <span class="chev"></span></summary><div class="body">Páginas y tiendas en línea a la medida, pensadas primero para el celular, que abren al instante y llevan al cliente directo a contactarte.<ul><li>Sitios corporativos</li><li>Tiendas en línea</li><li>UI/UX</li><li>Migraciones</li></ul><img class="obj3d" src="img/objetos/web.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Agentes de IA <span class="chev"></span></summary><div class="body">Asistentes que atienden a tus clientes por WhatsApp día y noche, responden dudas, registran prospectos y pasan a una persona cuando hace falta.<ul><li>Atención 24/7</li><li>Seguimiento de ventas</li><li>WhatsApp</li></ul><img class="obj3d" src="img/objetos/ia.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Campañas con IA <span class="chev"></span></summary><div class="body">Estrategia, anuncios y análisis apoyados en IA para llegar a la gente correcta y saber qué funciona.<ul><li>Estrategia</li><li>Segmentación</li><li>Creación de anuncios</li><li>Análisis de resultados</li></ul><img class="obj3d" src="img/objetos/campanas.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Automatización y paneles <span class="chev"></span></summary><div class="body">Paneles, cuentas de usuario y lectores de reportes para que tu equipo deje de trabajar con mensajes sueltos y hojas de cálculo.<ul><li>Paneles internos</li><li>Reportes automáticos</li><li>Integraciones</li></ul><img class="obj3d" src="img/objetos/automatizacion.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Servidores y seguridad <span class="chev"></span></summary><div class="body">Tu sitio corre en nuestros servidores con aether-core, o cuidamos el que ya tienes: monitoreo de TZANIX 24/7, actualizaciones, respaldos y HTTPS.<ul><li>Renta de servidores</li><li>Mantenimiento</li><li>Seguridad 24/7</li><li>Respaldos</li></ul><img class="obj3d" src="img/objetos/servidores.webp" alt="" width="600" height="600" loading="lazy"></div></details>
+      <details><summary>Diseño y marca <span class="chev"></span></summary><div class="body">Te ayudamos con la imagen: logo, colores, piezas para redes y todo lo que tu marca necesita para verse profesional.<ul><li>Identidad visual</li><li>Piezas para redes</li><li>Presentaciones</li></ul><img class="obj3d" src="img/objetos/marca.webp" alt="" width="600" height="600" loading="lazy"></div></details>
     </div>
+  </div>
+</section>
+
+<section class="logos" aria-label="Clientes">
+  <div class="wrap">
+    <div class="logo-grid rv">
+      <a href="casos/aliado-zona-este.html"><img src="img/clientes/aliado-crema.png" alt="Aliado Zona Este" width="675" height="545" loading="lazy"></a>
+      <a href="casos/bigs-lawn-service.html"><img src="img/clientes/bigs-crema.png" alt="Big's Lawn Service" width="682" height="494" loading="lazy"></a>
+      <a href="#contacto" class="you"><span>Tu negocio<small>Hablemos →</small></span></a>
+    </div>
+    <a href="#trabajo" class="more dim rv"><span>Ver todos los proyectos</span><i>→</i></a>
+  </div>
+</section>
+
+<section class="inds" aria-label="Industrias">
+  <div class="wrap ind-grid">
+    <a class="ind rv" href="casos/aliado-zona-este.html"><span class="label">Movilidad</span><h2>Más conductores registrados, sin perseguir mensajes.</h2><span class="ind-go">Aliado Zona Este →</span><i class="orb"></i></a>
+    <a class="ind rv" href="casos/bigs-lawn-service.html"><span class="label">Servicios a domicilio</span><h2>Un precio en cuatro preguntas, en dos idiomas.</h2><span class="ind-go">Big's Lawn Service →</span><i class="orb"></i></a>
+    <a class="ind rv" href="#contacto"><span class="label">Tu industria</span><h2>Talleres, restaurantes, jardinería: tu negocio sigue.</h2><span class="ind-go">Hablemos →</span><i class="orb"></i></a>
   </div>
 </section>
 
@@ -357,7 +399,26 @@ body = f'''
   </article>
 </section>
 
-<section class="band sec">
+<section class="sec" id="demo">
+  <div class="wrap demo">
+    <div class="rv">
+      <span class="label">Prueba un agente de IA</span>
+      <h2 style="margin-top:16px;max-width:13ch">Atiende a tus clientes mientras duermes.</h2>
+      <p class="demo-p">Elige un negocio y toca una pregunta. Así responde un agente de Tetl Digital por WhatsApp: con información de tu negocio, a cualquier hora, y pasando a una persona cuando hace falta.</p>
+      <div class="chips" id="demo-chips" role="tablist" aria-label="Negocio de ejemplo"></div>
+      <p class="demo-note">Demostración guiada con un negocio de ejemplo. Un agente real se entrena con la información de tu negocio.</p>
+    </div>
+    <div class="phone-chat rv" aria-live="polite">
+      <div class="pc-head"><i id="demo-av">T</i><div><b id="demo-name">Taller Ruiz</b><small><span class="dot"></span>Agente de IA · en línea</small></div></div>
+      <div class="pc-body" id="demo-body"></div>
+      <div class="pc-sugs" id="demo-sugs"></div>
+      <form class="pc-input" id="demo-form" hidden><input id="demo-in" placeholder="Escribe tu pregunta" autocomplete="off" maxlength="300"><button class="pill" type="submit" aria-label="Enviar">→</button></form>
+    </div>
+  </div>
+  <script type="application/json" id="demo-data">@@DEMO@@</script>
+</section>
+
+<section class="band sec dark">
   <div class="wrap">
     <div class="rv">
       <img class="tz-logo" src="marca/tzanix/tzanix-logo-crema.png" alt="TZANIX" width="1044" height="493" loading="lazy">
@@ -504,13 +565,27 @@ body = f'''
 </main>
 '''
 
-lawn_js = '''</body>
+lawn_js = '''<script>
+(() => {
+  const t = document.getElementById("strip"); if (!t) return;
+  const step = d => { const c = t.querySelector(".rc"); t.scrollBy({left: d * (c.offsetWidth + 16), behavior: "smooth"}); };
+  document.getElementById("strip-prev").onclick = () => { stop(); step(-1); };
+  document.getElementById("strip-next").onclick = () => { stop(); step(1); };
+  let timer = null; const stop = () => { clearInterval(timer); timer = null; };
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => {
+    if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({left: 0, behavior: "smooth"}); else step(1);
+  }, 4200);
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(e => t.addEventListener(e, stop, {passive: true}));
+})();
+</script>
+</body>
 </html>
 '''
 
 html = head("Tetl Digital · Páginas web, servidores e IA",
             "Tetl Digital: diseño y desarrollo web, renta y cuidado de servidores, agentes de IA y campañas publicitarias con IA. Desde Tijuana, protegido 24/7 por TZANIX.",
-            "", css + '<link rel="preload" as="image" href="img/aliado-reel.webp" type="image/webp" media="(min-width:961px)">\n<link rel="preload" as="image" href="img/aliado-reel-movil.webp" type="image/webp" media="(max-width:960px)">\n') + nav("", True) + body + footer("", True) + lawn_js
+            "", css + '<link rel="preload" as="image" href="img/reel/tetl.webp" type="image/webp">\n') + nav("", True) + body + footer("", True) + lawn_js
+html = html.replace('<body>', '<body class="light home">', 1)
 html = html.replace('@@DEMO@@', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demo.json')).read())
 open(B + 'index.html', 'w').write(html)
 print(len(html))

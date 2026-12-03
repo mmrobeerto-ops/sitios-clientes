@@ -89,19 +89,21 @@ const CONFIG = {
   }
 
   // Showreel a pantalla completa
-  const modal = $("#modal"), vid = $("#vid"), play = $("#play");
+  const modal = $("#modal"), vid = $("#vid"), plays = $$("[data-reel], #play");
+  let play = plays[0];
   if (modal && play) {
-    const open = () => {
+    const open = e => {
+      play = e && e.currentTarget || play;
       if (!vid.src) {
         const mp4 = !!vid.canPlayType('video/mp4; codecs="avc1.42E01E"');
         const sfx = EN ? "-en" : "";
         vid.src = BASE + (!mp4 ? `video/tetl-showreel-ligero${sfx}.webm` : innerWidth < 900 ? `video/tetl-showreel-ligero${sfx}.mp4` : `video/tetl-showreel${sfx}.mp4`);
       }
       modal.hidden = false; document.body.style.overflow = "hidden";
-      vid.currentTime = 0; vid.play().catch(() => {}); $("#close").focus();
+      vid.currentTime = +(play.dataset.start || 0); vid.play().catch(() => {}); $("#close").focus();
     };
     const close = () => { vid.pause(); modal.hidden = true; document.body.style.overflow = ""; play.focus(); };
-    play.addEventListener("click", open);
+    plays.forEach(b => b.addEventListener("click", open));
     $("#close").addEventListener("click", close);
     modal.addEventListener("click", e => { if (e.target === modal) close(); });
     vid.addEventListener("ended", close);

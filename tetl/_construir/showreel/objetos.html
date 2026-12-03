@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Objetos 3D de los servicios (portada). render.js objetos los guarda en tetl/sitio/img/objetos/*.webp -->
+<html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{background:transparent}
+.o{width:600px;height:600px;position:relative}
+.s{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#F4F3EF 32%,#D6D4CD 72%,#B9B7B0 100%)}
+.a{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD2B5 0,#F28B55 35%,#E06D3B 62%,#A2441A 100%)}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);height:60px}
+</style></head><body>
+
+<!-- web: tres placas -->
+<div class="o" id="web"><svg id="svgweb" width="600" height="600"></svg></div>
+<!-- servidores: torre -->
+<div class="o" id="servidores"><svg id="svgsrv" width="600" height="600"></svg></div>
+<!-- ia: esfera con orbe -->
+<div class="o" id="ia">
+  <div class="sh" style="left:120px;top:470px;width:360px"></div>
+  <div class="s" style="left:130px;top:130px;width:340px;height:340px"></div>
+  <svg width="600" height="600" style="position:absolute;inset:0"><ellipse cx="300" cy="300" rx="250" ry="70" fill="none" stroke="#C9C7C0" stroke-width="10" transform="rotate(-18 300 300)"/></svg>
+  <div class="a" style="left:448px;top:170px;width:74px;height:74px"></div>
+</div>
+<!-- automatizacion: racimo -->
+<div class="o" id="automatizacion">
+  <div class="sh" style="left:110px;top:480px;width:380px"></div>
+  <div class="s" style="left:110px;top:230px;width:220px;height:220px"></div>
+  <div class="s" style="left:290px;top:240px;width:200px;height:200px"></div>
+  <div class="s" style="left:200px;top:110px;width:210px;height:210px"></div>
+  <div class="s" style="left:210px;top:300px;width:190px;height:190px"></div>
+  <div class="a" style="left:330px;top:120px;width:60px;height:60px"></div>
+</div>
+<!-- campanas: esferas que crecen -->
+<div class="o" id="campanas">
+  <div class="sh" style="left:60px;top:470px;width:480px"></div>
+  <div class="s" style="left:60px;top:400px;width:80px;height:80px"></div>
+  <div class="s" style="left:140px;top:345px;width:130px;height:130px"></div>
+  <div class="s" style="left:265px;top:270px;width:200px;height:200px"></div>
+  <div class="a" style="left:430px;top:150px;width:110px;height:110px"></div>
+</div>
+<!-- marca: la piedra -->
+<div class="o" id="marca"><img src="../../sitio/img/tetl-piedra.webp" style="position:absolute;left:80px;top:50px;height:500px;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)"></div>
+
+<script>
+const ns = 'http://www.w3.org/2000/svg';
+function box(svg, cx, cy, w, d, h, top = '#F7F6F2', left = '#D9D7D0', right = '#C4C2BB', r = 0) {
+  // caja isométrica: (cx,cy) es la esquina frontal inferior
+  const c = Math.cos(Math.PI / 6), s = Math.sin(Math.PI / 6);
+  const P = (x, y, z) => [cx + (x - y) * c, cy - (x + y) * s - z];
+  const poly = (pts, fill) => { const p = document.createElementNS(ns, 'polygon'); p.setAttribute('points', pts.map(q => q.join(',')).join(' ')); p.setAttribute('fill', fill); p.setAttribute('stroke', fill); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('stroke-width', '6'); svg.appendChild(p); };
+  poly([P(0, 0, 0), P(0, d, 0), P(0, d, h), P(0, 0, h)], left);
+  poly([P(0, 0, 0), P(w, 0, 0), P(w, 0, h), P(0, 0, h)], right);
+  poly([P(0, 0, h), P(w, 0, h), P(w, d, h), P(0, d, h)], top);
+  return P;
+}
+function led(svg, P, x, y, z) { const [a, b] = P(x, y, z); const e = document.createElementNS(ns, 'ellipse'); e.setAttribute('cx', a); e.setAttribute('cy', b); e.setAttribute('rx', 7); e.setAttribute('ry', 8); e.setAttribute('fill', '#E06D3B'); svg.appendChild(e); }
+const w = document.getElementById('svgweb');
+box(w, 300, 520, 230, 230, 28);
+box(w, 300, 440, 230, 230, 28, '#F7F6F2', '#E7B79D', '#E06D3B');
+box(w, 300, 360, 230, 230, 28);
+const v = document.getElementById('svgsrv');
+for (let i = 0; i < 4; i++) { const P = box(v, 300, 540 - i * 78, 170, 170, 64); led(v, P, 30, 0, 32); led(v, P, 56, 0, 32); }
+</script>
+</body></html>
