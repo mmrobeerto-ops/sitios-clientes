@@ -40,7 +40,7 @@ def head(title, desc, root, extra=""):
 def nav(root, home):
     h = "" if home else root + "index.html"
     logo = f'<svg viewBox="0 0 {_b["LW"]:g} {_b["MH"]:g}" aria-hidden="true"><g class="m">{MARK}</g><path fill="currentColor" fill-rule="evenodd" transform="translate({_b["MW"]+_b["GAP"]:g} {_b["WY"]})" d="{WORD}"/></svg>'
-    links = [("Trabajo", "#trabajo"), ("Servicios", "#servicios"), ("Proceso", "#proceso"), ("Nosotros", "#nosotros")]
+    links = [("Trabajo", "#trabajo"), ("Servicios", "#servicios"), ("Proceso", "#proceso"), ("Precios", "#precios"), ("Nosotros", "#nosotros")]
     li = "".join(f'<li><a href="{h}{u}">{t}</a></li>' for t, u in links)
     ml = "".join(f'<a href="{h}{u}">{t}</a>' for t, u in links + [("Contacto", "#contacto")])
     return f'''<header class="nav" id="nav">
@@ -65,7 +65,7 @@ def footer(root, home):
     return f'''<footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div><h4>Estudio</h4><a href="{h}#trabajo">Trabajo</a><a href="{h}#servicios">Servicios</a><a href="{h}#proceso">Proceso</a><a href="{h}#nosotros">Nosotros</a></div>
+      <div><h4>Estudio</h4><a href="{h}#trabajo">Trabajo</a><a href="{h}#servicios">Servicios</a><a href="{h}#proceso">Proceso</a><a href="{h}#precios">Precios</a><a href="{h}#nosotros">Nosotros</a></div>
       <div><h4>Contacto</h4><a data-correo href="#"></a><a data-tel href="#"></a><a href="{h}#contacto">Escríbenos</a></div>
       <div><h4>Ubicación</h4><address>Tijuana, Baja California<br>México</address></div>
       <div data-redes><h4>Redes</h4><a data-red="instagram" href="#">Instagram</a><a data-red="facebook" href="#">Facebook</a><a data-red="linkedin" href="#">LinkedIn</a><a data-red="github" href="#">GitHub</a></div>

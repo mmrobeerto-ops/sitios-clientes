@@ -158,6 +158,35 @@ css = '''<style>
 .pc-input{display:flex;gap:8px;padding:10px 12px;background:#1F2C33}
 .pc-input input{flex:1;min-width:0;border:0;border-radius:999px;padding:0 16px;height:44px;background:#2A3942;color:#E9EDEF;font:inherit;outline:none}
 .pc-input .pill{height:44px;width:44px;padding:0}
+
+/* Precios */
+.price-group{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line);margin:0 0 0}
+.price-group span{color:var(--ink-3);letter-spacing:.08em}
+.price-group+.prices{margin-bottom:clamp(48px,6vw,80px)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.price{padding:28px 28px 32px 0;display:flex;flex-direction:column;gap:12px}
+.price+.price{padding-left:28px;border-left:1px solid var(--line)}
+.price h3{font-size:22px;font-weight:500;letter-spacing:-.025em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price .tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:3px 10px;border-radius:999px}
+.price .amt{font-size:clamp(28px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.price .amt small{font-size:16px;color:var(--ink-2);font-weight:400;letter-spacing:0}
+.price .was{font-size:14px;color:var(--ink-3)}
+.price .was s{text-decoration-thickness:1px}
+.price p{color:var(--ink-2);font-size:16px}
+.price ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink-2)}
+.price li::before{content:"— ";color:var(--copper)}
+.launch{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);background:var(--surface);padding:10px 16px;border-radius:999px;margin-bottom:clamp(36px,4vw,56px)}
+.launch b{color:var(--accent);font-weight:600}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;border-top:1px solid var(--line);padding-top:28px;font-size:15px;color:var(--ink-2)}
+.terms b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.price-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:clamp(36px,4vw,56px)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill.ghost:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:960px){
+  .prices,.terms{grid-template-columns:1fr}
+  .price,.price+.price{padding:28px 0;border-left:0}
+  .price+.price{border-top:1px solid var(--line)}
+}
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
 .faq .acc{border-top:1px solid var(--line)}
@@ -372,6 +401,34 @@ body = f'''
   </div>
 </section>
 
+<section class="sec" id="precios">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Precios</h2><span class="label">En pesos mexicanos</span></div>
+    <p class="launch rv"><b>−30%</b> Precio de lanzamiento: estamos empezando y queremos que crezcas con nosotros.</p>
+    <p class="price-group rv">Pago único <span>Lo dejamos funcionando</span></p>
+    <div class="prices rv">
+      <div class="price"><h3>Página de una sección</h3><div class="amt">$2,800 – $4,900</div><span class="was">Precio normal <s>$4,000 – $7,000</s></span><p>Una página directa que convierte visitas en mensajes y llamadas.</p><ul><li>Diseño para celular</li><li>Botón de WhatsApp y llamada</li><li>Ficha de Google conectada</li></ul></div>
+      <div class="price"><h3>Sitio de 4 a 6 secciones</h3><div class="amt">$5,600 – $10,500</div><span class="was">Precio normal <s>$8,000 – $15,000</s></span><p>Tu negocio completo en línea: servicios, fotos, opiniones y contacto, listo para que te encuentren en Google.</p><ul><li>Servicios, galería y contacto</li><li>Formulario de cotización</li><li>Bilingüe si lo necesitas</li></ul></div>
+      <div class="price"><h3>Agente de IA para WhatsApp</h3><div class="amt">$3,500 – $8,400</div><span class="was">Precio normal <s>$5,000 – $12,000</s></span><p>Contesta a tus clientes día y noche, aparta citas y te pasa solo a los que están listos para comprar.</p><ul><li>Entrenado con tus precios y horarios</li><li>Pasa la plática a una persona</li><li>Registro de prospectos</li></ul></div>
+    </div>
+    <p class="price-group rv">Mensualidades <span>Nos quedamos contigo</span></p>
+    <div class="prices rv">
+      <div class="price"><h3>Presencia</h3><div class="amt">$350 – $630 <small>/mes</small></div><span class="was">Precio normal <s>$500 – $900</s></span><p>Tu página siempre en línea, rápida y segura, sin que tengas que pensar en ella.</p><ul><li>Hosting y dominio</li><li>Mantenimiento y respaldos</li><li>Cambios menores incluidos</li></ul></div>
+      <div class="price"><h3>Crecimiento <span class="tag">Más elegido</span></h3><div class="amt">$2,100 – $3,500 <small>/mes</small></div><span class="was">Precio normal <s>$3,000 – $5,000</s></span><p>Más clientes cada mes: manejamos tus redes y tus campañas para que el teléfono suene.</p><ul><li>Todo lo de Presencia</li><li>Manejo de redes sociales</li><li>Campañas en Meta y Google</li></ul></div>
+      <div class="price"><h3>Pro</h3><div class="amt">$3,500 – $5,600 <small>/mes</small></div><span class="was">Precio normal <s>$5,000 – $8,000</s></span><p>Menos trabajo para ti: además de atraer clientes, la IA los atiende por WhatsApp.</p><ul><li>Todo lo de Crecimiento</li><li>Agente de IA para WhatsApp</li><li>Reporte mensual de resultados</li></ul></div>
+    </div>
+    <div class="terms rv">
+      <div><b>Dominio</b>Lo que cuesta el dominio más un pequeño cargo de gestión, cobrado por año.</div>
+      <div><b>Publicidad y WhatsApp</b>Lo que inviertes en anuncios se paga directo a Meta o Google. El uso de la API de WhatsApp también se paga aparte y te lo incluimos en la cotización.</div>
+      <div><b>Forma de pago</b>50% de anticipo y 50% al entregar. Las mensualidades son con un mínimo de 3 meses.</div>
+      <div><b>Recomienda y gana</b>Te regalamos un mes gratis por cada cliente que nos recomiendes.</div>
+      <div><b>Revisión gratis</b>10 minutos para revisar tu página o tu ficha de Google y decirte qué mejorar.</div>
+      <div><b>Precio exacto</b>El rango depende del contenido y las funciones. Te mandamos la cotización cerrada antes de empezar.</div>
+    </div>
+    <div class="price-cta rv"><a href="#contacto" class="pill">Pedir cotización</a><a href="#demo" class="pill ghost">Probar el agente de IA</a></div>
+  </div>
+</section>
+
 <section class="sec" id="nosotros" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv"><h2>Nosotros</h2><span class="label">Tetl · piedra</span></div>
@@ -412,7 +469,7 @@ body = f'''
   <div class="wrap faq">
     <h2 class="rv">Preguntas frecuentes</h2>
     <div class="acc small rv" data-acc>
-      <details><summary>¿Cuánto cuesta trabajar con Tetl Digital? <span class="chev"></span></summary><div class="body">Depende de lo que necesites: no cuesta lo mismo una página de presentación que una plataforma con cuentas y agente de IA. Nos cuentas tu proyecto y te mandamos una cotización clara, sin letras chiquitas.</div></details>
+      <details><summary>¿Cuánto cuesta trabajar con Tetl Digital? <span class="chev"></span></summary><div class="body">Una página de una sección empieza en $2,800 MXN y un sitio completo en $5,600, con precio de lanzamiento. Las mensualidades van desde $350. Revisa los <a href="#precios">precios</a> y te mandamos una cotización clara, sin letras chiquitas.</div></details>
       <details><summary>¿Qué incluye? <span class="chev"></span></summary><div class="body">Diseño, programación, dominio configurado, certificado HTTPS, hosting en nuestros servidores y la protección de TZANIX. No tienes que contratar nada por separado.</div></details>
       <details><summary>¿Cuánto tarda? <span class="chev"></span></summary><div class="body">Te damos una fecha de entrega al cotizar, según el alcance. Durante el desarrollo ves avances reales, no solo promesas.</div></details>
       <details><summary>¿Puedo cambiar textos y fotos después? <span class="chev"></span></summary><div class="body">Sí. Nos mandas el cambio por WhatsApp y lo hacemos, o te dejamos un panel para que tú lo edites.</div></details>
