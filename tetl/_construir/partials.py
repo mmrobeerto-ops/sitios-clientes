@@ -71,7 +71,7 @@ def footer(root, home):
       <div data-redes><h4>Redes</h4><a data-red="instagram" href="#">Instagram</a><a data-red="facebook" href="#">Facebook</a><a data-red="linkedin" href="#">LinkedIn</a><a data-red="github" href="#">GitHub</a></div>
     </div>
     <svg class="big" viewBox="0 0 {_b["WW"]:g} {_b["WH"]:g}" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="{WORD}"/></svg>
-    <div class="legal"><span>© <span data-yr></span> Tetl Digital · Páginas web, IA y servidores</span><span class="tagline">Hecho para competir en el mundo · Est. México</span></div>
+    <div class="legal"><span>© <span data-yr></span> Tetl Digital · Páginas web, IA y servidores</span><span class="tagline">Hecho en la frontera para competir en el mundo · Est. Tijuana, México</span></div>
   </div>
 </footer>
 <script src="{root}tetl.js"></script>
