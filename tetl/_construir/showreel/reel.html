@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- Showreel de Tetl. Se renderiza cuadro por cuadro con render.js: window.render(t) dibuja el segundo t. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0E0F11;font-family:"Inter Tight",system-ui,sans-serif}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.orb{position:absolute;border-radius:50%}
+.wl{background:radial-gradient(circle at 32% 28%,#fff 0,#F4F3EF 30%,#D9D7D1 70%,#BDBBB4 100%);box-shadow:0 40px 80px -30px rgba(0,0,0,.25)}
+.dk{background:radial-gradient(circle at 32% 28%,#4A4D55 0,#24262B 40%,#111214 80%);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.amb{background:radial-gradient(circle at 35% 30%,#FFC9A8 0,#F28B55 35%,#E06D3B 60%,#9C3E15 100%);box-shadow:0 0 120px 30px rgba(224,109,59,.45)}
+.logo{width:760px}
+.logo svg{width:100%;height:auto;display:block}
+.frame{position:absolute;background:#0A0A0A;overflow:hidden}
+.laptop{width:1240px;height:775px;border-radius:22px;padding:34px 18px 18px;box-shadow:0 60px 120px -40px rgba(0,0,0,.6)}
+.laptop .bar{position:absolute;top:12px;left:22px;display:flex;gap:8px}.laptop .bar i{width:11px;height:11px;border-radius:50%;background:#3A3C42}
+.scr{width:100%;height:100%;overflow:hidden;border-radius:6px;background:#fff;position:relative}
+.scr img{width:100%;display:block;position:absolute;left:0;top:0}
+.phone{width:330px;height:700px;border-radius:52px;padding:12px;box-shadow:0 60px 120px -40px rgba(0,0,0,.55)}
+.phone .scr{border-radius:40px}
+.dot{position:absolute;border-radius:50%;background:#fff}
+.chat{background:#0B141A}
+.bub{position:absolute;left:22px;right:22px;font-size:21px;line-height:1.35;padding:14px 18px;border-radius:18px;max-width:84%}
+.bub.in{background:#202C33;color:#E9EDEF;border-top-left-radius:4px}
+.bub.out{background:#005C4B;color:#E9EDEF;left:auto;border-top-right-radius:4px}
+.chead{position:absolute;left:0;right:0;top:0;height:92px;background:#1F2C33;display:flex;align-items:center;gap:14px;padding:30px 22px 0;color:#E9EDEF;font-size:20px;font-weight:600}
+.chead i{width:44px;height:44px;border-radius:50%;background:#E06D3B;display:grid;place-items:center;font-style:normal;color:#0E0F11}
+.chead small{display:block;font-size:14px;color:#8696A0;font-weight:400}
+.node{position:absolute;border-radius:28px;display:grid;place-items:center;color:#F4F4F2;font-size:40px;font-weight:600;letter-spacing:-.02em;border:2px solid #2A2D33;background:#1C1E22}
+.node.acc{border-color:#E06D3B;box-shadow:0 0 80px -10px rgba(224,109,59,.55)}
+.url{position:absolute;left:50%;transform:translateX(-50%);font-size:34px;color:#55585F;letter-spacing:.02em}
+.tag{position:absolute;font-size:28px;font-weight:500;letter-spacing:-.01em}
+</style></head>
+<body>
+
+<!-- 1 · Intro claro -->
+<div class="sc" id="s1" style="background:#ECEAE4">
+  <div class="orb wl" id="s1a" style="width:520px;height:520px"></div>
+  <div class="orb wl" id="s1b" style="width:300px;height:300px"></div>
+  <div class="orb wl" id="s1c" style="width:180px;height:180px"></div>
+  <div class="orb amb" id="s1d" style="width:70px;height:70px"></div>
+  <div class="c logo" id="s1l">@@LOGO_NEGRO@@</div>
+</div>
+
+<!-- 2 · Oscuro con orbe ámbar -->
+<div class="sc" id="s2" style="background:#0E0F11">
+  <div class="orb dk" id="s2a" style="width:900px;height:900px"></div>
+  <div class="orb dk" id="s2b" style="width:420px;height:420px"></div>
+  <div class="orb amb" id="s2o" style="width:90px;height:90px"></div>
+  <div class="c logo" id="s2l">@@LOGO_BLANCO@@</div>
+</div>
+
+<!-- 3 · La piedra -->
+<div class="sc" id="s3" style="background:#EEEBE3">
+  <div id="s3p"></div>
+  <img class="c" id="s3s" src="../../sitio/img/tetl-piedra.webp" style="height:640px;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%)">
+</div>
+
+<!-- 4 · Aliado en laptop -->
+<div class="sc" id="s4" style="background:#E06D3B">
+  <div class="frame laptop c" id="s4f"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img id="s4i" src="../../sitio/img/aliado-reel.webp"></div></div>
+</div>
+
+<!-- 5 · Tres teléfonos de Aliado -->
+<div class="sc" id="s5" style="background:#1C1E22">
+  <div class="frame phone" id="s5a"><div class="scr"><img src="../../sitio/img/aliado/registro-movil.webp"></div></div>
+  <div class="frame phone" id="s5b"><div class="scr"><img src="../../sitio/img/aliado-movil.webp"></div></div>
+  <div class="frame phone" id="s5c"><div class="scr"><img src="../../sitio/img/aliado/premio-movil.webp"></div></div>
+</div>
+
+<!-- 6 · Big's: logo -->
+<div class="sc" id="s6" style="background:#C9D9B6">
+  <div class="orb" id="s6o" style="width:760px;height:760px;background:#FCFCF7"></div>
+  <img class="c" id="s6l" src="../../sitio/img/bigs/logo-color.webp" style="width:520px">
+</div>
+
+<!-- 7 · Big's: teléfonos -->
+<div class="sc" id="s7" style="background:#2F5D34">
+  <div class="frame phone" id="s7a"><div class="scr"><img id="s7ai" src="../../sitio/img/bigs/movil-largo.webp"></div></div>
+  <div class="frame phone" id="s7b"><div class="scr"><img src="../../sitio/img/bigs/estimador.webp"></div></div>
+</div>
+
+<!-- 8 · Agente de IA en WhatsApp -->
+<div class="sc" id="s8" style="background:#0E0F11">
+  <div class="orb amb" id="s8o" style="width:120px;height:120px"></div>
+  <div class="frame phone" id="s8f" style="width:400px;height:820px"><div class="scr chat">
+    <div class="chead"><i>T</i><div>@@NEGOCIO@@<small>@@ESTADO@@</small></div></div>
+    <div class="bub out" id="b1" style="top:130px;right:22px">@@Q1@@</div>
+    <div class="bub in" id="b2" style="top:230px">@@A1@@</div>
+    <div class="bub out" id="b3" style="top:470px;right:22px">@@Q2@@</div>
+    <div class="bub in" id="b4" style="top:570px">@@A2@@</div>
+  </div></div>
+</div>
+
+<!-- 9 · TZANIX -->
+<div class="sc" id="s9" style="background:#0E0F11">
+  <div id="s9d"></div>
+  <div class="node" style="left:180px;top:440px;width:300px;height:200px;font-size:30px;color:#8E929B">&#9679;&#9679;&#9679;</div>
+  <div class="node acc" id="s9t" style="left:660px;top:420px;width:420px;height:240px">TZANIX</div>
+  <div class="node" style="left:1260px;top:420px;width:480px;height:240px">aether-core</div>
+</div>
+
+<!-- 10 · Cierre -->
+<div class="sc" id="s10" style="background:#ECEAE4">
+  <div class="orb wl" id="s10a" style="width:640px;height:640px"></div>
+  <div class="orb wl" id="s10b" style="width:260px;height:260px"></div>
+  <div class="orb amb" id="s10o" style="width:80px;height:80px"></div>
+  <div class="c logo" id="s10l" style="width:640px">@@LOGO_NEGRO@@</div>
+  <div class="url" id="s10u" style="top:720px">aureasystems.mx</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const io = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;          // ease in-out
+const out = x => 1 - Math.pow(1 - x, 4);                                     // ease out
+const k = (t, a, b) => cl((t - a) / (b - a));                                // 0..1 entre a y b
+const pos = (el, x, y, s = 1, extra = '') => { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.transform = `translate(-50%,-50%) scale(${s}) ${extra}`; };
+
+// Escenas: [id, inicio, fin]
+const S = [['s1',0,3.6],['s2',3.6,6.2],['s3',6.2,8.8],['s4',8.8,12],['s5',12,14.8],['s6',14.8,16.8],['s7',16.8,19.8],['s8',19.8,24],['s9',24,26.8],['s10',26.8,31]];
+const FADE = .22;
+
+// partículas fijas (semilla)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const parts = Array.from({length: 90}, () => ({x: rnd()*1920, y: rnd()*1080, r: 1 + rnd()*3.5, v: 10 + rnd()*40, p: rnd()*6.28, c: rnd() < .25}));
+parts.forEach(p => { const d = document.createElement('i'); d.className = 'dot'; d.style.width = d.style.height = p.r*2 + 'px'; d.style.background = p.c ? '#E06D3B' : '#55585F'; $('s3p').appendChild(d); p.el = d; });
+const flows = Array.from({length: 14}, (_, i) => ({o: i / 14, bad: i % 3 === 1}));
+flows.forEach(f => { const d = document.createElement('i'); d.className = 'dot'; d.style.width = d.style.height = '18px'; d.style.background = f.bad ? '#E5484D' : '#1DB954'; $('s9d').appendChild(d); f.el = d; });
+
+window.render = t => {
+  for (const [id, a, b] of S) {
+    const o = Math.min(k(t, a - FADE, a + FADE * 0), 1 - k(t, b, b + FADE));
+    $(id).style.opacity = (t >= a - FADE && t <= b + FADE) ? Math.max(0, o) : 0;
+  }
+  // 1
+  { const u = t; const f = out(k(u, .3, 1.6));
+    pos($('s1a'), 1420 - u*18, 330 + Math.sin(u)*14); pos($('s1b'), 420 + u*10, 760 - u*8); pos($('s1c'), 1650, 860 + Math.sin(u*1.3)*12); pos($('s1d'), 560 + u*40, 300 + Math.sin(u*2)*20);
+    $('s1l').style.opacity = f; $('s1l').style.filter = `blur(${(1-f)*24}px)`; $('s1l').style.transform = `translate(-50%,-50%) scale(${1.12 - .12*f})`; }
+  // 2
+  { const u = t - 3.6;
+    pos($('s2a'), 1500, 820, 1 + u*.03); pos($('s2b'), 300, 220 + u*12);
+    const p = io(k(u, 0, 2.6)); pos($('s2o'), 200 + p*1500, 820 - Math.sin(p*3.14)*560);
+    const f = out(k(u, .2, 1)); $('s2l').style.opacity = f; $('s2l').style.transform = `translate(-50%,-50%) translateY(${(1-f)*40}px)`; }
+  // 3
+  { const u = t - 6.2;
+    parts.forEach(p => { p.el.style.left = p.x + 'px'; p.el.style.top = (p.y - u*p.v) + 'px'; p.el.style.opacity = .3 + .7*Math.abs(Math.sin(p.p + u*2)); });
+    const s = $('s3s'); s.style.transform = `translate(-50%,-50%) scale(${.9 + u*.05}) rotate(${-2 + u*1.2}deg)`;  }
+  // 4
+  { const u = t - 8.8; const f = out(k(u, 0, .7));
+    $('s4f').style.transform = `translate(-50%,-50%) translateY(${(1-f)*300}px) scale(${.94 + .06*f})`;
+    const img = $('s4i'); const h = img.offsetHeight - 739; img.style.transform = `translateY(${-io(k(u, .6, 3.1))*Math.max(0,h)}px)`; }
+  // 5
+  { const u = t - 12;
+    [['s5a',560,0],['s5b',960,.15],['s5c',1360,.3]].forEach(([id, x, d]) => { const f = out(k(u, d, d + .8)); pos($(id), x, 540 + (1-f)*900 - (id === 's5b' ? 30 : 0) + Math.sin(u*1.5 + x)*6, id === 's5b' ? 1.08 : .96); }); }
+  // 6
+  { const u = t - 14.8; const f = out(k(u, 0, .9));
+    pos($('s6o'), 960, 540, .6 + .4*f + u*.03); $('s6l').style.transform = `translate(-50%,-50%) scale(${.7 + .3*f}) rotate(${(1-f)*-8}deg)`; $('s6l').style.opacity = f; }
+  // 7
+  { const u = t - 16.8;
+    const fa = out(k(u, 0, .7)), fb = out(k(u, .2, .9));
+    pos($('s7a'), 760, 540 + (1-fa)*900, 1.05, `rotate(-4deg)`); pos($('s7b'), 1180, 560 + (1-fb)*900, 1, `rotate(4deg)`);
+    const img = $('s7ai'); const h = img.offsetHeight - 676; img.style.transform = `translateY(${-io(k(u, .7, 2.9))*Math.max(0,h)}px)`; }
+  // 8
+  { const u = t - 19.8; const f = out(k(u, 0, .6));
+    pos($('s8f'), 960, 540 + (1-f)*900); pos($('s8o'), 1360 + Math.sin(u)*30, 300 + Math.cos(u*1.2)*30);
+    [['b1',.5],['b2',1.3],['b3',2.4],['b4',3.1]].forEach(([id, d]) => { const g = out(k(u, d, d + .35)); const b = $(id); b.style.opacity = g; b.style.transform = `translateY(${(1-g)*16}px)`; }); }
+  // 9
+  { const u = t - 24;
+    flows.forEach(fl => { const p = ((u*.55 + fl.o) % 1); let x = 480 + p*800; let op = 1;
+      if (fl.bad && x > 650) { op = 1 - cl((x - 650) / 40); x = 650; }
+      if (!fl.bad && x > 1080) x = 1080 + (x - 1080) * .5;
+      fl.el.style.left = (x - 9) + 'px'; fl.el.style.top = (531 + (fl.o*7 % 1 - .5)*40) + 'px'; fl.el.style.opacity = op * cl(p*6); });
+    $('s9t').style.boxShadow = `0 0 ${80 + 40*Math.sin(u*4)}px -10px rgba(224,109,59,.6)`; }
+  // 10
+  { const u = t - 26.8; const f = out(k(u, .3, 1.5)), g = out(k(u, 1, 2));
+    pos($('s10a'), 1500 - u*10, 900 + Math.sin(u)*10); pos($('s10b'), 330, 260 + u*8); pos($('s10o'), 420 + u*60, 820 - u*30);
+    $('s10l').style.opacity = f; $('s10l').style.filter = `blur(${(1-f)*20}px)`; $('s10l').style.transform = `translate(-50%,-60%) scale(${1.1 - .1*f})`;
+    $('s10u').style.opacity = g; }
+};
+window.DUR = 31;
+render(0);
+</script>
+</body></html>
