@@ -118,7 +118,8 @@ MIGRATIONS = {
     "bookings": {"email": "TEXT NOT NULL DEFAULT ''", "zip": "TEXT NOT NULL DEFAULT ''", "size": "TEXT NOT NULL DEFAULT ''",
                  "condition": "TEXT NOT NULL DEFAULT ''", "frequency": "TEXT NOT NULL DEFAULT ''",
                  "addons": "TEXT NOT NULL DEFAULT ''", "contact_pref": "TEXT NOT NULL DEFAULT 'text'",
-                 "estimate_low": "INTEGER", "estimate_high": "INTEGER", "source": "TEXT NOT NULL DEFAULT ''"},
+                 "estimate_low": "INTEGER", "estimate_high": "INTEGER", "source": "TEXT NOT NULL DEFAULT ''",
+                 "photos": "TEXT NOT NULL DEFAULT ''", "photo_token": "TEXT NOT NULL DEFAULT ''"},
 }
 
 # Multiplicadores del cotizador. El precio base de cada paquete = 1/4 acre, terreno mantenido, servicio semanal.
@@ -161,6 +162,8 @@ DEFAULT_SETTINGS = {
     "top_bar_text": "Free estimates.",
     "rating_text": "",           # p. ej. "4.9 stars from 40+ Google reviews" — solo si es real
     "area_cities": "Salem, OR|Keizer, OR|West Salem, OR|South Salem, OR",
+    "area_regions": "",          # una línea por región: "Greater Portland: Portland, Beaverton, Tigard"
+    "map_query": "",             # lugar que centra el mapa de la zona (vacío = ciudad y estado)
     "owner_name": "",
     "about_long": "",
     "promo_text": "Fall leaf cleanup season is here — book early, spots fill fast",

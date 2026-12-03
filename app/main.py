@@ -34,6 +34,31 @@ TZ = ZoneInfo(os.getenv("JARDIN_TZ", "America/Los_Angeles"))   # Salem, OR = hor
 PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 VIDEO_EXT = {".mp4", ".webm", ".mov"}
 MAX_PHOTO = 10 * 1024 * 1024
+# Fotos que manda el cliente con su reserva: privadas, solo se ven en el panel
+BOOKING_PHOTOS, BOOKING_PHOTO_HOURS = 5, 2
+PHOTO_MAGIC = ((b"\xff\xd8\xff", ".jpg"), (b"\x89PNG", ".png"))
+
+
+def sniff_photo(data: bytes) -> str:
+    """Extensión según el contenido real del archivo ('' si no es una foto que aceptemos)."""
+    for magic, ext in PHOTO_MAGIC:
+        if data.startswith(magic):
+            return ext
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    if data[4:8] == b"ftyp" and data[8:12] in (b"heic", b"heix", b"mif1", b"msf1", b"hevc"):
+        return ".heic"
+    return ""
+
+
+def parse_regions(text: str) -> list[dict]:
+    """'Greater Portland: Portland, Beaverton' por línea -> [{name, cities}]"""
+    out = []
+    for line in (text or "").splitlines():
+        name, sep, cities = line.partition(":")
+        if sep and name.strip() and cities.strip():
+            out.append({"name": name.strip(), "cities": [c.strip() for c in re.split(r"[,|]", cities) if c.strip()]})
+    return out[:8]
 MAX_VIDEO = int(os.getenv("JARDIN_MAX_VIDEO_MB", 150)) * 1024 * 1024
 STATUSES = ("pending", "confirmed", "done", "cancelled")
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -345,6 +370,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
     db = Database(db_path or DB_PATH)
     uploads = Path(upload_dir or UPLOAD_DIR)
     uploads.mkdir(parents=True, exist_ok=True)
+    private = uploads.with_name(uploads.name + "-private")   # fuera de /media: nunca se sirve en público
+    private.mkdir(parents=True, exist_ok=True)
     app = FastAPI(title="Lawn care · website and admin", version="2.0.0")
     app.state.db = db
 
@@ -466,6 +493,9 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
             page = page.replace(mark, (STATIC / part).read_text(encoding="utf-8").rstrip("\n"))
         page = page.replace("{{TITLE}}", html.escape(title)).replace("{{DESCRIPTION}}", html.escape(description))
         page = page.replace("{{JSONLD}}", json.dumps({"@context": "https://schema.org", **ld}, ensure_ascii=False).replace("</", "<\\/"))
+        # versión en la URL: tras una actualización el navegador baja el CSS/JS nuevo en vez de usar el guardado
+        for asset in ("site.css", "site.js"):
+            page = page.replace(f'"/assets/{asset}"', f'"/assets/{asset}?v={int((STATIC / asset).stat().st_mtime)}"')
         return HTMLResponse(page)
 
     def place(s: dict) -> str:
@@ -531,6 +561,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         except ValueError:
             public["content_es"] = {}
         public["area_cities"] = [c.strip() for c in s["area_cities"].split("|") if c.strip()]
+        public["area_regions"] = parse_regions(s.get("area_regions", ""))
+        public["map_query"] = s.get("map_query") or ", ".join(x for x in (s.get("city"), s.get("region")) if x)
         public["trust_badges"] = [b.strip() for b in s["trust_badges"].split("|") if b.strip()]
         public["zip_codes"] = zips(s)
         public["whatsapp_link"] = wa_link(s["whatsapp"], f"Hi {s['business_name']}, I'd like a free estimate.")
@@ -571,17 +603,18 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
             raise HTTPException(400, "Invalid date")
         zip_ok = not zips(s) or not body.zip or body.zip.strip() in zips(s)
         bid = "R-" + secrets.token_hex(3).upper()
+        photo_token = secrets.token_urlsafe(16)
         with db.lock:  # comprobar cupo e insertar sin que otra reserva se cuele entre medio
             if not day_info(s, d, 1)[0]["open"]:
                 raise HTTPException(409, "That day is no longer available. Please pick another one.")
             db.execute(
                 "INSERT INTO bookings(id,name,phone,email,address,zip,date,package_id,package_name,size,condition,frequency,"
-                "addons,contact_pref,estimate_low,estimate_high,notes,source,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "addons,contact_pref,estimate_low,estimate_high,notes,source,photo_token,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (bid, body.name.strip(), body.phone, body.email, body.address.strip(), body.zip.strip(), body.date,
                  body.package_id if e else None, e["package"] if e else "", e["size"] if e else "",
                  e["condition"] if e else "", e["frequency"] if e else "", ", ".join(e["addons"]) if e else "",
                  body.contact_pref, e["low"] if e else None, e["high"] if e else None, body.notes.strip(),
-                 clean_source(body.source), time.time()))
+                 clean_source(body.source), photo_token, time.time()))
         L = MSG[body.lang]
         lines = [L["book_hi"].format(biz=s["business_name"]),
                  f"• {L['booking']}: {bid}",
@@ -601,7 +634,29 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         return {"id": bid, "date": body.date, "date_text": fmt_date(body.date), "zip_ok": zip_ok,
                 "estimate_text": estimate_text(e, s["currency_symbol"]) if e else "",
                 "whatsapp_url": wa_link(s["whatsapp"], msg), "sms_url": sms_link(s["phone_display"], msg),
-                "tel_url": tel_link(s["phone_display"])}
+                "tel_url": tel_link(s["phone_display"]), "photo_token": photo_token}
+
+    @app.post("/api/bookings/{bid}/photos")
+    async def booking_photos(bid: str, request: Request, token: str = Form(...), files: list[UploadFile] = File(...)):
+        b = db.one("SELECT photos, photo_token, created FROM bookings WHERE id=?", (bid,))
+        if not b or not b["photo_token"] or not secrets.compare_digest(b["photo_token"], token):
+            raise HTTPException(404, "Booking not found")
+        if time.time() - b["created"] > BOOKING_PHOTO_HOURS * 3600:
+            raise HTTPException(410, "Too late to add photos. Please text them to us.")
+        have = [x for x in b["photos"].split(",") if x]
+        if len(have) + len(files) > BOOKING_PHOTOS:
+            raise HTTPException(400, f"Up to {BOOKING_PHOTOS} photos per booking.")
+        saved = []
+        for f in files:
+            data = await f.read(MAX_PHOTO + 1)
+            ext = sniff_photo(data)
+            if not ext or len(data) > MAX_PHOTO:
+                raise HTTPException(400, "Photos must be JPG, PNG, WEBP or HEIC, up to 10 MB each.")
+            saved.append((f"{bid}-{secrets.token_hex(4)}{ext}", data))
+        for name, data in saved:
+            (private / name).write_bytes(data)
+        db.execute("UPDATE bookings SET photos=? WHERE id=?", (",".join(have + [n for n, _ in saved]), bid))
+        return {"photos": len(have) + len(saved)}
 
     @app.post("/api/visit", status_code=204)
     def record_visit(body: VisitIn, request: Request):
@@ -963,6 +1018,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         b["sms_client"] = sms_link(b["phone"], msg)
         b["tel_client"] = tel_link(b["phone"])
         b["review_client"] = sms_link(b["phone"], review_message(s, b)) if s["google_review_url"] else ""
+        b["photo_urls"] = [f"/api/admin/bookings/{b['id']}/photos/{n}" for n in (b.get("photos") or "").split(",") if n]
+        b.pop("photo_token", None)
         return b
 
     def review_message(s: dict, b: dict) -> str:
@@ -999,6 +1056,13 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         sql += " ORDER BY date, created" if upcoming else " ORDER BY created DESC"
         s = db.settings()
         return [decorate(s, r) for r in db.all(sql + " LIMIT 300", p)]
+
+    @app.get("/api/admin/bookings/{bid}/photos/{name}", dependencies=admin)
+    def booking_photo(bid: str, name: str):
+        b = db.one("SELECT photos FROM bookings WHERE id=?", (bid,))
+        if not b or name not in b["photos"].split(","):
+            raise HTTPException(404, "Photo not found")
+        return FileResponse(private / name, headers={"Cache-Control": "private, max-age=86400"})
 
     @app.patch("/api/admin/bookings/{bid}", dependencies=admin)
     def edit_booking(bid: str, body: BookingPatch):

@@ -41,7 +41,7 @@ button.primary{background:var(--forest);border-color:var(--forest);color:#fff}bu
 .dayh{font:800 22px "Barlow Condensed";text-transform:uppercase;margin:14px 0 2px}
 label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600}
 input,select,textarea{font:15px Inter;padding:9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:70px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+textarea{min-height:70px}.bphotos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bphotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.inline{flex-direction:row;align-items:center;gap:6px}.inline input{width:auto}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .dow{font-size:12px;color:var(--muted);text-align:center;font-weight:700}
 .cd{border:1px solid var(--line);border-radius:8px;padding:6px;min-height:64px;background:var(--card);cursor:pointer;font-size:12px;text-align:left;display:block}
@@ -140,6 +140,7 @@ async function bookings(v) {
         <div>📍 ${esc(b.address)} ${esc(b.zip)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address + " " + b.zip)}" target="_blank" rel="noopener">Map</a></div>
         <div>📞 ${esc(b.phone)}${b.email ? ` · <a href="mailto:${esc(b.email)}">${esc(b.email)}</a>` : ""}</div>
       </div>
+      ${b.photo_urls && b.photo_urls.length ? `<div class="bphotos">${b.photo_urls.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Customer photo" loading="lazy"></a>`).join("")}</div>` : ""}
       ${b.notes ? `<div class="muted" style="margin-top:6px">“${esc(b.notes)}”</div>` : ""}${b.admin_note ? `<div class="muted">Internal note: ${esc(b.admin_note)}</div>` : ""}
       <div class="acts">
         <a class="b sun" href="${esc(b.sms_client)}">💬 Text</a><a class="b" href="${esc(b.tel_client)}">📞 Call</a>
@@ -365,7 +366,7 @@ async function settingsView(v) {
   const F = [["business_name", "Business name"], ["tagline", "Headline (last 2 words are highlighted)"], ["phone_display", "Business phone — used for Call & Text buttons"],
     ["whatsapp", "WhatsApp number (optional)"], ["email", "Email"], ["seo_services", "Main services for Google (e.g. Lawn Care & Landscaping)"], ["city", "City (for Google & page title)"], ["region", "State (e.g. OR)"], ["zone", "Service area text"], ["zip_codes", "ZIP codes you serve (comma separated)"],
     ["hours_text", "Business hours"], ["top_bar_text", "Top bar text (e.g. Free estimates.)"],
-    ["area_cities", "Service area cities (separate with |)"], ["owner_name", "Owner name (About section)"],
+    ["area_cities", "Service area cities (separate with |)"], ["map_query", "Map center for the service area (e.g. Salem, OR)"], ["owner_name", "Owner name (About section)"],
     ["rating_text", "Rating line — only if real (e.g. 4.9 stars from 40+ Google reviews)"],
     ["google_rating", "Google rating (e.g. 4.9) — empty = average of your reviews"], ["google_review_count", "Number of Google reviews — empty = reviews on this site"],
     ["google_maps_url", "Google Maps link to your business (Read them on Google)"],
@@ -390,6 +391,7 @@ async function settingsView(v) {
       <label>A job of yours with the landscape in the background<input type="file" id="bannerfile" accept="image/png,image/jpeg,image/webp"></label>
       <button class="primary" id="bannerup" type="button">Upload photo</button>${banner ? `<button class="danger" id="bannerdel" type="button">Remove</button>` : ""}</div></div>
     <form class="card" id="sf"><div class="grid">${F.map(([k, l]) => `<label>${l}<input name="${k}" value="${esc(settings[k])}"></label>`).join("")}</div>
+    <label style="margin-top:10px">Service area by region — one per line: Region: city, city (empty = city list)<textarea name="area_regions">${esc(settings.area_regions)}</textarea></label>
     <label style="margin-top:10px">About us (short)<textarea name="about">${esc(settings.about)}</textarea></label>
     <label style="margin-top:10px">About us (longer story, optional)<textarea name="about_long">${esc(settings.about_long)}</textarea></label>
     <label style="margin-top:10px">Spanish translations of your content — JSON {"English text": "texto en español"}<textarea name="content_es" style="min-height:160px;font-family:monospace;font-size:12px">${esc(JSON.stringify(JSON.parse(settings.content_es || "{}"), null, 1))}</textarea></label>
@@ -517,6 +519,8 @@ const ES = {
   "PNG with transparent background works best": "Funciona mejor un PNG con fondo transparente", "Upload logo": "Subir logo", "Remove": "Quitar",
   "Homepage background photo": "Foto de fondo de la portada", "No photo yet — the homepage uses a plain green background.": "Todavía no hay foto — la portada usa un fondo verde.",
   "A wide, bright photo of a finished yard works best": "Funciona mejor una foto ancha y con luz de un jardín terminado", "Upload photo": "Subir foto",
+  "Service area by region — one per line: Region: city, city (empty = city list)": "Zona de servicio por región — una por línea: Región: ciudad, ciudad (vacío = lista de ciudades)",
+  "Map center for the service area (e.g. Salem, OR)": "Centro del mapa de la zona de servicio (ej. Salem, OR)", "Customer photo": "Foto del cliente",
   "Panel header photo": "Foto del encabezado del panel", "No photo yet — the panel header is plain.": "Todavía no hay foto — el encabezado del panel es liso.",
   "A job of yours with the landscape in the background": "Un trabajo tuyo con el paisaje de fondo",
   "Business name": "Nombre del negocio", "Headline (last 2 words are highlighted)": "Título principal (las últimas 2 palabras se resaltan)",

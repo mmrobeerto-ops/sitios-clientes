@@ -318,3 +318,31 @@ def test_visit_counter(client):
     assert r["sources"][0] == {"source": "google / maps", "n": 1} and r["devices"][0]["device"] == "mobile"
     assert client.get("/api/admin/summary", headers=ADMIN).json()["visitors_today"] == 1
     assert client.get("/api/admin/visits").status_code == 401
+
+
+def test_booking_photos_are_private(client):
+    setup(client)
+    j = book(client, tomorrow(2)).json()
+    bid, tok, jpg = j["id"], j["photo_token"], b"\xff\xd8\xff\xe0yard"
+    url = f"/api/bookings/{bid}/photos"
+    assert client.post(url, data={"token": "wrong"}, files=[("files", ("a.jpg", jpg, "image/jpeg"))]).status_code == 404
+    assert client.post(url, data={"token": tok}, files=[("files", ("a.jpg", b"not an image", "image/jpeg"))]).status_code == 400
+    six = [("files", (f"{i}.jpg", jpg, "image/jpeg")) for i in range(6)]
+    assert client.post(url, data={"token": tok}, files=six).status_code == 400
+    r = client.post(url, data={"token": tok}, files=six[:2])
+    assert r.status_code == 200 and r.json()["photos"] == 2
+    b = next(x for x in client.get("/api/admin/bookings", headers=ADMIN).json() if x["id"] == bid)
+    assert len(b["photo_urls"]) == 2 and "photo_token" not in b
+    assert client.get(b["photo_urls"][0], headers=ADMIN).content == jpg
+    assert client.get(b["photo_urls"][0]).status_code == 401                       # solo el panel
+    name = b["photo_urls"][0].rsplit("/", 1)[1]
+    assert client.get(f"/media/{name}").status_code == 404                          # nunca en /media
+    assert client.get(f"/api/admin/bookings/{bid}/photos/..%2Ft.db", headers=ADMIN).status_code == 404
+
+
+def test_service_area_regions(client):
+    setup(client, area_regions="Greater Portland: Portland, Beaverton\nnot a region\nSalem area: Salem|Keizer", map_query="")
+    s = client.get("/api/site").json()["settings"]
+    assert s["area_regions"] == [{"name": "Greater Portland", "cities": ["Portland", "Beaverton"]},
+                                 {"name": "Salem area", "cities": ["Salem", "Keizer"]}]
+    assert s["map_query"] == "Salem, OR"

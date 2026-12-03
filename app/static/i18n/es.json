@@ -233,5 +233,19 @@
  "Your ZIP is outside our usual area. We'll let you know if we can make it.": "Su código postal está fuera de nuestra zona habitual. Le avisamos si podemos ir.",
  "That day just filled up. Please pick another one.": "Ese día se acaba de llenar. Por favor elija otro.",
  "Lawn care & landscaping": "Cuidado de césped y paisajismo",
- "Not sure if we cover your street?": "¿No sabe si llegamos a su calle?"
+ "Not sure if we cover your street?": "¿No sabe si llegamos a su calle?",
+ "Pick your service & day": "Elija su servicio y día",
+ "Takes about 2 minutes. No payment now.": "Toma unos 2 minutos. No se paga ahora.",
+ "We confirm by text": "Le confirmamos por mensaje",
+ "We check your yard details and confirm the day and exact price.": "Revisamos los detalles de su patio y le confirmamos el día y el precio exacto.",
+ "We do the job": "Hacemos el trabajo",
+ "Debris hauled away, yard left clean. You pay after the job is done.": "Nos llevamos la basura y dejamos el patio limpio. Usted paga cuando terminamos.",
+ "Photos of your yard": "Fotos de su patio",
+ "(optional)": "(opcional)",
+ "Add up to 5 photos": "Agregue hasta 5 fotos",
+ "Helps us give you an exact price faster.": "Nos ayuda a darle un precio exacto más rápido.",
+ "Uploading photos…": "Subiendo fotos…",
+ "Your photos didn't upload. Please text them to us with the button below.": "Sus fotos no se subieron. Por favor mándenoslas por mensaje con el botón de abajo.",
+ "Remove photo": "Quitar foto",
+ "Service area map": "Mapa de la zona de servicio"
 }

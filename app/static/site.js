@@ -48,6 +48,8 @@ const PATTERNS = [
   [/^— (.+), owner$/, m => `— ${m[1]}, dueño`],
   [/^(\d+)\+ Google reviews$/, m => `Más de ${m[1]} reseñas en Google`],
   [/^Based on (\d+) Google reviews$/, m => `Según ${m[1]} reseñas en Google`],
+  [/^(\d\.\d) on Google$/, m => `${m[1]} en Google`],
+  [/^📷 We got your (\d+) photos?\.$/, m => m[1] === "1" ? "📷 Recibimos su foto." : `📷 Recibimos sus ${m[1]} fotos.`],
 ];
 
 function translateText(node) {
