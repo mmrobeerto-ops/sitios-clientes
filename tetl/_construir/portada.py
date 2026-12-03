@@ -193,21 +193,11 @@ css = '''<style>
 body.home .nav{background:rgba(229,229,224,.86)}
 .hero2{padding:clamp(56px,9vw,140px) 0 clamp(32px,4vw,56px)}
 .hero2 h1{max-width:14ch;font-size:clamp(44px,7.4vw,120px)}
-.strip{position:relative}
-.strip-track{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);scrollbar-width:none;scroll-padding:0 var(--gutter)}
-.strip-track::-webkit-scrollbar{display:none}
-.rc{flex:none;width:min(78vw,980px);aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;position:relative;overflow:hidden;scroll-snap-align:start;background:#0E0F11;border-radius:4px}
-.rc video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.rc:hover video{transform:scale(1.035)}
-.rc-play{position:absolute;right:14px;bottom:12px;width:52px;height:52px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
-.rc-play::before{content:"";border-left:14px solid #F4F4F2;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.rc:hover .rc-play{transform:scale(1.08);background:rgba(20,20,20,.8)}
-.rc-cap{position:absolute;left:16px;bottom:14px;font-size:14px;color:#F4F4F2;background:rgba(14,15,17,.72);padding:6px 12px;border-radius:999px;text-align:left}
-.rc-cap b{font-weight:600}
-.strip-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px}
-.strip-btns{display:flex;gap:8px}
-.strip-btns button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:background .3s}
-.strip-btns button:hover{background:var(--surface)}
+.reel2-box{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#ECEAE4}
+.reel2-box video{width:100%;height:100%;object-fit:cover;display:block}
+.reel2-full{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(14,15,17,.72);color:#F4F4F2;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s}
+.reel2-full::before{content:"";width:12px;height:12px;border:1.6px solid currentColor;border-radius:2px}
+.reel2-full:hover{background:#0E0F11}
 .intro2{padding:clamp(64px,9vw,140px) 0 0}
 .intro2 p{font-size:clamp(22px,2.4vw,36px);line-height:1.3;letter-spacing:-.025em;max-width:30ch}
 .svc2 .label{display:block;margin-bottom:12px}
@@ -234,7 +224,8 @@ body.home .nav{background:rgba(229,229,224,.86)}
 .ind .orb::after{content:"";position:absolute;left:30px;top:20px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD2B5 0,#E06D3B 60%,#A2441A 100%);box-shadow:0 0 40px 8px rgba(224,109,59,.4);transition:transform .8s var(--ease)}
 .ind:hover .orb::after{transform:translate(-20px,-14px)}
 @media (max-width:960px){
-  .rc{width:86vw;aspect-ratio:4/3}
+  .reel2 .wrap{padding:0}
+  .reel2-box{border-radius:0}
   .acc.big .body{grid-template-columns:1fr}
   .acc.big .obj3d{grid-column:1;grid-row:auto;width:min(72%,300px);margin-top:20px}
   .ind-grid{grid-template-columns:1fr}
@@ -245,7 +236,6 @@ body.home .nav{background:rgba(229,229,224,.86)}
 @media (max-width:560px){
   .logo-grid{grid-template-columns:1fr 1fr}
   .logo-grid .you{grid-column:1/-1;aspect-ratio:auto;padding:28px;border-left:0}
-  .strip-nav .label{font-size:13px}
 }
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
@@ -304,17 +294,11 @@ body = f'''
   </div>
 </section>
 
-<section class="strip" aria-label="Proyectos">
-  <div class="strip-track" id="strip">
-      <button class="rc" type="button" data-reel data-start="0" aria-label="Ver showreel: Showreel"><video src="video/clips/tetl.mp4" poster="img/reel/tetl.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Showreel</b> Tetl Digital</span></button>
-      <button class="rc" type="button" data-reel data-start="8.8" aria-label="Ver showreel: Aliado Zona Este"><video src="video/clips/aliado.mp4" poster="img/reel/aliado.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Sitio web</span></button>
-      <button class="rc" type="button" data-reel data-start="19.8" aria-label="Ver showreel: Agente de IA"><video src="video/clips/agente.mp4" poster="img/reel/agente.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Agente de IA</b> WhatsApp</span></button>
-      <button class="rc" type="button" data-reel data-start="12" aria-label="Ver showreel: Aliado Zona Este"><video src="video/clips/aliado-movil.mp4" poster="img/reel/aliado-movil.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Diseño móvil</span></button>
-      <button class="rc" type="button" data-reel data-start="16.8" aria-label="Ver showreel: Big's Lawn Service"><video src="video/clips/bigs.mp4" poster="img/reel/bigs.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Big's Lawn Service</b> Estimador de precios</span></button>
-      <button class="rc" type="button" data-reel data-start="24" aria-label="Ver showreel: TZANIX"><video src="video/clips/tzanix.mp4" poster="img/reel/tzanix.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>TZANIX</b> Seguridad 24/7</span></button>
-      <button class="rc" type="button" data-reel data-start="6.2" aria-label="Ver showreel: Tetl"><video src="video/clips/piedra.mp4" poster="img/reel/piedra.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Tetl</b> Marca</span></button>
-  </div>
-  <div class="wrap strip-nav"><span class="label">Toca un proyecto para ver el showreel</span><span class="strip-btns"><button type="button" id="strip-prev" aria-label="Anterior">←</button><button type="button" id="strip-next" aria-label="Siguiente">→</button></span></div>
+<section class="reel2" aria-label="Showreel de Tetl">
+  <div class="wrap"><div class="reel2-box rv">
+    <video id="reel2" src="video/tetl-showreel-ligero.mp4" poster="video/tetl-showreel-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Showreel de Tetl"></video>
+    <button class="reel2-full" type="button" data-reel data-start="0" aria-label="Ver showreel en pantalla completa"><span>Pantalla completa</span></button>
+  </div></div>
 </section>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Showreel de Tetl" hidden>
@@ -567,25 +551,15 @@ body = f'''
 
 lawn_js = '''<script>
 (() => {
-  const t = document.getElementById("strip"); if (!t) return;
-  const step = d => { const c = t.querySelector(".rc"); t.scrollBy({left: d * (c.offsetWidth + 16), behavior: "smooth"}); };
-  document.getElementById("strip-prev").onclick = () => { stop(); step(-1); };
-  document.getElementById("strip-next").onclick = () => { stop(); step(1); };
-  let timer = null; const stop = () => { clearInterval(timer); timer = null; };
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => {
-    if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({left: 0, behavior: "smooth"}); else step(1);
-  }, 4200);
-  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(e => t.addEventListener(e, stop, {passive: true}));
-  // videos de las tarjetas: se reproducen solos (sin sonido) solo mientras se ven
-  const vids = [...t.querySelectorAll("video")];
-  if (document.documentElement.lang === "en") vids.forEach(v => { if (/agente\.mp4$/.test(v.getAttribute("src"))) v.src = v.getAttribute("src").replace("agente.mp4", "agente-en.mp4"); });
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
-    }), {threshold: .35});
-    vids.forEach(v => io.observe(v));
-  }
+  const v = document.getElementById("reel2"); if (!v) return;
+  const en = document.documentElement.lang === "en";
+  const big = innerWidth >= 1200 && !(navigator.connection && navigator.connection.saveData);
+  if (en || big) { v.src = v.getAttribute("src").replace("tetl-showreel-ligero.mp4", big ? "tetl-showreel" + (en ? "-en" : "") + ".mp4" : "tetl-showreel-ligero-en.mp4"); v.play().catch(() => {}); }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.pause();
+  // pausa cuando no se ve; sigue cuando vuelve a verse
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {threshold: .2}).observe(v);
+  document.querySelector(".reel2-full").addEventListener("click", () => v.pause());
+  document.getElementById("close").addEventListener("click", () => v.play().catch(() => {}));
 })();
 </script>
 </body>
@@ -594,7 +568,7 @@ lawn_js = '''<script>
 
 html = head("Tetl Digital · Páginas web, servidores e IA",
             "Tetl Digital: diseño y desarrollo web, renta y cuidado de servidores, agentes de IA y campañas publicitarias con IA. Desde Tijuana, protegido 24/7 por TZANIX.",
-            "", css + '<link rel="preload" as="image" href="img/reel/tetl.webp" type="image/webp">\n') + nav("", True) + body + footer("", True) + lawn_js
+            "", css + '<link rel="preload" as="image" href="video/tetl-showreel-poster.webp" type="image/webp">\n') + nav("", True) + body + footer("", True) + lawn_js
 html = html.replace('<body>', '<body class="light home">', 1)
 html = html.replace('@@DEMO@@', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demo.json')).read())
 open(B + 'index.html', 'w').write(html)
