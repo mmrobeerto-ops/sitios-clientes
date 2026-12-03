@@ -237,6 +237,30 @@ body.home .nav{background:rgba(229,229,224,.86)}
   .logo-grid{grid-template-columns:1fr 1fr}
   .logo-grid .you{grid-column:1/-1;aspect-ratio:auto;padding:28px;border-left:0}
 }
+
+/* ===== Identidad: greca escalonada (xicalcoliuhqui), raíz y frontera ===== */
+.greca{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2748%27 height=%2724%27 viewBox=%270 0 48 24%27%3E%3Cpath d=%27M0 23 H48 M3 23 V17 H9 V11 H15 V5 H21 V1 H45 V17 H29 V7 H39 V12 H34%27 fill=%27none%27 stroke=%27%23C98A6B%27 stroke-width=%271.6%27/%3E%3C/svg%3E") repeat-x;background-position:center;opacity:.85}
+.greca.abajo{transform:scaleY(-1)}
+.raiz{padding:0;position:relative;overflow:hidden}
+.raiz>.wrap{padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px)}
+.raiz::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2748%27 viewBox=%270 0 48 24%27%3E%3Cpath d=%27M0 23 H48 M3 23 V17 H9 V11 H15 V5 H21 V1 H45 V17 H29 V7 H39 V12 H34%27 fill=%27none%27 stroke=%27%23C98A6B%27 stroke-width=%271%27/%3E%3C/svg%3E") repeat;opacity:.05;pointer-events:none}
+.raiz .label{color:var(--copper)}
+.raiz-vision{font-size:clamp(34px,5vw,76px);max-width:20ch;margin-top:20px}
+.raiz-sub{font-size:clamp(18px,1.5vw,22px);color:var(--ink-2);max-width:52ch;margin-top:28px}
+.raiz-words{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(56px,7vw,104px);border-top:1px solid var(--line);padding-top:clamp(32px,4vw,48px)}
+.raiz-words .glifo{width:56px;height:56px;color:var(--copper);margin-bottom:24px}
+.raiz-words h3{font-size:clamp(30px,2.8vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.raiz-words .lit{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin:10px 0 16px}
+.raiz-words p{color:var(--ink-2)}
+.frontera{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:clamp(56px,7vw,104px);padding-top:24px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.frontera span:nth-child(2){color:var(--copper)}
+.hero-tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.hero-tag::before{content:"";width:72px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2712%27 viewBox=%270 0 48 24%27%3E%3Cpath d=%27M0 23 H48 M3 23 V17 H9 V11 H15 V5 H21 V1 H45 V17 H29 V7 H39 V12 H34%27 fill=%27none%27 stroke=%27%23B4501F%27 stroke-width=%272.2%27/%3E%3C/svg%3E") repeat-x;background-size:24px 12px}
+@media (max-width:960px){
+  .raiz-words{grid-template-columns:1fr}
+  .frontera{flex-direction:column}
+}
+@media (max-width:560px){.hero-tag{font-size:12px;letter-spacing:.1em;gap:10px}.hero-tag::before{width:48px}}
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
 .faq .acc{border-top:1px solid var(--line)}
@@ -290,6 +314,7 @@ body = f'''
 
 <section class="hero2">
   <div class="wrap">
+    <p class="hero-tag rv">Tijuana, México · Para el mundo</p>
     <h1 class="rv">Tetl Digital: páginas web e IA que le traen clientes a tu negocio.</h1>
   </div>
 </section>
@@ -324,6 +349,22 @@ body = f'''
       <details><summary>Optimizador <span class="chev"></span></summary><div class="body">Para negocios con equipo en la calle: reparte a tus conductores, cuadrillas o técnicos por zona y horario para que hagan más trabajos con menos vueltas, y les manda su plan por WhatsApp.<ul><li>Conductores y cuadrillas</li><li>Zonas y horarios</li><li>Plan diario por WhatsApp</li></ul><img class="obj3d" src="img/objetos/automatizacion.webp" alt="" width="600" height="600" loading="lazy"></div></details>
     </div>
   </div>
+</section>
+
+<section class="sec dark raiz" id="raiz">
+  <div class="greca" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="label rv">Nuestra raíz · Nuestra visión</span>
+    <h2 class="rv raiz-vision">Que cualquier negocio mexicano tenga la tecnología de los grandes y compita en el mundo.</h2>
+    <p class="rv raiz-sub">Venimos de Tijuana, donde México y el mundo se cruzan todos los días. Y llevamos en el nombre una palabra náhuatl, porque nuestra tecnología también tiene raíz.</p>
+    <div class="raiz-words">
+      <article class="rv"><svg class="glifo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 90 V70 H30 V50 H50 V30 H70 V10 H90 V90 Z"/><path d="M70 90 V50 H50"/></svg><h3>Tetl</h3><p class="lit">piedra</p><p>Lo que construimos se talla para durar: código limpio, servidores propios y nada de plantillas.</p></article>
+      <article class="rv"><svg class="glifo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="10" y="30" width="34" height="40"/><rect x="56" y="30" width="34" height="40"/><path d="M50 10 V90" stroke-dasharray="4 6"/></svg><h3>Nepantla</h3><p class="lit">estar en medio</p><p>Vivimos entre dos mundos: México y Estados Unidos, español e inglés. Por eso tu página habla los dos idiomas y llega a clientes de los dos lados.</p></article>
+      <article class="rv"><svg class="glifo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 90 H90 V10 H30 V70 H70 V30 H50 V50"/></svg><h3>Toltecáyotl</h3><p class="lit">el arte de hacer las cosas bien</p><p>Así llamaban los antiguos nahuas a la excelencia en el oficio. Así cuidamos cada página, cada agente y cada campaña.</p></article>
+    </div>
+    <div class="frontera rv"><span>Hecho en Tijuana</span><span>32.5° N · 117.0° O</span><span>A minutos de San Diego</span><span>Para el mundo</span></div>
+  </div>
+  <div class="greca abajo" aria-hidden="true"></div>
 </section>
 
 <section class="logos" aria-label="Clientes">
@@ -479,7 +520,7 @@ body = f'''
     <div class="sec-head rv"><h2>Nosotros</h2><span class="label">Tetl · piedra</span></div>
     <div class="about">
       <div class="rv">
-        <p class="story"><b>Tetl</b> significa piedra en náhuatl. Durante siglos, lo que tenía que durar se tallaba en piedra. Hoy lo construimos en la web.</p>
+        <p class="story"><b>Tetl Digital</b> es un equipo de Tijuana que construye sus propias herramientas, para que tu negocio no dependa de nadie más.</p>
         <p class="sub">Hacemos nuestras propias herramientas porque una página rápida y segura no se logra con plantillas, sino tallando cada detalle y controlando toda la infraestructura.</p>
       </div>
       <div class="tools rv">
@@ -495,9 +536,9 @@ body = f'''
   </div>
 </section>
 
-<section class="sec light" id="simbolo">
+<section class="sec dark" id="simbolo">
   <div class="wrap symbol">
-    <figure class="stone rv" id="stone"><div class="tilt"><div class="obj" id="stone-obj"><img src="img/tetl-piedra.webp" alt="Símbolo de Tetl: bloque de piedra negra tallada con incrustaciones de cobre" width="310" height="340" loading="lazy"><i class="sheen"></i></div></div><figcaption class="tagline">Hecho para competir en el mundo · Est. México</figcaption></figure>
+    <figure class="stone rv" id="stone"><div class="tilt"><div class="obj" id="stone-obj"><img src="img/tetl-piedra.webp" alt="Símbolo de Tetl: bloque de piedra negra tallada con incrustaciones de cobre" width="310" height="340" loading="lazy"><i class="sheen"></i></div></div><figcaption class="tagline">Hecho en la frontera para competir en el mundo · Est. Tijuana, México</figcaption></figure>
     <div>
       <span class="label rv">El símbolo</span>
       <h2 class="rv" style="margin-top:16px;max-width:14ch">Un monolito, no un molde.</h2>
