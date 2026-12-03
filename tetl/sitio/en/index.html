@@ -220,10 +220,10 @@ body.home .nav{background:rgba(229,229,224,.86)}
 .strip-track{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);scrollbar-width:none;scroll-padding:0 var(--gutter)}
 .strip-track::-webkit-scrollbar{display:none}
 .rc{flex:none;width:min(78vw,980px);aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;position:relative;overflow:hidden;scroll-snap-align:start;background:#0E0F11;border-radius:4px}
-.rc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.rc:hover img{transform:scale(1.035)}
-.rc-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
-.rc-play::before{content:"";border-left:18px solid #F4F4F2;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.rc video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.rc:hover video{transform:scale(1.035)}
+.rc-play{position:absolute;right:14px;bottom:12px;width:52px;height:52px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.rc-play::before{content:"";border-left:14px solid #F4F4F2;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .rc:hover .rc-play{transform:scale(1.08);background:rgba(20,20,20,.8)}
 .rc-cap{position:absolute;left:16px;bottom:14px;font-size:14px;color:#F4F4F2;background:rgba(14,15,17,.72);padding:6px 12px;border-radius:999px;text-align:left}
 .rc-cap b{font-weight:600}
@@ -345,13 +345,13 @@ body.home .nav{background:rgba(229,229,224,.86)}
 
 <section class="strip" aria-label="Projects">
   <div class="strip-track" id="strip">
-      <button class="rc" type="button" data-reel data-start="0" aria-label="Watch showreel"><img src="../img/reel/tetl.webp" alt="Tetl showreel" width="1280" height="720" loading="eager"><span class="rc-play"></span><span class="rc-cap"><b>Showreel</b> Tetl Digital</span></button>
-      <button class="rc" type="button" data-reel data-start="8.8" aria-label="Watch showreel: Aliado Zona Este"><img src="../img/reel/aliado.webp" alt="Aliado Zona Este website on desktop" width="1280" height="720" loading="eager"><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Website</span></button>
-      <button class="rc" type="button" data-reel data-start="19.8" aria-label="Watch showreel: AI agent"><img src="../img/reel/agente.webp" alt="AI agent replying on WhatsApp" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>AI agent</b> WhatsApp</span></button>
-      <button class="rc" type="button" data-reel data-start="12" aria-label="Watch showreel: Aliado Zona Este"><img src="../img/reel/aliado-movil.webp" alt="Aliado Zona Este website on phones" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Mobile design</span></button>
-      <button class="rc" type="button" data-reel data-start="16.8" aria-label="Watch showreel: Big's Lawn Service"><img src="../img/reel/bigs.webp" alt="Big's Lawn Service website on phones" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Big's Lawn Service</b> Price estimator</span></button>
-      <button class="rc" type="button" data-reel data-start="24" aria-label="Watch showreel: TZANIX"><img src="../img/reel/tzanix.webp" alt="Diagram of TZANIX protecting a website" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>TZANIX</b> 24/7 security</span></button>
-      <button class="rc" type="button" data-reel data-start="6.2" aria-label="Watch showreel: Tetl"><img src="../img/reel/piedra.webp" alt="Tetl symbol carved in stone" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Tetl</b> Brand</span></button>
+      <button class="rc" type="button" data-reel data-start="0" aria-label="Watch showreel"><video src="../video/clips/tetl.mp4" poster="../img/reel/tetl.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Showreel</b> Tetl Digital</span></button>
+      <button class="rc" type="button" data-reel data-start="8.8" aria-label="Watch showreel: Aliado Zona Este"><video src="../video/clips/aliado.mp4" poster="../img/reel/aliado.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Website</span></button>
+      <button class="rc" type="button" data-reel data-start="19.8" aria-label="Watch showreel: AI agent"><video src="../video/clips/agente.mp4" poster="../img/reel/agente.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>AI agent</b> WhatsApp</span></button>
+      <button class="rc" type="button" data-reel data-start="12" aria-label="Watch showreel: Aliado Zona Este"><video src="../video/clips/aliado-movil.mp4" poster="../img/reel/aliado-movil.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Mobile design</span></button>
+      <button class="rc" type="button" data-reel data-start="16.8" aria-label="Watch showreel: Big's Lawn Service"><video src="../video/clips/bigs.mp4" poster="../img/reel/bigs.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Big's Lawn Service</b> Price estimator</span></button>
+      <button class="rc" type="button" data-reel data-start="24" aria-label="Watch showreel: TZANIX"><video src="../video/clips/tzanix.mp4" poster="../img/reel/tzanix.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>TZANIX</b> 24/7 security</span></button>
+      <button class="rc" type="button" data-reel data-start="6.2" aria-label="Watch showreel: Tetl"><video src="../video/clips/piedra.mp4" poster="../img/reel/piedra.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="rc-play"></span><span class="rc-cap"><b>Tetl</b> Brand</span></button>
   </div>
   <div class="wrap strip-nav"><span class="label">Tap a project to watch the showreel</span><span class="strip-btns"><button type="button" id="strip-prev" aria-label="Previous">←</button><button type="button" id="strip-next" aria-label="Next">→</button></span></div>
 </section>
@@ -626,6 +626,16 @@ body.home .nav{background:rgba(229,229,224,.86)}
     if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({left: 0, behavior: "smooth"}); else step(1);
   }, 4200);
   ["pointerdown", "wheel", "touchstart", "keydown"].forEach(e => t.addEventListener(e, stop, {passive: true}));
+  // videos de las tarjetas: se reproducen solos (sin sonido) solo mientras se ven
+  const vids = [...t.querySelectorAll("video")];
+  if (document.documentElement.lang === "en") vids.forEach(v => { if (/agente\.mp4$/.test(v.getAttribute("src"))) v.src = v.getAttribute("src").replace("agente.mp4", "agente-en.mp4"); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    }), {threshold: .35});
+    vids.forEach(v => io.observe(v));
+  }
 })();
 </script>
 </body>
