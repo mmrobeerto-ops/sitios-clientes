@@ -21,6 +21,7 @@ Frase corta: *Un monolito, no un molde.*
 | `tetl-palabra-*.svg` | Solo la palabra TETL |
 | `tetl-app.svg`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon.ico` | Ícono de app y pestaña |
 | `og.jpg` | Imagen al compartir el enlace (1200×630) |
+| `tetl-logo-3d.webp` / `.png` | Logo 3D completo (cubo + TETL + "Digital & AI Product"), fondo transparente. Solo sobre fondos claros |
 | `tetl-concepto-3d.jpg` | Render 3D del monolito tallado (pieza de marca, no logo) |
 | `tzanix/` | Logo de TZANIX en negro y crema (PNG transparente) |
 

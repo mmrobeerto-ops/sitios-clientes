@@ -107,6 +107,8 @@ css = '''<style>
 .step p{color:var(--ink-2);font-size:16px}
 
 /* Nosotros */
+.firma{margin:0 auto clamp(48px,7vw,104px);width:min(100%,600px)}
+.firma img{width:100%;height:auto;display:block}
 .about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
 .about .story{font-size:clamp(24px,2.6vw,38px);letter-spacing:-.035em;line-height:1.2}
 .about .story b{font-weight:600}
@@ -518,6 +520,7 @@ body = f'''
 <section class="sec" id="nosotros" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv"><h2>Nosotros</h2><span class="label">Tetl · piedra</span></div>
+    <figure class="firma rv"><img src="marca/tetl-logo-3d.webp" alt="Logo de Tetl Digital: monolito de piedra tallada junto a la palabra TETL" width="1444" height="502" loading="lazy"></figure>
     <div class="about">
       <div class="rv">
         <p class="story"><b>Tetl Digital</b> es un equipo de Tijuana que construye sus propias herramientas, para que tu negocio no dependa de nadie más.</p>

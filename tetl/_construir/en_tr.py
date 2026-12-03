@@ -98,6 +98,7 @@ EN = {
 "Blindado": "Armored",
 "TZANIX vigila cada sitio desde el primer día, no como un extra.": "TZANIX guards every site from day one, not as an add-on.",
 "Símbolo de Tetl: bloque de piedra negra tallada con incrustaciones de cobre": "Tetl symbol: a carved black stone block with copper inlays",
+"Logo de Tetl Digital: monolito de piedra tallada junto a la palabra TETL": "Tetl Digital logo: a carved stone monolith next to the word TETL",
 "Hecho para competir en el mundo · Est. México": "Built to compete globally · Est. Mexico",
 "El símbolo": "The symbol",
 "Un monolito, no un molde.": "A monolith, not a mold.",
