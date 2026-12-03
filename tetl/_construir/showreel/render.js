@@ -1,7 +1,7 @@
 // Renderiza el showreel de Tetl a video.
 // Uso (desde la raíz del repo):
-//   node tetl/_construir/showreel/render.js es            -> tetl/sitio/video/tetl-showreel*.{mp4,webm} + poster
-//   node tetl/_construir/showreel/render.js en            -> tetl/sitio/video/tetl-showreel*-en.*
+//   node tetl/_construir/showreel/render.js es            -> tetl/sitio/video/tetl-animado*.{mp4,webm} + poster
+//   node tetl/_construir/showreel/render.js en            -> tetl/sitio/video/tetl-animado*-en.*
 //   node tetl/_construir/showreel/render.js es 1,5,10     -> solo capturas de esos segundos (para revisar)
 // Necesita Playwright (Chromium) y ffmpeg.
 const { chromium } = require('playwright');
@@ -49,10 +49,10 @@ fs.writeFileSync(tmp, html);
     for (let i = 0; i < n; i++) { const buf = await shot(i / FPS); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
     const run = a => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', master, ...a]);
-    run(['-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-vf', 'scale=1920:1080', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', path.join(OUT, `tetl-showreel${sfx}.mp4`)]);
-    run(['-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-vf', 'scale=1280:720', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', path.join(OUT, `tetl-showreel-ligero${sfx}.mp4`)]);
-    run(['-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '40', '-row-mt', '1', '-vf', 'scale=1280:720', '-an', path.join(OUT, `tetl-showreel-ligero${sfx}.webm`)]);
-    if (lang === 'es') run(['-ss', '1.8', '-frames:v', '1', '-vf', 'scale=1280:720', '-c:v', 'libwebp', '-quality', '82', path.join(OUT, 'tetl-showreel-poster.webp')]);
+    run(['-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-vf', 'scale=1920:1080', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', path.join(OUT, `tetl-animado${sfx}.mp4`)]);
+    run(['-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-vf', 'scale=1280:720', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', path.join(OUT, `tetl-animado-ligero${sfx}.mp4`)]);
+    run(['-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '40', '-row-mt', '1', '-vf', 'scale=1280:720', '-an', path.join(OUT, `tetl-animado-ligero${sfx}.webm`)]);
+    if (lang === 'es') run(['-ss', '1.8', '-frames:v', '1', '-vf', 'scale=1280:720', '-c:v', 'libwebp', '-quality', '82', path.join(OUT, 'tetl-animado-poster.webp')]);
     fs.unlinkSync(master);
   }
   await b.close(); fs.unlinkSync(tmp);

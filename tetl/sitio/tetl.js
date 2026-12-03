@@ -88,6 +88,9 @@ const CONFIG = {
     addEventListener("resize", setVh); img.complete ? setVh() : img.addEventListener("load", setVh); setVh();
   }
 
+  // Showreel: en la portada se reproduce solo y sin sonido; el botón lo abre con sonido
+  const reel2 = $("#reel2"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reel2 && quieto) { reel2.removeAttribute("autoplay"); reel2.pause(); }
   // Showreel a pantalla completa
   const modal = $("#modal"), vid = $("#vid"), plays = $$("[data-reel], #play");
   let play = plays[0];
@@ -96,13 +99,13 @@ const CONFIG = {
       play = e && e.currentTarget || play;
       if (!vid.src) {
         const mp4 = !!vid.canPlayType('video/mp4; codecs="avc1.42E01E"');
-        const sfx = EN ? "-en" : "";
-        vid.src = BASE + (!mp4 ? `video/tetl-showreel-ligero${sfx}.webm` : innerWidth < 900 ? `video/tetl-showreel-ligero${sfx}.mp4` : `video/tetl-showreel${sfx}.mp4`);
+        vid.src = BASE + (mp4 ? "video/tetl-showreel.mp4" : "video/tetl-showreel-ligero.webm");
       }
+      if (reel2) reel2.pause();
       modal.hidden = false; document.body.style.overflow = "hidden";
       vid.currentTime = +(play.dataset.start || 0); vid.play().catch(() => {}); $("#close").focus();
     };
-    const close = () => { vid.pause(); modal.hidden = true; document.body.style.overflow = ""; play.focus(); };
+    const close = () => { vid.pause(); modal.hidden = true; document.body.style.overflow = ""; if (reel2 && !quieto) reel2.play().catch(() => {}); play.focus(); };
     plays.forEach(b => b.addEventListener("click", open));
     $("#close").addEventListener("click", close);
     modal.addEventListener("click", e => { if (e.target === modal) close(); });

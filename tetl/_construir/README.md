@@ -10,7 +10,8 @@ Las páginas `tetl/sitio/index.html`, `tetl/sitio/casos/*.html` y `tetl/sitio/en
 | `i18n.py` + `en_tr.py` | La versión en inglés: `en_tr.py` es el diccionario español → inglés |
 | `demo.json` / `demo_en.json` | Preguntas y respuestas de la demo del agente de IA |
 | `brand2.json` | Trazos del logo (símbolo y palabra TETL) |
-| `showreel/reel.html` + `render.js` | El showreel: `node tetl/_construir/showreel/render.js es` (y `en`) genera los videos y el póster en `tetl/sitio/video/` |
+| `tetl/sitio/video/tetl-showreel*` | **El showreel de la portada**: video editado a partir del render de marca (dic 2026). No se genera con scripts: si se cambia, reemplaza los 4 archivos (mp4 completo con audio, mp4 y webm ligeros sin audio, póster) |
+| `showreel/reel.html` + `render.js` | El showreel animado anterior (ya no se usa en la portada): `node tetl/_construir/showreel/render.js es` genera `tetl-animado*` en `tetl/sitio/video/` |
 | `showreel/objetos.html` + `objetos.js` | Los objetos 3D de los servicios: `node tetl/_construir/showreel/objetos.js` → `tetl/sitio/img/objetos/` |
 
 Para regenerar todo:
