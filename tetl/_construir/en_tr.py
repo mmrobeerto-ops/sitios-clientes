@@ -325,4 +325,6 @@ EN = {
 'Ver showreel: Showreel': 'Watch showreel',
 'Ver showreel: TZANIX': 'Watch showreel: TZANIX',
 'Ver showreel: Tetl': 'Watch showreel: Tetl',
+'Pantalla completa': 'Full screen',
+'Ver showreel en pantalla completa': 'Watch the showreel full screen',
 }

@@ -216,21 +216,11 @@
 body.home .nav{background:rgba(229,229,224,.86)}
 .hero2{padding:clamp(56px,9vw,140px) 0 clamp(32px,4vw,56px)}
 .hero2 h1{max-width:14ch;font-size:clamp(44px,7.4vw,120px)}
-.strip{position:relative}
-.strip-track{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);scrollbar-width:none;scroll-padding:0 var(--gutter)}
-.strip-track::-webkit-scrollbar{display:none}
-.rc{flex:none;width:min(78vw,980px);aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;position:relative;overflow:hidden;scroll-snap-align:start;background:#0E0F11;border-radius:4px}
-.rc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.rc:hover img{transform:scale(1.035)}
-.rc-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
-.rc-play::before{content:"";border-left:18px solid #F4F4F2;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.rc:hover .rc-play{transform:scale(1.08);background:rgba(20,20,20,.8)}
-.rc-cap{position:absolute;left:16px;bottom:14px;font-size:14px;color:#F4F4F2;background:rgba(14,15,17,.72);padding:6px 12px;border-radius:999px;text-align:left}
-.rc-cap b{font-weight:600}
-.strip-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px}
-.strip-btns{display:flex;gap:8px}
-.strip-btns button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:background .3s}
-.strip-btns button:hover{background:var(--surface)}
+.reel2-box{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#ECEAE4}
+.reel2-box video{width:100%;height:100%;object-fit:cover;display:block}
+.reel2-full{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(14,15,17,.72);color:#F4F4F2;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s}
+.reel2-full::before{content:"";width:12px;height:12px;border:1.6px solid currentColor;border-radius:2px}
+.reel2-full:hover{background:#0E0F11}
 .intro2{padding:clamp(64px,9vw,140px) 0 0}
 .intro2 p{font-size:clamp(22px,2.4vw,36px);line-height:1.3;letter-spacing:-.025em;max-width:30ch}
 .svc2 .label{display:block;margin-bottom:12px}
@@ -257,7 +247,8 @@ body.home .nav{background:rgba(229,229,224,.86)}
 .ind .orb::after{content:"";position:absolute;left:30px;top:20px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD2B5 0,#E06D3B 60%,#A2441A 100%);box-shadow:0 0 40px 8px rgba(224,109,59,.4);transition:transform .8s var(--ease)}
 .ind:hover .orb::after{transform:translate(-20px,-14px)}
 @media (max-width:960px){
-  .rc{width:86vw;aspect-ratio:4/3}
+  .reel2 .wrap{padding:0}
+  .reel2-box{border-radius:0}
   .acc.big .body{grid-template-columns:1fr}
   .acc.big .obj3d{grid-column:1;grid-row:auto;width:min(72%,300px);margin-top:20px}
   .ind-grid{grid-template-columns:1fr}
@@ -268,7 +259,6 @@ body.home .nav{background:rgba(229,229,224,.86)}
 @media (max-width:560px){
   .logo-grid{grid-template-columns:1fr 1fr}
   .logo-grid .you{grid-column:1/-1;aspect-ratio:auto;padding:28px;border-left:0}
-  .strip-nav .label{font-size:13px}
 }
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
@@ -316,7 +306,7 @@ body.home .nav{background:rgba(229,229,224,.86)}
 .client.you{grid-column:1/-1;aspect-ratio:auto;padding:28px;border-left:0}
 }
 </style>
-<link rel="preload" as="image" href="../img/reel/tetl.webp" type="image/webp">
+<link rel="preload" as="image" href="../video/tetl-showreel-poster.webp" type="image/webp">
 </head>
 <body class="light home">
 <header class="nav" id="nav">
@@ -343,17 +333,11 @@ body.home .nav{background:rgba(229,229,224,.86)}
   </div>
 </section>
 
-<section class="strip" aria-label="Projects">
-  <div class="strip-track" id="strip">
-      <button class="rc" type="button" data-reel data-start="0" aria-label="Watch showreel"><img src="../img/reel/tetl.webp" alt="Tetl showreel" width="1280" height="720" loading="eager"><span class="rc-play"></span><span class="rc-cap"><b>Showreel</b> Tetl Digital</span></button>
-      <button class="rc" type="button" data-reel data-start="8.8" aria-label="Watch showreel: Aliado Zona Este"><img src="../img/reel/aliado.webp" alt="Aliado Zona Este website on desktop" width="1280" height="720" loading="eager"><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Website</span></button>
-      <button class="rc" type="button" data-reel data-start="19.8" aria-label="Watch showreel: AI agent"><img src="../img/reel/agente.webp" alt="AI agent replying on WhatsApp" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>AI agent</b> WhatsApp</span></button>
-      <button class="rc" type="button" data-reel data-start="12" aria-label="Watch showreel: Aliado Zona Este"><img src="../img/reel/aliado-movil.webp" alt="Aliado Zona Este website on phones" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Aliado Zona Este</b> Mobile design</span></button>
-      <button class="rc" type="button" data-reel data-start="16.8" aria-label="Watch showreel: Big's Lawn Service"><img src="../img/reel/bigs.webp" alt="Big's Lawn Service website on phones" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Big's Lawn Service</b> Price estimator</span></button>
-      <button class="rc" type="button" data-reel data-start="24" aria-label="Watch showreel: TZANIX"><img src="../img/reel/tzanix.webp" alt="Diagram of TZANIX protecting a website" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>TZANIX</b> 24/7 security</span></button>
-      <button class="rc" type="button" data-reel data-start="6.2" aria-label="Watch showreel: Tetl"><img src="../img/reel/piedra.webp" alt="Tetl symbol carved in stone" width="1280" height="720" loading="lazy"><span class="rc-play"></span><span class="rc-cap"><b>Tetl</b> Brand</span></button>
-  </div>
-  <div class="wrap strip-nav"><span class="label">Tap a project to watch the showreel</span><span class="strip-btns"><button type="button" id="strip-prev" aria-label="Previous">←</button><button type="button" id="strip-next" aria-label="Next">→</button></span></div>
+<section class="reel2" aria-label="Tetl showreel">
+  <div class="wrap"><div class="reel2-box rv">
+    <video id="reel2" src="../video/tetl-showreel-ligero.mp4" poster="../video/tetl-showreel-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Tetl showreel"></video>
+    <button class="reel2-full" type="button" data-reel data-start="0" aria-label="Watch the showreel full screen"><span>Full screen</span></button>
+  </div></div>
 </section>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Tetl showreel" hidden>
@@ -617,15 +601,15 @@ body.home .nav{background:rgba(229,229,224,.86)}
 <script src="../tetl.js"></script>
 <script>
 (() => {
-  const t = document.getElementById("strip"); if (!t) return;
-  const step = d => { const c = t.querySelector(".rc"); t.scrollBy({left: d * (c.offsetWidth + 16), behavior: "smooth"}); };
-  document.getElementById("strip-prev").onclick = () => { stop(); step(-1); };
-  document.getElementById("strip-next").onclick = () => { stop(); step(1); };
-  let timer = null; const stop = () => { clearInterval(timer); timer = null; };
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => {
-    if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({left: 0, behavior: "smooth"}); else step(1);
-  }, 4200);
-  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(e => t.addEventListener(e, stop, {passive: true}));
+  const v = document.getElementById("reel2"); if (!v) return;
+  const en = document.documentElement.lang === "en";
+  const big = innerWidth >= 1200 && !(navigator.connection && navigator.connection.saveData);
+  if (en || big) { v.src = v.getAttribute("src").replace("tetl-showreel-ligero.mp4", big ? "tetl-showreel" + (en ? "-en" : "") + ".mp4" : "tetl-showreel-ligero-en.mp4"); v.play().catch(() => {}); }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.pause();
+  // pausa cuando no se ve; sigue cuando vuelve a verse
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {threshold: .2}).observe(v);
+  document.querySelector(".reel2-full").addEventListener("click", () => v.pause());
+  document.getElementById("close").addEventListener("click", () => v.play().catch(() => {}));
 })();
 </script>
 </body>
