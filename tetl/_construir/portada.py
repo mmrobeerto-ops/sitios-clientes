@@ -2,6 +2,7 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from partials import head, nav, footer, MARK, WORD, B
+import figuras
 
 css = '''<style>
 /* Portada */
@@ -111,9 +112,13 @@ css = '''<style>
 .reel2-box{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#121010;box-shadow:0 0 0 1px var(--line),0 40px 90px -50px rgba(0,0,0,.9)}
 .reel2-box video{width:100%;height:100%;object-fit:cover;display:block}
 .reel2-full{position:absolute;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:0;border-radius:4px;background:rgba(26,24,23,.72);color:var(--copper-2);box-shadow:inset 0 0 0 1px var(--copper);font:inherit;font-size:14px;font-weight:500;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,color .3s}
-.reel2-full::before{content:"";width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.reel2-full::before{content:"";width:11px;height:11px;border:1.6px solid currentColor;border-radius:2px}
+.reel2-snd{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;border-radius:4px;background:var(--gold);color:var(--accent-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 28px -12px rgba(0,0,0,.6)}
+.reel2-snd i{width:18px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M0 4h4l5-4v14l-5-4H0z'/%3E%3Cpath d='M12 4l5 6M17 4l-5 6' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M0 4h4l5-4v14l-5-4H0z'/%3E%3Cpath d='M12 4l5 6M17 4l-5 6' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.reel2-snd.on{background:rgba(26,24,23,.72);color:var(--copper-2);box-shadow:inset 0 0 0 1px var(--copper);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.reel2-snd.on i{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M0 4h4l5-4v14l-5-4H0z'/%3E%3Cpath d='M12 3.5c2 1.8 2 5.2 0 7M14.5 1.5c3.2 3 3.2 8 0 11' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M0 4h4l5-4v14l-5-4H0z'/%3E%3Cpath d='M12 3.5c2 1.8 2 5.2 0 7M14.5 1.5c3.2 3 3.2 8 0 11' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
 .reel2-full:hover{background:rgba(214,164,135,.18);color:var(--ink)}
-@media (max-width:560px){.reel2 .wrap{padding:0}.reel2-box{border-radius:0}.reel2-full{right:12px;bottom:12px;height:40px;padding:0 14px}}
+@media (max-width:560px){.reel2 .wrap{padding:0}.reel2-box{border-radius:0}.reel2-full{right:10px;bottom:10px;height:38px;width:38px;padding:0;justify-content:center}.reel2-full span{display:none}.reel2-snd{left:10px;bottom:10px;height:38px;padding:0 12px 0 10px;font-size:13px}}
 
 /* Nosotros */
 .firma{margin:0 auto clamp(48px,7vw,104px);width:min(100%,620px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
@@ -330,7 +335,8 @@ body = f'''
 <section class="reel2" aria-label="Showreel de Tetl">
   <div class="wrap"><div class="reel2-box rv">
     <video id="reel2" autoplay muted loop playsinline preload="metadata" poster="video/tetl-showreel-poster.webp" aria-label="Showreel de Tetl"><source src="video/tetl-showreel-ligero.webm" type="video/webm"><source src="video/tetl-showreel-ligero.mp4" type="video/mp4"></video>
-    <button class="reel2-full" type="button" data-reel data-start="0">Ver con sonido</button>
+    <button class="reel2-snd" type="button" data-on="Activar sonido" data-off="Silenciar" aria-label="Activar sonido"><i aria-hidden="true"></i><span>Activar sonido</span></button>
+    <button class="reel2-full" type="button" data-reel data-start="0" aria-label="Pantalla completa"><span>Pantalla completa</span></button>
   </div></div>
 </section>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Showreel de Tetl" hidden>
@@ -346,15 +352,8 @@ body = f'''
 
 <section class="sec svc2" id="servicios">
   <div class="wrap">
-    <span class="label rv">Servicios</span>
-    <div class="acc big rv" data-acc>
-      <details open><summary>Página web <span class="chev"></span></summary><div class="body">Tu negocio en línea, pensado primero para el celular: abre al instante y lleva al cliente directo a escribirte o llamarte.<ul><li>Diseño para celular</li><li>Botón de WhatsApp</li><li>Formulario de cotización</li><li>Bilingüe</li></ul><img class="obj3d" src="img/objetos/web.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Administración y cambios <span class="chev"></span></summary><div class="body">Tu página siempre funcionando: la revisamos, la actualizamos y hacemos los cambios que nos pidas por WhatsApp, para que nunca se caiga.<ul><li>Monitoreo</li><li>Actualizaciones</li><li>Cambios por WhatsApp</li><li>Respaldos</li></ul><img class="obj3d" src="img/objetos/marca.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Alojamiento con TZANIX <span class="chev"></span></summary><div class="body">Tu página vive en nuestros propios servidores, no en un hosting compartido. TZANIX la vigila las 24 horas y frena los ataques antes de que lleguen.<ul><li>Servidores propios</li><li>Protección 24/7</li><li>HTTPS</li><li>Dominio</li></ul><img class="obj3d" src="img/objetos/servidores.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Manejo de publicidad <span class="chev"></span></summary><div class="body">Creamos y manejamos tus anuncios en Meta y Google para llegar a la gente correcta, y te decimos qué está funcionando.<ul><li>Facebook e Instagram</li><li>Google</li><li>Creación de anuncios</li><li>Reporte de resultados</li></ul><img class="obj3d" src="img/objetos/campanas.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Agente de IA <span class="chev"></span></summary><div class="body">Atiende a tus clientes por WhatsApp día y noche: responde dudas, aparta citas, registra prospectos y te pasa la plática cuando hace falta una persona.<ul><li>Atención 24/7</li><li>WhatsApp</li><li>Registro de prospectos</li><li>Pasa a una persona</li></ul><img class="obj3d" src="img/objetos/ia.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-      <details><summary>Optimizador <span class="chev"></span></summary><div class="body">Para negocios con equipo en la calle: reparte a tus conductores, cuadrillas o técnicos por zona y horario para que hagan más trabajos con menos vueltas, y les manda su plan por WhatsApp.<ul><li>Conductores y cuadrillas</li><li>Zonas y horarios</li><li>Plan diario por WhatsApp</li></ul><img class="obj3d" src="img/objetos/automatizacion.webp" alt="" width="600" height="600" loading="lazy"></div></details>
-    </div>
+    <div class="sec-head rv"><h2>Lo que hacemos</h2><span class="label">Toca una tarjeta para ver más</span></div>
+    @@SERVICIOS@@
   </div>
 </section>
 
@@ -478,29 +477,17 @@ body = f'''
   </div>
 </section>
 
-<section class="sec" id="precios">
+<section class="sec" id="cotizar">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Precios</h2><span class="label">En pesos mexicanos</span></div>
-    <p class="launch rv"><b>−30%</b> Precio de lanzamiento: estamos empezando y queremos que crezcas con nosotros.</p>
-    <p class="price-group rv">Pago único <span>Lo dejamos funcionando</span></p>
-    <div class="prices rv">
-      <div class="price"><h3>Página de una sección</h3><div class="amt">$2,800 – $4,900</div><span class="was">Precio normal <s>$4,000 – $7,000</s></span><p>Una página directa que convierte visitas en mensajes y llamadas.</p><ul><li>Diseño para celular</li><li>Botón de WhatsApp y llamada</li><li>Ficha de Google conectada</li></ul></div>
-      <div class="price"><h3>Sitio de 4 a 6 secciones</h3><div class="amt">$5,600 – $10,500</div><span class="was">Precio normal <s>$8,000 – $15,000</s></span><p>Tu negocio completo en línea: servicios, fotos, opiniones y contacto, listo para que te encuentren en Google.</p><ul><li>Servicios, galería y contacto</li><li>Formulario de cotización</li><li>Bilingüe si lo necesitas</li></ul></div>
-      <div class="price"><h3>Agente de IA para WhatsApp</h3><div class="amt">$3,500 – $8,400</div><span class="was">Precio normal <s>$5,000 – $12,000</s></span><p>Contesta a tus clientes día y noche, aparta citas y te pasa solo a los que están listos para comprar.</p><ul><li>Entrenado con tus precios y horarios</li><li>Pasa la plática a una persona</li><li>Registro de prospectos</li></ul></div>
-    </div>
-    <p class="price-group rv">Mensualidades <span>Nos quedamos contigo</span></p>
-    <div class="prices rv">
-      <div class="price"><h3>Presencia</h3><div class="amt">$350 – $630 <small>/mes</small></div><span class="was">Precio normal <s>$500 – $900</s></span><p>Tu página siempre en línea, rápida y segura, sin que tengas que pensar en ella.</p><ul><li>Hosting y dominio</li><li>Mantenimiento y respaldos</li><li>Cambios menores incluidos</li></ul></div>
-      <div class="price"><h3>Crecimiento <span class="tag">Más elegido</span></h3><div class="amt">$2,100 – $3,500 <small>/mes</small></div><span class="was">Precio normal <s>$3,000 – $5,000</s></span><p>Más clientes cada mes: manejamos tus redes y tus campañas para que el teléfono suene.</p><ul><li>Todo lo de Presencia</li><li>Manejo de redes sociales</li><li>Campañas en Meta y Google</li></ul></div>
-      <div class="price"><h3>Pro</h3><div class="amt">$3,500 – $5,600 <small>/mes</small></div><span class="was">Precio normal <s>$5,000 – $8,000</s></span><p>Menos trabajo para ti: además de atraer clientes, la IA los atiende por WhatsApp.</p><ul><li>Todo lo de Crecimiento</li><li>Agente de IA para WhatsApp</li><li>Reporte mensual de resultados</li></ul></div>
-    </div>
-    <div class="terms rv">
-      <div><b>Dominio</b>Lo que cuesta el dominio más un pequeño cargo de gestión, cobrado por año.</div>
-      <div><b>Publicidad y WhatsApp</b>Lo que inviertes en anuncios se paga directo a Meta o Google. El uso de la API de WhatsApp también se paga aparte y te lo incluimos en la cotización.</div>
-      <div><b>Forma de pago</b>50% de anticipo y 50% al entregar. Las mensualidades son con un mínimo de 3 meses.</div>
-      <div><b>Recomienda y gana</b>Te regalamos un mes gratis por cada cliente que nos recomiendes.</div>
+    <div class="sec-head rv"><h2>Cotización a la medida</h2><span class="label">Sin letras chiquitas</span></div>
+    <p class="lead rv" style="max-width:44ch">Cada negocio es distinto. Platicamos de lo que necesitas y te mandamos una cotización cerrada antes de empezar.</p>
+    <div class="terms rv" style="margin-top:clamp(36px,4vw,56px)">
       <div><b>Revisión gratis</b>10 minutos para revisar tu página o tu ficha de Google y decirte qué mejorar.</div>
-      <div><b>Precio exacto</b>El rango depende del contenido y las funciones. Te mandamos la cotización cerrada antes de empezar.</div>
+      <div><b>Cotización cerrada</b>Sabes exactamente qué incluye y cuánto cuesta antes de empezar.</div>
+      <div><b>Forma de pago</b>50% de anticipo y 50% al entregar.</div>
+      <div><b>Publicidad y WhatsApp</b>Lo que inviertes en anuncios se paga directo a Meta o Google, y te explicamos todo en la cotización.</div>
+      <div><b>Recomienda y gana</b>Te regalamos un mes gratis por cada cliente que nos recomiendes.</div>
+      <div><b>Todo incluido</b>Diseño, dominio, HTTPS, servidor y la protección de TZANIX.</div>
     </div>
     <div class="price-cta rv"><a href="#contacto" class="pill">Pedir cotización</a><a href="#demo" class="pill ghost">Probar el agente de IA</a></div>
   </div>
@@ -532,7 +519,7 @@ body = f'''
   <div class="wrap faq">
     <h2 class="rv">Preguntas frecuentes</h2>
     <div class="acc small rv" data-acc>
-      <details><summary>¿Cuánto cuesta trabajar con Tetl Digital? <span class="chev"></span></summary><div class="body">Una página de una sección empieza en $2,800 MXN y un sitio completo en $5,600, con precio de lanzamiento. Las mensualidades van desde $350. Revisa los <a href="#precios">precios</a> y te mandamos una cotización clara, sin letras chiquitas.</div></details>
+      <details><summary>¿Cuánto cuesta trabajar con Tetl Digital? <span class="chev"></span></summary><div class="body">Depende de lo que necesites. Platicamos de tu negocio y te mandamos una <a href="#contacto">cotización</a> clara y cerrada antes de empezar, sin letras chiquitas.</div></details>
       <details><summary>¿Qué incluye? <span class="chev"></span></summary><div class="body">Diseño, programación, dominio configurado, certificado HTTPS, hosting en nuestros servidores y la protección de TZANIX. No tienes que contratar nada por separado.</div></details>
       <details><summary>¿Cuánto tarda? <span class="chev"></span></summary><div class="body">Te damos una fecha de entrega al cotizar, según el alcance. Durante el desarrollo ves avances reales, no solo promesas.</div></details>
       <details><summary>¿Puedo cambiar textos y fotos después? <span class="chev"></span></summary><div class="body">Sí. Nos mandas el cambio por WhatsApp y lo hacemos, o te dejamos un panel para que tú lo edites.</div></details>
@@ -573,8 +560,9 @@ lawn_js = '''</body>
 
 html = head("Tetl Digital · Páginas web, servidores e IA",
             "Tetl Digital: diseño y desarrollo web, renta y cuidado de servidores, agentes de IA y campañas publicitarias con IA. Desde Tijuana, protegido 24/7 por TZANIX.",
-            "", css) + nav("", True) + body + footer("", True) + lawn_js
+            "", css + "<style>" + figuras.CSS + "</style>\n") + nav("", True) + body + footer("", True) + lawn_js
 html = html.replace('<body>', '<body class="home">', 1)
+html = html.replace('@@SERVICIOS@@', figuras.html())
 html = html.replace('@@DEMO@@', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demo.json')).read())
 open(B + 'index.html', 'w').write(html)
 print(len(html))

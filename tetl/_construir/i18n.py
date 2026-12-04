@@ -53,7 +53,7 @@ def to_en(html):
     # 2) texto entre etiquetas
     html = re.sub(r'>([^<>\x00]+)<', lambda m: '>' + tr(m.group(1)) + '<', html)
     # 3) atributos traducibles
-    html = re.sub(r'\b(alt|aria-label|placeholder|title)="([^"]*)"', lambda m: f'{m.group(1)}="{tr(m.group(2))}"', html)
+    html = re.sub(r'\b(alt|aria-label|placeholder|title|data-on|data-off)="([^"]*)"', lambda m: f'{m.group(1)}="{tr(m.group(2))}"', html)
     html = re.sub(r'(<meta (?:name="description"|property="og:(?:title|description)") content=")([^"]*)"', lambda m: m.group(1) + tr(m.group(2)) + '"', html)
     # 4) restaurar scripts; la demo del agente va en inglés
     def unstash(m):

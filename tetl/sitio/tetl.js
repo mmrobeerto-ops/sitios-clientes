@@ -88,9 +88,58 @@ const CONFIG = {
     addEventListener("resize", setVh); img.complete ? setVh() : img.addEventListener("load", setVh); setVh();
   }
 
-  // Showreel: en la portada se reproduce solo y sin sonido; el botón lo abre con sonido
+  // Showreel: arranca solo. Los navegadores no dejan sonar un video sin que la persona toque la página,
+  // así que arranca en silencio y el sonido se activa con el primer toque, clic o tecla.
   const reel2 = $("#reel2"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reel2 && quieto) { reel2.removeAttribute("autoplay"); reel2.pause(); }
+  const snd = $(".reel2-snd");
+  const marcaSnd = () => {
+    if (!snd || !reel2) return;
+    const txt = snd.dataset[reel2.muted ? "on" : "off"];
+    snd.classList.toggle("on", !reel2.muted); snd.setAttribute("aria-label", txt); $("span", snd).textContent = txt;
+  };
+  if (reel2) {
+    if (quieto) { reel2.removeAttribute("autoplay"); reel2.pause(); }
+    else {
+      reel2.muted = false;  // intenta con sonido; si el navegador no deja, sigue en silencio
+      reel2.play().catch(() => { reel2.muted = true; return reel2.play().catch(() => {}); }).finally(marcaSnd);
+      const eventos = ["pointerdown", "keydown", "touchstart"];
+      const primerToque = e => {
+        if (e.target.closest && e.target.closest(".reel2-snd, .reel2-full, #modal")) return;
+        eventos.forEach(t => window.removeEventListener(t, primerToque, true));
+        reel2.muted = false; reel2.play().catch(() => {}); marcaSnd();
+      };
+      eventos.forEach(t => window.addEventListener(t, primerToque, { capture: true, passive: true }));
+    }
+    if (snd) snd.addEventListener("click", () => { reel2.muted = !reel2.muted; if (reel2.paused) reel2.play().catch(() => {}); marcaSnd(); });
+    marcaSnd();
+  }
+
+  // Servicios: tarjetas con figuras que se inclinan con el dedo o el mouse y se abren al tocarlas
+  const grid = $("#svc-grid");
+  if (grid) {
+    const cards = $$(".svc-card", grid);
+    const set = (c, x, y) => { c.style.setProperty("--mx", x.toFixed(3)); c.style.setProperty("--my", y.toFixed(3)); };
+    cards.forEach(c => {
+      const st = $(".svc-stage", c), btn = $(".svc-plus", c);
+      st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(); set(c, (e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+      st.addEventListener("pointerleave", () => set(c, 0, 0));
+      c.addEventListener("click", e => {
+        if (e.target.closest("a")) return;
+        const on = !c.classList.contains("open"); c.classList.toggle("open", on); btn.setAttribute("aria-expanded", on);
+      });
+    });
+    // En el celular las figuras siguen la inclinación del teléfono (donde el navegador lo permite)
+    window.addEventListener("deviceorientation", e => {
+      if (e.gamma == null) return;
+      const x = Math.max(-1, Math.min(1, e.gamma / 25)), y = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+      cards.forEach(c => set(c, x, y));
+    }, { passive: true });
+    // Pausa las animaciones cuando no se ven, para no gastar batería
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => {
+      grid.classList.toggle("quieto", !en.isIntersecting);
+      $$("svg", grid).forEach(s => en.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations());
+    }).observe(grid);
+  }
   // Showreel a pantalla completa
   const modal = $("#modal"), vid = $("#vid"), plays = $$("[data-reel], #play");
   let play = plays[0];
