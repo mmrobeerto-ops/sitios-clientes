@@ -109,7 +109,19 @@ def test_exportar_e_importar(ofi, tmp_path, monkeypatch):
         entrar(c2)
         c2.post("/importar", data={"datos": json.dumps(out)}, headers=H)
         assert "Aliado Zona Este" in c2.get("/clientes").text
-    assert ofi.post("/importar", data={"datos": "no es json"}, headers=H).status_code == 400
+    r = ofi.post("/importar", data={"datos": "no es json"}, headers=H)
+    assert r.status_code == 200 and "No se importó nada" in r.text
+
+
+def test_importar_archivo_y_texto_del_celular(ofi):
+    entrar(ofi)
+    datos = {"clientes": [{"slug": "bigs", "nombre": "BIG'S"}]}
+    r = ofi.post("/importar", files={"archivo": ("respaldo.json", json.dumps(datos).encode("utf-8-sig"), "application/json")}, headers=H)
+    assert "Importado" in r.text and "BIG" in ofi.get("/clientes").text
+    # Pegado desde el celular: comillas tipográficas y texto alrededor
+    pegado = 'Aquí va:\n' + json.dumps({"clientes": [{"slug": "didi", "nombre": "DiDi"}]}).replace('"', "\u201c") + "\nfin"
+    assert "Importado" in ofi.post("/importar", data={"datos": pegado}, headers=H).text
+    assert "DiDi" in ofi.get("/clientes").text
 
 
 def test_borrar_cliente_pide_confirmar(ofi):

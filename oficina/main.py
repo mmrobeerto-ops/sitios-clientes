@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import httpx
-from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from . import md
@@ -895,14 +895,18 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
         return dict(n)
 
     @app.get("/respaldo", response_class=HTMLResponse)
-    def respaldo(ok: str = ""):
+    def respaldo(ok: str = "", error: str = ""):
         aviso = f'<div class="aviso" style="color:var(--ok);background:#16241b;border-color:#2f5a3c">Importado: {e(ok)}</div>' if ok else ""
+        if error:
+            aviso += f'<div class="aviso">No se importó nada: {e(error)}</div>'
         cuerpo = f"""<h1>Respaldo</h1><p class="sub">El servidor guarda una copia diaria de este panel (14 días). Además, descarga una copia a tu computadora o celular de vez en cuando.</p>{aviso}
 <div class="card"><h3 style="margin-top:0">Descargar todo</h3><p class="muted">Un archivo con clientes, servicios, checklist, bitácora, cobros, accesos (sin contraseñas) y tarifas.</p>
 <p style="margin-top:10px"><a class="btn" href="/exportar">Descargar respaldo (.json)</a></p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Importar</h3><p class="muted">Pega aquí un respaldo o el archivo que te preparó Claude. Los clientes se identifican por su slug: si ya existe se actualiza, si no se crea.
 Los trabajos y cobros repetidos (misma fecha y texto) no se duplican. Si el archivo trae tarifas, <b>reemplaza</b> tu lista de tarifas.</p>
-<form method="post" action="/importar" style="display:grid;gap:10px;margin-top:10px"><textarea name="datos" required style="min-height:220px;font:12.5px ui-monospace,Menlo,monospace" placeholder='{{"clientes": [...], "tarifas": [...]}}'></textarea>
+<form method="post" action="/importar" enctype="multipart/form-data" style="display:grid;gap:10px;margin-top:10px">
+<label style="color:var(--ink)"><b>Opción 1 (la fácil): elige el archivo .json</b><input type="file" name="archivo" accept=".json,application/json,text/plain" style="margin-top:6px"></label>
+<label style="color:var(--ink)"><b>Opción 2: o pega aquí su contenido completo</b><textarea name="datos" style="min-height:180px;margin-top:6px;font:12.5px ui-monospace,Menlo,monospace" placeholder='{{"clientes": [...], "tarifas": [...]}}'></textarea></label>
 <div><button type="submit">Importar</button></div></form></div>"""
         return pagina("Respaldo", cuerpo, "/respaldo")
 
@@ -911,13 +915,29 @@ Los trabajos y cobros repetidos (misma fecha y texto) no se duplican. Si el arch
         nombre = f"oficina-tetl-{hoy()}.json"
         return JSONResponse(exportar_datos(), headers={"Content-Disposition": f'attachment; filename="{nombre}"'})
 
-    @app.post("/importar")
-    def importar(datos: str = Form(...)):
+    def leer_respaldo(texto):
+        """JSON del respaldo, tolerando lo que meten los celulares al copiar: comillas tipográficas, BOM y texto antes o después."""
+        t = (texto or "").strip().lstrip("\ufeff")
+        t = t.translate(str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u00ab": '"', "\u00bb": '"', "\u00a0": " "}))
+        if "{" in t and "}" in t:
+            t = t[t.index("{"):t.rindex("}") + 1]
         try:
-            data = json.loads(datos)
-            assert isinstance(data, dict)
-        except (ValueError, AssertionError):
-            raise HTTPException(400, "Eso no es un respaldo válido (JSON).")
+            data = json.loads(t)
+        except ValueError:
+            return None
+        return data if isinstance(data, dict) else None
+
+    @app.post("/importar")
+    async def importar(datos: str = Form(""), archivo: UploadFile | None = File(None)):
+        texto = datos
+        if archivo is not None and archivo.filename:
+            crudo = await archivo.read(5_000_000)
+            texto = crudo.decode("utf-8-sig", errors="replace")
+        data = leer_respaldo(texto)
+        if data is None:
+            msg = ("No elegiste archivo ni pegaste nada." if not texto.strip() else
+                   "El texto no es un respaldo válido. Usa la opción 1 (elegir el archivo .json) o copia el archivo completo, desde la { del inicio hasta la } del final.")
+            return RedirectResponse("/respaldo?error=" + msg.replace(" ", "+"), status_code=303)
         n = importar_datos(data)
         res = ", ".join(f"{v} {k}" for k, v in n.items()) or "nada nuevo"
         return RedirectResponse("/respaldo?ok=" + res.replace(" ", "+"), status_code=303)
