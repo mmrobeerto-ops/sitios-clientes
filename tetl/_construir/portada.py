@@ -223,7 +223,18 @@ css = '''<style>
 }
 
 /* ===== Portada clara ===== */
-.hero2{position:relative;overflow:hidden;padding:clamp(72px,10vw,168px) 0 clamp(48px,6vw,96px)}
+.hero2{position:relative;overflow:hidden;isolation:isolate;min-height:min(92vh,960px);display:flex;align-items:center;padding:clamp(96px,10vw,168px) 0 clamp(72px,8vw,128px);border-bottom:1px solid var(--line)}
+.hero2>.wrap{width:100%}
+@media (min-width:901px){.hero2>.wrap>h1{max-width:10.5ch;font-size:clamp(48px,5.4vw,96px)}}
+.hero-bg{position:absolute;top:0;right:0;bottom:0;width:64%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,24,23,.55),rgba(26,24,23,0) 30%),rgba(26,24,23,.08)}
+@media (max-width:900px){
+  .hero2{min-height:0;display:block;padding:clamp(56px,12vw,96px) 0 clamp(300px,86vw,520px)}
+  .hero-bg{top:auto;left:0;width:100%;height:clamp(320px,92vw,560px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%)}
+  .hero-bg img{object-position:52% 50%}
+}
+
 .hero2 .wrap{position:relative;z-index:1}
 .hero-sub{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:46ch;margin-top:clamp(24px,3vw,36px)}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px)}
@@ -371,25 +382,13 @@ body = f'''
 <main id="top">
 
 <section class="hero2">
-  <div class="shards" aria-hidden="true"><i class="glow"></i><svg class="s1" viewBox="0 0 100 60"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9C6"/><stop offset=".45" stop-color="#C98F72"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs><polygon points="4,10 96,2 70,58" fill="url(#g1)"/></svg><svg class="s2" viewBox="0 0 100 60"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9C6"/><stop offset=".45" stop-color="#C98F72"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs><polygon points="0,56 100,4 64,50" fill="url(#g2)"/></svg><svg class="s3" viewBox="0 0 100 60"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9C6"/><stop offset=".45" stop-color="#C98F72"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs><polygon points="10,6 92,30 30,56" fill="url(#g3)"/></svg></div>
+  <div class="hero-bg" aria-hidden="true"><img src="img/gente/hero-marca-1400.webp" srcset="img/gente/hero-marca-800.webp 800w, img/gente/hero-marca-1400.webp 1400w, img/gente/hero-marca-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1340" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <p class="hero-tag rv">Diseño · IA · Servidores</p>
     <h1 class="rv">Tetl Digital: páginas web e IA que le traen clientes a tu negocio.</h1>
     <div class="hero-cta rv"><a class="pill" href="#empezar">Pedir diagnóstico gratis</a><a class="pill light" href="#trabajo">Ver nuestro trabajo</a></div>
   </div>
 </section>
-
-<section class="reel2" aria-label="Showreel de Tetl">
-  <div class="wrap"><div class="reel2-box rv">
-    <video id="reel2" autoplay muted loop playsinline preload="metadata" poster="video/tetl-showreel-poster.webp" aria-label="Showreel de Tetl"><source src="video/tetl-showreel-ligero.webm" type="video/webm"><source src="video/tetl-showreel-ligero.mp4" type="video/mp4"></video>
-    <button class="reel2-snd" type="button" data-on="Activar sonido" data-off="Silenciar" aria-label="Activar sonido"><i aria-hidden="true"></i><span>Activar sonido</span></button>
-    <button class="reel2-full" type="button" data-reel data-start="0" aria-label="Pantalla completa"><span>Pantalla completa</span></button>
-  </div></div>
-</section>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Showreel de Tetl" hidden>
-  <button class="close" id="close" aria-label="Cerrar"></button>
-  <video id="vid" controls playsinline preload="none" poster="video/tetl-showreel-poster.webp"></video>
-</div>
 
 <section class="intro2">
   <div class="wrap">
