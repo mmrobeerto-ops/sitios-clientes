@@ -236,3 +236,16 @@ def test_importar_actualiza_cobro_pendiente_sin_duplicar(tmp_path):
     db.run("UPDATE cobros SET pagado_el='2026-12-01'")
     app.state.importar({"clientes": [{"slug": "bigs", "nombre": "BIG'S", "cobros": [{**cobro, "monto": 1}]}]})
     assert [f["monto"] for f in db.all("SELECT monto FROM cobros")] == [249]   # lo pagado no se toca
+
+
+def test_importar_puede_quitar_cobros_pendientes(tmp_path):
+    from oficina.db import DB
+    app = create_app(str(tmp_path / "q.db"))
+    a = {"fecha": "2026-11-30", "concepto": "Agente de IA · anticipo 50 %", "monto": 4950, "moneda": "MXN"}
+    b = {"fecha": "2026-11-30", "concepto": "Mensualidad 2026-11 · Manejo de publicidad", "monto": 6500, "moneda": "MXN"}
+    app.state.importar({"clientes": [{"slug": "d", "nombre": "D", "cobros": [a, b]}]})
+    db = DB(str(tmp_path / "q.db"))
+    db.run("UPDATE cobros SET pagado_el='2026-12-01' WHERE concepto LIKE 'Mensualidad%'")
+    app.state.importar({"clientes": [{"slug": "d", "nombre": "D", "cobros": [
+        {"concepto": a["concepto"], "quitar": True}, {"concepto": b["concepto"], "quitar": True}]}]})
+    assert [f["concepto"] for f in db.all("SELECT concepto FROM cobros")] == [b["concepto"]]   # lo pagado se queda

@@ -975,7 +975,13 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
             llaves = {"accesos": ("nombre",), "trabajos": ("fecha", "descripcion"), "cobros": ("fecha", "concepto")}
             for tabla, claves in llaves.items():
                 for r in c.get(tabla) or []:
+                    quitar = r.get("quitar") is True
                     r = {k: v for k, v in r.items() if k in COLUMNAS[tabla]}
+                    if tabla == "cobros" and quitar:
+                        # "quitar": true borra ese cobro si sigue pendiente (lo pagado nunca se borra)
+                        db.run("DELETE FROM cobros WHERE cliente_id=? AND concepto=? AND (pagado_el IS NULL OR pagado_el='')",
+                               (cid, r.get("concepto") or ""))
+                        continue
                     if tabla == "cobros" and r.get("concepto") and not r.get("pagado_el"):
                         # Un cobro pendiente con el mismo concepto se actualiza (fecha, monto) en vez de duplicarse
                         pend = db.one("SELECT id FROM cobros WHERE cliente_id=? AND concepto=? AND (pagado_el IS NULL OR pagado_el='')",

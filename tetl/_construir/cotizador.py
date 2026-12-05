@@ -59,7 +59,7 @@ def html():
     <p class="lead rv" style="max-width:48ch">Elige un paquete o arma el tuyo. Ves el precio al momento y nos lo mandas por WhatsApp para prepararte la cotización formal.</p>
     <form class="cot rv" id="cot" novalidate>
       <div class="cot-opts">
-        <div class="cot-g"><p class="cot-t"><i>1</i>Elige un paquete</p><div class="cot-pks">{pk}</div><p class="cot-hint">Los paquetes tienen 10 % menos en el proyecto con 6 meses mínimo del plan.</p></div>
+        <div class="cot-g"><p class="cot-t"><i>1</i>Elige un paquete</p><div class="cot-pks">{pk}</div><p class="cot-hint">Los paquetes tienen 10 % menos en el proyecto con 6 meses mínimo del plan. ¿Sin capital para empezar? Mira el <a href="#socio">Plan Socio</a>.</p></div>
         {grupos}
         <div class="cot-bar" aria-hidden="true"><span>Proyecto <b data-cot="proy">$0</b></span><span>Mensual <b data-cot="mes">$0</b></span><a href="#cot-sum">Ver cotización ↓</a></div>
       </div>
@@ -80,6 +80,28 @@ def html():
         <p class="cot-small" id="cot-note"></p>
       </aside>
     </form>
+    <div class="socio rv" id="socio">
+      <div>
+        <span class="label">Plan Socio</span>
+        <h3>¿Tienes un buen proyecto, pero no el capital?</h3>
+        <p class="socio-lead">Construimos tu sistema completo sin anticipo y crecemos contigo. Pagas la página cuando tu negocio ya esté vendiendo y nos compartes el 20 % de la ganancia que te traigan los clientes que lleguen por la página, el agente o la publicidad.</p>
+        <ol class="socio-pasos">
+          <li><b>Nos mandas tu proyecto.</b> Qué vendes, a quién y cuánto vendes hoy.</li>
+          <li><b>Lo evaluamos.</b> Si vemos que el sistema te puede traer clientes, te proponemos el plan.</li>
+          <li><b>Lo armamos todo.</b> Página, agente de IA, publicidad, alojamiento con TZANIX y reportes.</li>
+          <li><b>Crecemos juntos.</b> Cada mes vemos en el reporte qué clientes llegaron por el sistema; de esa ganancia, 20 % es nuestro.</li>
+        </ol>
+        <p class="cot-small">Cupo limitado: aceptamos pocos proyectos a la vez. Todo queda por escrito en un contrato.</p>
+      </div>
+      <form class="socio-form" id="socio-form" novalidate>
+        <label class="cot-f">Tu nombre<input name="nombre" autocomplete="name" required></label>
+        <label class="cot-f">Tu negocio o proyecto<input name="negocio" required></label>
+        <label class="cot-f">¿Qué vendes y a quién?<textarea name="vende" rows="3" maxlength="500" required></textarea></label>
+        <label class="cot-f">¿Cuánto vendes al mes hoy? (aproximado)<input name="ventas" inputmode="text" placeholder="Ej. $30,000 o apenas empiezo"></label>
+        <button class="pill" type="submit">Mandar mi proyecto por WhatsApp</button>
+        <p class="cot-small" id="socio-note"></p>
+      </form>
+    </div>
 '''
 
 CSS = '''
@@ -127,6 +149,16 @@ CSS = '''
 .cot-f.err input{border-color:#E06B5F}
 .cot-sum .pill{width:100%;justify-content:center;margin-top:16px}
 .cot-bar{display:none}
+.cot-hint a{color:var(--copper-2);text-decoration:underline;text-underline-offset:3px}
+.socio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px);padding:clamp(24px,3.4vw,48px);border:1px solid rgba(214,164,135,.4);border-radius:10px;background:radial-gradient(120% 120% at 0% 0%,rgba(214,164,135,.12),transparent 60%)}
+.socio h3{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.02em;color:var(--copper-2);margin-top:14px;max-width:18ch}
+.socio-lead{color:var(--ink-2);font-size:clamp(16px,1.3vw,19px);margin-top:16px;max-width:52ch}
+.socio-pasos{list-style:none;counter-reset:p;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.socio-pasos li{counter-increment:p;position:relative;padding-left:40px;color:var(--ink-2);font-size:15px}
+.socio-pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--copper);border-radius:50%;color:var(--copper-2);font-size:12px}
+.socio-pasos b{color:var(--ink);font-weight:500}
+.socio-form .pill{width:100%;justify-content:center;margin-top:16px}
+@media (max-width:900px){.socio{grid-template-columns:1fr}}
 @media (max-width:900px){
   .cot{grid-template-columns:1fr}
   .cot-sum{position:static}

@@ -140,6 +140,20 @@ const CONFIG = {
     });
   }
 
+  // Plan Socio: el proyecto llega por WhatsApp para evaluarlo
+  const socio = $("#socio-form");
+  if (socio) socio.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const f = new FormData(socio), v = k => (f.get(k) || "").trim();
+    $$(".cot-f", socio).forEach(l => { const i = $("[required]", l); l.classList.toggle("err", !!i && !i.value.trim()); });
+    if (!v("nombre") || !v("negocio") || !v("vende")) { $("#socio-note").textContent = EN ? "Please fill in your name, your business and what you sell." : "Escribe tu nombre, tu negocio y qué vendes."; return; }
+    const msg = (EN ? ["Hi, I'd like to apply for the Partner Plan:", "", `Name: ${v("nombre")}`, `Business: ${v("negocio")}`, `What I sell and to whom: ${v("vende")}`, `Monthly sales today: ${v("ventas") || "—"}`]
+                    : ["Hola, quiero aplicar al Plan Socio:", "", `Nombre: ${v("nombre")}`, `Negocio: ${v("negocio")}`, `Qué vendo y a quién: ${v("vende")}`, `Ventas al mes hoy: ${v("ventas") || "—"}`]).join("\n");
+    if (CONFIG.whatsapp) { $("#socio-note").textContent = ""; window.open(wa(msg), "_blank", "noopener"); }
+    else if (CONFIG.correo) location.href = `mailto:${CONFIG.correo}?subject=${encodeURIComponent((EN ? "Partner Plan · " : "Plan Socio · ") + v("negocio"))}&body=${encodeURIComponent(msg)}`;
+    else $("#socio-note").textContent = T.pronto;
+  });
+
   // Botones "Pedir diagnóstico", "Cotizar proyecto"…: dejan elegida esa opción en el formulario
   $$("[data-interes]").forEach(a => a.addEventListener("click", () => {
     const r = form && form.querySelector(`[name="tipo"][value="${a.dataset.interes}"]`);
