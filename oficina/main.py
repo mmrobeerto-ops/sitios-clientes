@@ -96,6 +96,56 @@ def valor_servicio(s, tarifas):
     return {"min": t["desde"] * meses, "max": hi * meses, "moneda": t["moneda"], "meses": meses, "tarifa": t}
 
 
+def sumar_meses(d, n):
+    y, m = divmod(d.month - 1 + n, 12)
+    y, m = d.year + y, m + 1
+    for dia in (d.day, 30, 29, 28):
+        try:
+            return date(y, m, dia)
+        except ValueError:
+            continue
+
+
+def concepto_mes(servicio, inicio):
+    """El mismo texto que usa 'Generar cobro del mes', para que se reconozcan entre sí."""
+    return f"Mensualidad {inicio.isoformat()[:7]} · {nombre_servicio(servicio)}"
+
+
+def desglose(s, tarifas, hasta=None):
+    """Los pagos que ya debió hacer un servicio, uno por renglón:
+    proyecto → anticipo 50 % (al empezar) y entrega 50 % (al entregar); mensual → una mensualidad por mes transcurrido.
+    Cada renglón: concepto, cuando, min, max (según tarifa), acordado (según el precio de la ficha), moneda."""
+    t = tarifas.get(s.get("tarifa") or "")
+    lo, hi = (t["desde"], t["hasta"]) if t else (0, 0)
+    moneda = t["moneda"] if t else (s.get("moneda") or "MXN")
+    precio = float(s.get("precio") or 0)
+    nombre = nombre_servicio(s["servicio"])
+    filas = []
+    try:
+        inicio = date.fromisoformat(s.get("desde") or "")
+    except ValueError:
+        inicio = None
+    if s["tipo"] == "mensual":
+        if s["estado"] not in ("activo", "pausado", "terminado") or not inicio:
+            return filas
+        for k in range(meses_desde(s["desde"], hasta)):
+            d = sumar_meses(inicio, k)
+            filas.append({"concepto": concepto_mes(s["servicio"], d), "cuando": d.isoformat(), "min": lo, "max": hi,
+                          "acordado": precio, "moneda": moneda, "parte": f"Mensualidad {k + 1}"})
+    else:
+        if s["estado"] == "cotizado":
+            return filas
+        cuando = s.get("desde") or ""
+        filas.append({"concepto": f"{nombre} · anticipo 50 %", "cuando": cuando, "min": lo / 2, "max": hi / 2,
+                      "acordado": precio / 2, "moneda": moneda, "parte": "Anticipo 50 % (al empezar)"})
+        if s["estado"] in ("entregado", "terminado", "activo"):
+            filas.append({"concepto": f"{nombre} · entrega 50 %", "cuando": "al entregar", "min": lo / 2, "max": hi / 2,
+                          "acordado": precio / 2, "moneda": moneda, "parte": "Entrega 50 % (al terminar)"})
+    for f in filas:
+        f["tarifa"] = t["concepto"] if t else ""
+    return filas
+
+
 def sumas(filas, campo="monto"):
     """{'MXN': 1000, 'USD': 50} → '$1,000 MXN · $50 USD'"""
     t = defaultdict(float)
@@ -311,6 +361,34 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         monedas = sorted(set(mn) | set(pag))
         return {"min": mn, "max": mx, "sin_tope": sin_tope, "pagado": pag, "monedas": monedas, "sin_tarifa": sin_tarifa}
 
+    def tabla_desglose(c, srv, cob, tfs):
+        """Renglón por renglón: qué se cobra, por qué, cuándo, cuánto según tarifa, lo acordado y si ya está pagado."""
+        por_concepto = {b["concepto"]: b for b in cob}
+        filas, faltan = "", 0
+        for s in srv:
+            nom = e(nombre_servicio(s["servicio"])) + (f'<br><span class="muted">{e(s["tarifa"])}</span>' if s.get("tarifa") else
+                                                       '<br><span class="muted">sin tarifa ligada</span>')
+            for f in desglose(s, tfs):
+                b = por_concepto.get(f["concepto"])
+                if b and b["pagado_el"]:
+                    est = f'<span class="pill ok">pagado {e(b["pagado_el"])}</span> {dinero(b["monto"], b["moneda"])}'
+                elif b:
+                    est = f'<span class="pill warn">por cobrar</span> {dinero(b["monto"], b["moneda"])}'
+                else:
+                    est = '<span class="pill bad">sin registrar</span>'
+                    faltan += 1
+                tar = rango(f["min"], f["max"], f["moneda"]) if f["tarifa"] else '<span class="muted">—</span>'
+                acu = dinero(f["acordado"], f["moneda"]) if f["acordado"] else '<span class="muted">sin acordar</span>'
+                filas += (f'<tr><td>{nom}</td><td>{e(f["parte"])}<br><span class="muted">{e(f["concepto"])}</span></td><td>{e(f["cuando"])}</td>'
+                          f'<td>{tar}</td><td>{acu}</td><td>{est}</td></tr>')
+                nom = ""
+        if not filas:
+            return '<p class="muted">Sin pagos que calcular todavía (agrega sus servicios con fecha de inicio).</p>'
+        boton = (f'<form class="inline" method="post" action="/clientes/{e(c["slug"])}/cobros-tarifa" style="display:block;margin-top:8px">'
+                 f'<button class="sec mini" type="submit" title="Crea como “por cobrar” los renglones sin registrar, con el precio acordado o, si no hay, el mínimo de la tarifa">'
+                 f'Registrar los {faltan} pagos que faltan</button></form>') if faltan else ""
+        return (f'<div class="tabla"><table><tr><th>Servicio</th><th>Pago</th><th>Cuándo</th><th>Según tarifa</th><th>Acordado</th><th>Estado</th></tr>{filas}</table></div>{boton}')
+
     def texto_rango_total(r, m):
         return rango(r["min"][m], 0 if m in r["sin_tope"] else r["max"][m], m)
 
@@ -452,25 +530,14 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         S = e(slug)
 
         # Cuánto vale según tus tarifas
-        f_val = ""
-        for s in srv:
-            v = valor_servicio(s, tfs)
-            if v:
-                periodo = (f"{v['meses']} mes{'es' if v['meses'] != 1 else ''} × {rango(v['tarifa']['desde'], v['tarifa']['hasta'], v['moneda'])}"
-                           if s["tipo"] == "mensual" else "pago único")
-                f_val += (f'<tr><td>{e(nombre_servicio(s["servicio"]))}<br><span class="muted">{e(s["notas"])}</span></td><td>{e(v["tarifa"]["concepto"])}</td>'
-                          f'<td>{periodo}</td><td><b>{rango(v["min"], v["max"], v["moneda"])}</b></td><td>{dinero(s["precio"], s["moneda"]) if s["precio"] else "<span class=muted>sin acordar</span>"}</td></tr>')
-            else:
-                f_val += (f'<tr><td>{e(nombre_servicio(s["servicio"]))}<br><span class="muted">{e(s["notas"])}</span></td><td colspan="3" class="muted">Sin tarifa ligada: '
-                          f'elígela en el servicio (abajo) o pon el precio acordado.</td><td>{dinero(s["precio"], s["moneda"]) if s["precio"] else ""}</td></tr>')
         rv = resumen_valor(srv, cob, tfs)
         lineas_val = ""
         for m in rv["monedas"]:
             falta = rv["min"][m] - rv["pagado"][m]
             lineas_val += (f'<div class="card kpi"><span>Según tus tarifas ({m})</span><b>{texto_rango_total(rv, m)}</b>'
                            f'<span>Pagado: {dinero(rv["pagado"][m], m)} · {"Falta al menos " + dinero(falta, m) if falta > 0 else "Cubre el mínimo de la tarifa"}</span></div>')
-        bloque_valor = (f'<div class="grid">{lineas_val}</div><div class="tabla" style="margin-top:12px"><table><tr><th>Servicio</th><th>Tarifa</th><th>Cuenta</th><th>Debería pagar</th><th>Acordado</th></tr>{f_val}</table></div>'
-                        '<p class="muted">Rango de tu lista de tarifas. Las mensualidades se cuentan desde la fecha en que empezó el servicio hasta hoy. '
+        bloque_valor = (f'<div class="grid">{lineas_val}</div><h3 style="margin:16px 0 8px">Desglose de pagos</h3>{tabla_desglose(c, srv, cob, tfs)}'
+                        '<p class="muted">Los proyectos se cobran 50 % al empezar y 50 % al entregar; las mensualidades, una por mes desde que empezó el servicio. Rango de tu lista de tarifas. Las mensualidades se cuentan desde la fecha en que empezó el servicio hasta hoy. '
                         '“Pagado” suma los cobros marcados como pagados (en todas sus monedas por separado).</p>') if srv else '<p class="muted">Agrega sus servicios para calcularlo.</p>'
 
         # Datos
@@ -535,7 +602,10 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         for b in cob:
             estado = (f'<span class="pill ok">pagado {e(b["pagado_el"])}</span>' if b["pagado_el"] else
                       f'<form class="inline" method="post" action="/cobros/{b["id"]}/pagado"><input name="forma" placeholder="Forma de pago" style="width:130px;padding:3px 6px"> <button class="mini" type="submit">Marcar pagado</button></form>')
-            f_cob += (f'<tr><td>{e(b["fecha"])}</td><td>{e(b["concepto"])}</td><td>{dinero(b["monto"], b["moneda"])}</td><td>{estado} {e(b["forma"])}</td>'
+            monto_ed = (f'<details><summary style="cursor:pointer">{dinero(b["monto"], b["moneda"])}</summary><form class="inline" method="post" action="/cobros/{b["id"]}/monto">'
+                        f'<input name="monto" type="number" step="0.01" min="0" value="{e(b["monto"])}" style="width:110px;padding:3px 6px"> '
+                        f'<select name="moneda" style="padding:3px 6px">{opciones(MONEDAS, b["moneda"])}</select> <button class="mini" type="submit">Guardar</button></form></details>')
+            f_cob += (f'<tr><td>{e(b["fecha"])}</td><td>{e(b["concepto"])}{"<br><span class=muted>" + e(b["notas"]) + "</span>" if b["notas"] else ""}</td><td>{monto_ed}</td><td>{estado} {e(b["forma"])}</td>'
                       f'<td><form class="inline" method="post" action="/cobros/{b["id"]}/borrar"><button class="del" type="submit" onclick="return confirm(\'¿Borrar este cobro?\')">×</button></form></td></tr>')
         debe = sumas([b for b in cob if not b["pagado_el"]])
         alta_cob = f"""<form class="f card" method="post" action="/clientes/{S}/cobros">
@@ -661,6 +731,29 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
                 db.insert("cobros", {"fecha": hoy(), "concepto": concepto, "monto": s["precio"], "moneda": s["moneda"]}, cliente_id=c["id"])
         return RedirectResponse(f"/clientes/{slug}#cobros", status_code=303)
 
+    @app.post("/clientes/{slug}/cobros-tarifa")
+    def cobros_segun_tarifa(slug: str):
+        c = cliente(slug)
+        tfs = tarifas_por_concepto()
+        ya = {b["concepto"] for b in db.all("SELECT concepto FROM cobros WHERE cliente_id=?", (c["id"],))}
+        for s in db.all("SELECT * FROM servicios WHERE cliente_id=?", (c["id"],)):
+            for f in desglose(s, tfs):
+                if f["concepto"] in ya:
+                    continue
+                monto = f["acordado"] or f["min"]
+                nota = "Precio acordado" if f["acordado"] else ("Mínimo de la tarifa: ajústalo si acordaste otro" if f["tarifa"] else "Sin precio: pon el monto")
+                fecha = f["cuando"] if f["cuando"][:2] == "20" else hoy()
+                db.insert("cobros", {"fecha": fecha, "concepto": f["concepto"], "monto": monto, "moneda": f["moneda"], "notas": nota}, cliente_id=c["id"])
+                ya.add(f["concepto"])
+        return RedirectResponse(f"/clientes/{slug}#cobros", status_code=303)
+
+    @app.post("/cobros/{rid}/monto")
+    def cobro_monto(rid: int, request: Request, monto: float = Form(...), moneda: str = Form("MXN")):
+        if not db.one("SELECT id FROM cobros WHERE id=?", (rid,)):
+            raise HTTPException(404, "No existe")
+        db.update("cobros", rid, {"monto": max(monto, 0), "moneda": moneda if moneda in MONEDAS else "MXN"})
+        return volver(request, "cobros")
+
     @app.post("/cobros/{rid}/pagado")
     def cobro_pagado(rid: int, request: Request, forma: str = Form("")):
         b = db.one("SELECT * FROM cobros WHERE id=?", (rid,))
@@ -705,18 +798,19 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
             if not srv_c:
                 continue
             rv = resumen_valor(srv_c, db.all("SELECT * FROM cobros WHERE cliente_id=?", (c["id"],)), tfs)
-            for m in rv["monedas"]:
-                falta = rv["min"][m] - rv["pagado"][m]
-                f_val += (f'<tr><td><a href="/clientes/{e(c["slug"])}#valor">{e(c["nombre"])}</a></td><td>{texto_rango_total(rv, m)}</td><td>{dinero(rv["pagado"][m], m)}</td>'
-                          f'<td>{"<b>" + dinero(falta, m) + "</b>" if falta > 0 else CUBIERTO}</td></tr>')
-            if rv["sin_tarifa"]:
-                f_val += f'<tr><td></td><td colspan="3" class="muted">{len(rv["sin_tarifa"])} servicio(s) sin tarifa ligada: no entran en la cuenta.</td></tr>'
+            cob_c = db.all("SELECT * FROM cobros WHERE cliente_id=?", (c["id"],))
+            tot = " · ".join(f'{texto_rango_total(rv, m)} · pagado {dinero(rv["pagado"][m], m)} · '
+                             + (f'falta al menos <b>{dinero(rv["min"][m] - rv["pagado"][m], m)}</b>' if rv["min"][m] > rv["pagado"][m] else CUBIERTO)
+                             for m in rv["monedas"])
+            f_val += (f'<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 4px"><a href="/clientes/{e(c["slug"])}#valor">{e(c["nombre"])}</a></h3>'
+                      f'<p class="muted" style="margin-bottom:10px">Debería pagar {tot}</p>{tabla_desglose(c, srv_c, cob_c, tfs)}</div>')
         mensual = mensual_activo("ORDER BY c.nombre")
         fm = "".join(f'<tr><td><a href="/clientes/{e(s["slug"])}">{e(s["cliente"])}</a></td><td>{e(nombre_servicio(s["servicio"]))}</td><td>{dinero(s["precio"], s["moneda"])}</td></tr>' for s in mensual)
         cuerpo = f"""<h1>Cobros</h1><p class="sub">Por cobrar: <b>{sumas(pend)}</b> · Ingreso mensual fijo: <b>{sumas(mensual, 'precio')}</b></p>
 <h2>Por cobrar</h2>{'<div class="tabla"><table><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Monto</th><th></th></tr>' + fp + '</table></div>' if pend else '<p class="muted">Nada pendiente.</p>'}
-<h2>Según tus tarifas, por cliente</h2><p class="muted">Lo que debería haber pagado cada cliente hasta hoy con tu lista de tarifas, contra lo que ya marcaste como pagado.</p>
-{'<div class="tabla"><table><tr><th>Cliente</th><th>Debería pagar</th><th>Pagado</th><th>Falta (mínimo)</th></tr>' + f_val + '</table></div>' if f_val else '<p class="muted">Liga una tarifa a los servicios de tus clientes para verlo aquí.</p>'}
+<h2>Desglose por cliente</h2><p class="muted">Cada pago que ya debió hacer cada cliente según tu lista de tarifas: qué es, cuándo, cuánto y si ya está pagado.
+Proyectos: 50 % al empezar y 50 % al entregar. Mensualidades: una por mes desde que empezó el servicio.</p>
+{f_val if f_val else '<p class="muted">Liga una tarifa a los servicios de tus clientes para verlo aquí.</p>'}
 <h2>Mensualidades activas</h2><p class="muted">Cada mes, en la ficha de cada cliente, usa “Generar cobro del mes”.</p>{'<div class="tabla"><table><tr><th>Cliente</th><th>Servicio</th><th>Precio</th></tr>' + fm + '</table></div>' if mensual else '<p class="muted">Ninguna todavía.</p>'}
 <h2>Cobrado por mes</h2>{'<div class="tabla"><table><tr><th>Mes</th><th>Cobrado</th></tr>' + meses + '</table></div>' if meses else '<p class="muted">Sin pagos registrados.</p>'}
 <h2>Últimos pagos</h2>{'<div class="tabla"><table><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Monto</th><th>Pagado</th></tr>' + fg + '</table></div>' if pag else ''}"""

@@ -160,12 +160,27 @@ def test_valor_segun_tarifas(ofi):
                  {"servicio": "web", "tipo": "proyecto", "estado": "entregado", "tarifa": "Sitio"},
                  {"servicio": "alojamiento", "tipo": "mensual", "estado": "activo", "desde": date.today().isoformat(), "tarifa": "Presencia"},
                  {"servicio": "otro", "tipo": "proyecto", "estado": "entregado"}],
-                 "cobros": [{"fecha": "2026-12-01", "concepto": "Anticipo", "monto": 4000, "moneda": "MXN", "pagado_el": "2026-12-01"}]}]}
+                 "cobros": [{"fecha": "2026-12-01", "concepto": "Página web · anticipo 50 %", "monto": 4000, "moneda": "MXN", "pagado_el": "2026-12-01"}]}]}
     ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)
     ficha = ofi.get("/clientes/didi").text
     assert "$8,500 MXN – $15,900 MXN" in ficha          # sitio + 1 mes de alojamiento
-    assert "Falta al menos $4,500 MXN" in ficha and "Sin tarifa ligada" in ficha
-    assert "$4,500 MXN" in ofi.get("/cobros").text
+    assert "Falta al menos $4,500 MXN" in ficha and "sin tarifa ligada" in ficha
+    # Desglose: anticipo y entrega del sitio (4,000–7,500 c/u) y la mensualidad del mes
+    assert "Página web · anticipo 50 %" in ficha and "Página web · entrega 50 %" in ficha
+    assert "$4,000 MXN – $7,500 MXN" in ficha and "Mensualidad " + date.today().isoformat()[:7] + " · Alojamiento con TZANIX" in ficha
+    cobros = ofi.get("/cobros").text
+    assert "$4,500 MXN" in cobros and "Desglose por cliente" in cobros
+    # Registrar los pagos que faltan: con el mínimo de la tarifa, sin duplicar
+    ofi.post("/clientes/didi/cobros-tarifa", headers=H)
+    ofi.post("/clientes/didi/cobros-tarifa", headers=H)
+    db = ofi.app_.state.db
+    filas = {b["concepto"]: b for b in db.all("SELECT * FROM cobros")}
+    assert filas["Página web · entrega 50 %"]["monto"] == 4000 and len(filas) == 5   # anticipo ya pagado + entrega + mes + anticipo/entrega de "otro"
+    assert filas["Otro · entrega 50 %"]["monto"] == 0 and "Sin precio" in filas["Otro · entrega 50 %"]["notas"]
+    assert "Mínimo de la tarifa" in filas["Página web · entrega 50 %"]["notas"]
+    rid = filas["Página web · entrega 50 %"]["id"]
+    ofi.post(f"/cobros/{rid}/monto", data={"monto": "6000", "moneda": "MXN"}, headers=H)
+    assert db.one("SELECT monto FROM cobros WHERE id=?", (rid,))["monto"] == 6000
     assert ofi.get("/exportar").json()["clientes"][0]["servicios"][0]["tarifa"] == "Sitio"
 
 
