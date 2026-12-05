@@ -415,6 +415,11 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
             r["url"] = f"/media/{r['src']}" if r["kind"] != "youtube" else f"https://www.youtube-nocookie.com/embed/{r['src']}"
             r["after_url"] = f"/media/{r['after_src']}" if r.get("after_src") else ""
             r["featured"] = bool(r["featured"])
+            if r["kind"] == "video":   # la página reproduce sola (sin sonido) solo los clips ligeros
+                try:
+                    r["size"] = (uploads / Path(r["src"]).name).stat().st_size
+                except OSError:
+                    r["size"] = 0
         return rows
 
     # ---------------------------------------------------------- cotizador
@@ -570,6 +575,7 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         public["tel_link"] = tel_link(s["phone_display"])
         public["logo_url"] = f"/media/{s['logo_src']}" if s.get("logo_src") else ""
         public["hero_url"] = f"/media/{s['hero_src']}" if s.get("hero_src") else ""
+        public["hero_video_url"] = f"/media/{s['hero_video_src']}" if s.get("hero_video_src") else ""
         return {"settings": public, "packages": packages(), "addons": simple_rows("addons"),
                 "testimonials": simple_rows("testimonials"), "faqs": simple_rows("faqs"),
                 "estimator": parse_est(s), "media": media_list()}
@@ -948,12 +954,16 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         return {"ok": True}
 
     # imágenes del sitio: logo, foto de fondo de la portada y foto del encabezado del panel
-    SITE_IMAGES = {"logo": ("logo_src", 5), "hero": ("hero_src", 12), "banner": ("banner_src", 12)}
+    SITE_IMAGES = {"logo": ("logo_src", 5), "hero": ("hero_src", 12), "banner": ("banner_src", 12),
+                   "hero_video": ("hero_video_src", 20)}
 
     async def save_site_image(kind: str, file: UploadFile):
         key, max_mb = SITE_IMAGES[kind]
         ext = Path(file.filename or "").suffix.lower()
-        if ext not in PHOTO_EXT:
+        if kind == "hero_video":
+            if ext not in {".mp4", ".webm"}:
+                raise HTTPException(400, "Video must be an MP4 or WEBM file")
+        elif ext not in PHOTO_EXT:
             raise HTTPException(400, "Image must be a PNG, JPG or WEBP file")
         data = await file.read(max_mb * 1024 * 1024 + 1)
         if len(data) > max_mb * 1024 * 1024:
@@ -989,6 +999,14 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
     @app.delete("/api/admin/hero", dependencies=admin)
     def delete_hero():
         return remove_site_image("hero")
+
+    @app.post("/api/admin/hero-video", dependencies=admin)
+    async def upload_hero_video(file: UploadFile = File(...)):
+        return await save_site_image("hero_video", file)
+
+    @app.delete("/api/admin/hero-video", dependencies=admin)
+    def delete_hero_video():
+        return remove_site_image("hero_video")
 
     @app.post("/api/admin/banner", dependencies=admin)
     async def upload_banner(file: UploadFile = File(...)):

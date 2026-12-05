@@ -35,9 +35,9 @@
  "Condition": "Estado",
  "Well maintained": "Bien cuidado",
  "Overgrown (6–12 in. grass)": "Crecido (pasto de 6–12 pulgadas)",
- "Very overgrown / brush & weeds": "Muy enmontado / maleza",
+ "Very overgrown / brush & weeds": "Muy crecido / con maleza",
  "Overgrown": "Crecido",
- "Very overgrown": "Muy enmontado",
+ "Very overgrown": "Muy crecido",
  "How often": "¿Cada cuánto?",
  "Weekly": "Semanal",
  "Every 2 weeks": "Cada 2 semanas",
@@ -247,5 +247,8 @@
  "Uploading photos…": "Subiendo fotos…",
  "Your photos didn't upload. Please text them to us with the button below.": "Sus fotos no se subieron. Por favor mándenoslas por mensaje con el botón de abajo.",
  "Remove photo": "Quitar foto",
- "Service area map": "Mapa de la zona de servicio"
+ "Service area map": "Mapa de la zona de servicio",
+ "Book →": "Reservar →",
+ "Rough range only. The final price depends on your yard's real size and condition — we confirm it before we start.": "Rango orientativo. El precio final depende del tamaño y estado real de su terreno; se lo confirmamos antes de empezar.",
+ "Tap for sound": "Toque para oír"
 }
