@@ -88,6 +88,11 @@
 .case-info .tags{color:var(--ink-2);font-size:16px;margin-bottom:18px}
 .bg-orange{background:#FF5F14}
 .bg-green{background:#133A25}
+.bg-tzx{background:radial-gradient(120% 90% at 50% 30%,#2A1A10 0%,#0E0C0B 70%)}
+.tzx-brand{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(14px,2vw,26px)}
+.tzx-esc{width:clamp(84px,11vw,150px);height:auto;animation:flota 6s ease-in-out infinite;filter:drop-shadow(0 18px 40px rgba(255,95,20,.25))}
+.tzx-pal{width:clamp(180px,26vw,360px);height:auto}
+.tzx-sw{display:flex;gap:8px}.tzx-sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(244,237,228,.25)}
 .duo{display:flex;gap:clamp(16px,3vw,48px);align-items:center;justify-content:center;width:100%;height:100%;padding:6% 0}
 .duo .phone.solo{width:min(26%,280px)}
 .duo .phone.solo:last-child{transform:translateY(8%)}
@@ -109,6 +114,7 @@
 .arch .ln{stroke:#4A433E;stroke-width:2;fill:none}.arch .dash{stroke-dasharray:4 5}
 .arch .ok{fill:var(--ink)}.arch .bad{fill:var(--accent)}
 .arch-v{display:none;max-width:340px;margin-inline:auto}
+.arch circle{pointer-events:none}
 .live-metrics{grid-column:1/-1;margin-top:40px}
 .lm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}
 .lm-grid b{display:block;font-size:clamp(34px,4vw,56px);font-weight:500;letter-spacing:-.045em;line-height:1}
@@ -120,6 +126,14 @@
 .specs{list-style:none;align-self:end}
 .specs li{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-top:1px solid var(--line);font-size:17px}
 .specs li span{color:var(--ink-2);text-align:right}
+.tzx{grid-column:1/-1;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);padding-top:28px}
+.tzx-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:24px}
+.tzx-grid li{background:var(--surface);padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;gap:10px;transition:background .4s var(--ease)}
+.tzx-grid li:hover{background:#1E1B19}
+.tzx-grid i{font-style:normal;color:var(--copper);font:500 13px var(--mono,monospace);letter-spacing:.08em}
+.tzx-grid b{font-size:clamp(19px,1.6vw,23px);font-weight:500;letter-spacing:-.02em}
+.tzx-grid span{color:var(--ink-2);font-size:15px;line-height:1.5}
+.arch-wrap figcaption{display:block}
 
 /* Proceso */
 .steps{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -242,7 +256,7 @@
 .acc.big .obj3d{grid-column:2;grid-row:1/span 3;width:min(100%,380px);height:auto;justify-self:center;animation:flota 6s ease-in-out infinite}
 @keyframes flota{50%{transform:translateY(-12px)}}
 .logos{padding:clamp(24px,4vw,64px) 0 clamp(64px,8vw,120px)}
-.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-bottom:28px}
+.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-bottom:28px}
 .logo-grid a{aspect-ratio:3/2;display:grid;place-items:center;text-align:center;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:500;font-size:clamp(17px,1.4vw,21px)}
 .logo-grid a+a{border-left:1px solid var(--line)}
 .logo-grid img{width:56%;max-height:56%;object-fit:contain;filter:sepia(.35) saturate(.8);opacity:.55;transition:opacity .4s var(--ease),filter .4s var(--ease)}
@@ -268,7 +282,8 @@
 }
 @media (max-width:560px){
   .logo-grid{grid-template-columns:1fr 1fr}
-  .logo-grid .you{grid-column:1/-1;aspect-ratio:auto;padding:28px;border-left:0}
+  .logo-grid a:nth-child(odd){border-left:0}
+  .logo-grid .you{padding:20px}
 }
 
 /* ===== Identidad: greca escalonada (xicalcoliuhqui), raíz y frontera ===== */
@@ -321,6 +336,7 @@
   .duo .phone.solo{width:42%}
   .arch-h{display:none}.arch-v{display:block}
   .lm-grid{grid-template-columns:1fr;gap:16px}
+  .tzx-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;row-gap:44px}
   .step:nth-child(3){padding-left:0}
   .principles{grid-template-columns:1fr}.principle{min-height:0}
@@ -697,6 +713,7 @@
     <div class="logo-grid rv">
       <a href="casos/aliado-zona-este.html"><img src="img/clientes/aliado-crema.png" alt="Aliado Zona Este" width="675" height="545" loading="lazy"></a>
       <a href="casos/bigs-lawn-service.html"><img src="img/clientes/bigs-crema.png" alt="Big's Lawn Service" width="682" height="494" loading="lazy"></a>
+      <a href="#tzanix"><img src="img/clientes/tzanix-crema.png" alt="TZANIX" width="1044" height="493" loading="lazy"></a>
       <a href="#contacto" class="you"><span>Tu negocio<small>Hablemos →</small></span></a>
     </div>
     <a href="#trabajo" class="more dim rv"><span>Ver todos los proyectos</span><i>→</i></a>
@@ -747,6 +764,24 @@
       </div>
     </div>
   </article>
+  <article class="wrap case-wrap case">
+    <a class="stage bg-tzx rv" href="#tzanix" aria-label="Proyecto: TZANIX">
+      <div class="tzx-brand">
+        <img class="tzx-esc" src="marca/tzanix/tzanix-escudo-crema.png" alt="Escudo de TZANIX" width="320" height="325" loading="lazy">
+        <img class="tzx-pal" src="marca/tzanix/tzanix-palabra-crema.png" alt="TZANIX" width="1050" height="155" loading="lazy">
+        <span class="tzx-sw" aria-hidden="true"><i style="background:#F4EDE4"></i><i style="background:#FF5F14"></i><i style="background:#1E1B19"></i><i style="background:#0E0C0B"></i></span>
+      </div>
+    </a>
+    <div class="case-info rv">
+      <h3>TZANIX</h3>
+      <div>
+        <p>Identidad e imagen web de una plataforma de ciberseguridad: escudo, logotipo, colores y la forma de explicar en pantalla cómo protege cada sitio.</p>
+        <div class="tags">Identidad de marca · Logotipo · Imagen web · Diagramas animados</div>
+        <div class="facts"><div><b>3</b><span>versiones del logo</span></div><div><b>2</b><span>tonos: claro y oscuro</span></div><div><b>24/7</b><span>vigilando los sitios que entregamos</span></div></div>
+        <a class="more" href="#tzanix"><span>Ver cómo funciona</span><i>→</i></a>
+      </div>
+    </div>
+  </article>
 </section>
 
 <section class="sec" id="demo">
@@ -768,26 +803,30 @@
   <script type="application/json" id="demo-data">{"taller": {"nombre": "Taller Ruiz", "giro": "Taller mecánico", "preguntas": [["¿Cuánto cuesta un cambio de aceite?", "Depende del auto. ¿Qué modelo y año es? Con eso te doy el precio exacto y, si quieres, te aparto un horario: mañana tengo 10:00 o 16:00."], ["¿Abren el sábado?", "Sí, el sábado abrimos de 9:00 a 14:00. ¿Te aparto un lugar para que no esperes?"], ["Quiero hablar con una persona", "Claro. Le paso tu conversación a Luis, del mostrador, con todo lo que me contaste. Te escribe en unos minutos."]]}, "restaurante": {"nombre": "Cocina Norte", "giro": "Restaurante", "preguntas": [["Quiero reservar para 4 el viernes", "¡Con gusto! El viernes tengo mesa para 4 a las 19:00 o a las 21:00. ¿Cuál prefieres y a nombre de quién?"], ["¿Tienen servicio a domicilio?", "Sí, entregamos en un radio de 5 km. Te mando el menú y puedes pedir aquí mismo; el pago es al recibir."], ["¿Tienen opciones vegetarianas?", "Sí: tacos de hongos, ensalada de nopal y enchiladas de queso. ¿Te las agrego a tu pedido?"]]}, "jardineria": {"nombre": "Verde Jardines", "giro": "Jardinería", "preguntas": [["¿Cuánto cuesta cortar mi césped?", "Depende del tamaño. ¿Tu jardín es chico, mediano o grande? Con eso te doy un rango y te agendo una visita para confirmar el precio."], ["¿Vienen cada semana?", "Sí, podemos venir cada semana, cada dos semanas o una sola vez. El servicio semanal sale más barato por visita."], ["Do you speak English?", "Of course! I can help you in English or Spanish. What can I do for your yard today?"]]}}</script>
 </section>
 
-<section class="band sec dark">
+<section class="band sec dark" id="tzanix">
   <div class="wrap">
     <div class="rv">
       <img class="tz-logo" src="marca/tzanix/tzanix-logo-crema.png" alt="TZANIX" width="1044" height="493" loading="lazy">
       <span class="label" style="display:block;margin-top:40px">Infraestructura y Defensa</span>
       <h2>Protegemos cada sitio que entregamos.</h2>
-      <p>Tu página no vive en un hosting compartido con miles de desconocidos. Corre en nuestros servidores y TZANIX vigila el tráfico día y noche para frenar ataques antes de que lleguen.</p>
+      <p>TZANIX es nuestra plataforma de seguridad. Tu página no vive en un hosting compartido con miles de desconocidos: corre en nuestros servidores, y TZANIX revisa cada visita para frenar a los robots y ataques antes de que lleguen, sin molestar a tus clientes.</p>
       <a href="#" data-repo="tzanix" class="more"><span>Conoce TZANIX</span><i>→</i></a>
     </div>
     <ul class="specs rv">
       <li>Servidores propios<span>Sin hosting compartido</span></li>
-      <li>Protección activa<span>24/7</span></li>
-      <li>Certificado HTTPS<span>Siempre renovado</span></li>
-      <li>Respaldos<span>Incluidos</span></li>
+      <li>Vigilancia<span>24/7, cada visita</span></li>
+      <li>Certificado HTTPS<span>Se renueva solo</span></li>
+      <li>Copias de seguridad<span>Diarias</span></li>
       <li>Soporte<span>Por WhatsApp</span></li>
     </ul>
+    <div class="tzx rv">
+      <span class="label">Seis capas, en cada sitio</span>
+      <ol class="tzx-grid"><li><i>01</i><b>Vigilante 24/7</b><span>Lee cada visita que llega al servidor y detecta escaneos, robots y quien intenta adivinar contraseñas.</span></li><li><i>02</i><b>Reto silencioso</b><span>A las visitas dudosas les hace una prueba invisible: las personas pasan sin notarlo, los robots no. Sin captchas.</span></li><li><i>03</i><b>Red entre servidores</b><span>Cada servidor que entregamos es un nodo. Cuando uno detecta un ataque, los demás lo confirman y lo frenan también.</span></li><li><i>04</i><b>Límite por visitante</b><span>Quien lanza cientos de peticiones por segundo se frena solo, y tu página sigue rápida para los demás.</span></li><li><i>05</i><b>Google siempre pasa</b><span>Buscadores y vistas previas de WhatsApp o Facebook nunca reciben el reto: tu posicionamiento no se toca.</span></li><li><i>06</i><b>Base blindada</b><span>Servidores propios, HTTPS que se renueva solo, encabezados de seguridad y copias diarias de tus datos.</span></li></ol>
+    </div>
     <figure class="arch-wrap rv">
       <figcaption class="label">Cómo viaja cada visita</figcaption>
-      <svg class="arch arch-h" viewBox="-14 0 1028 250" role="img" aria-label="Diagrama: cada visita pasa por TZANIX antes de llegar a nuestro servidor y a tu sitio; los ataques se bloquean en TZANIX"><path id="ah1" class="ln" d="M175 95 H265"/><path id="ah2" class="ln" d="M455 95 H545"/><path id="ah3" class="ln" d="M735 95 H825"/><path class="ln dash" d="M640 143 V190"/><g transform="translate(85 95)"><rect x="-90.0" y="-48.0" width="180" height="96" rx="14" class="n"/><text y="-6" class="t">Visitante</text><text y="18" class="s">Celular o computadora</text></g><g transform="translate(360 95)"><rect x="-95.0" y="-48.0" width="190" height="96" rx="14" class="n acc"/><text y="-6" class="t">TZANIX</text><text y="18" class="s">Filtra ataques · 24/7</text></g><g transform="translate(640 95)"><rect x="-95.0" y="-48.0" width="190" height="96" rx="14" class="n"/><text y="-6" class="t">Servidor propio</text><text y="18" class="s">HTTPS · respaldos</text></g><g transform="translate(915 95)"><rect x="-85.0" y="-48.0" width="170" height="96" rx="14" class="n"/><text y="-6" class="t">Tu sitio</text><text y="18" class="s">Rápido y en línea</text></g><g transform="translate(640 215)"><rect x="-80" y="-22" width="160" height="44" rx="12" class="n"/><text y="6" class="s">Respaldos</text></g><circle r="5" class="ok"><animateMotion dur="2.4s" repeatCount="indefinite" path="M175 95 H825"/></circle><circle r="5" class="ok"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M175 95 H825"/></circle><circle r="5" class="bad"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M175 95 H262"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.8;1" dur="1.8s" begin=".6s" repeatCount="indefinite"/></circle><text x="220" y="70" class="s tiny">tráfico</text><text x="360" y="168" class="s tiny bad-t">ataques bloqueados aquí</text></svg>
-      <svg class="arch arch-v" viewBox="0 0 340 600" role="img" aria-label="Diagrama: cada visita pasa por TZANIX antes de llegar a nuestro servidor y a tu sitio"><path class="ln" d="M170 92 V150"/><path class="ln" d="M170 246 V300"/><path class="ln" d="M170 396 V450"/><g transform="translate(170 50)"><rect x="-130.0" y="-42.0" width="260" height="84" rx="14" class="n"/><text y="-6" class="t">Visitante</text><text y="18" class="s">Celular o computadora</text></g><g transform="translate(170 198)"><rect x="-130.0" y="-48.0" width="260" height="96" rx="14" class="n acc"/><text y="-6" class="t">TZANIX</text><text y="18" class="s">Filtra ataques · 24/7</text></g><g transform="translate(170 348)"><rect x="-130.0" y="-48.0" width="260" height="96" rx="14" class="n"/><text y="-6" class="t">Servidor propio</text><text y="18" class="s">HTTPS · respaldos</text></g><g transform="translate(170 500)"><rect x="-130.0" y="-48.0" width="260" height="96" rx="14" class="n"/><text y="-6" class="t">Tu sitio</text><text y="18" class="s">Rápido y en línea</text></g><circle r="5" class="ok"><animateMotion dur="2.6s" repeatCount="indefinite" path="M170 92 V452"/></circle><circle r="5" class="bad"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite" path="M170 92 V148"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.8;1" dur="1.6s" begin=".5s" repeatCount="indefinite"/></circle></svg>
+      <svg class="arch arch-h" viewBox="-14 0 1028 270" role="img" aria-label="Diagrama: cada visita pasa por TZANIX antes de llegar a nuestro servidor y a tu sitio; los ataques se frenan en TZANIX y se avisan a los demás servidores de la red"><path class="ln" d="M175 95 H825"/><path class="ln dash" d="M360 143 V200"/><circle r="5" class="ok"><animateMotion dur="2.4s" repeatCount="indefinite" path="M175 95 H825"/></circle><circle r="5" class="ok"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M175 95 H825"/></circle><circle r="5" class="bad"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M175 95 H300"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.75;1" dur="1.8s" begin=".6s" repeatCount="indefinite"/></circle><circle r="4" class="bad"><animateMotion dur="1.8s" begin="1.4s" repeatCount="indefinite" path="M360 143 V200"/></circle><g transform="translate(85 95)"><rect x="-90.0" y="-48.0" width="180" height="96" rx="14" class="n"/><text y="-6" class="t">Visitante</text><text y="18" class="s">Celular o computadora</text></g><g transform="translate(360 95)"><rect x="-95.0" y="-48.0" width="190" height="96" rx="14" class="n acc"/><text y="-6" class="t">TZANIX</text><text y="18" class="s">Vigila · reta · frena</text></g><g transform="translate(640 95)"><rect x="-95.0" y="-48.0" width="190" height="96" rx="14" class="n"/><text y="-6" class="t">Servidor propio</text><text y="18" class="s">HTTPS · respaldos</text></g><g transform="translate(915 95)"><rect x="-85.0" y="-48.0" width="170" height="96" rx="14" class="n"/><text y="-6" class="t">Tu sitio</text><text y="18" class="s">Rápido y en línea</text></g><g transform="translate(360 228)"><rect x="-115.0" y="-28.0" width="230" height="56" rx="14" class="n"/><text y="-6" class="t">Red TZANIX</text><text y="18" class="s">Avisa a los demás servidores</text></g><text x="220" y="70" class="s tiny">tráfico</text><text x="640" y="176" class="s tiny bad-t">solo llega tráfico limpio</text></svg>
+      <svg class="arch arch-v" viewBox="0 0 340 664" role="img" aria-label="Diagrama: cada visita pasa por TZANIX antes de llegar a nuestro servidor y a tu sitio"><path class="ln" d="M170 92 V452"/><path class="ln dash" d="M300 198 H318 V622 H300"/><circle r="5" class="ok"><animateMotion dur="2.6s" repeatCount="indefinite" path="M170 92 V452"/></circle><circle r="5" class="ok"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M170 92 V452"/></circle><circle r="5" class="bad"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite" path="M170 92 V180"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.75;1" dur="1.6s" begin=".5s" repeatCount="indefinite"/></circle><g transform="translate(170 50)"><rect x="-130.0" y="-42.0" width="260" height="84" rx="14" class="n"/><text y="-6" class="t">Visitante</text><text y="18" class="s">Celular o computadora</text></g><g transform="translate(170 198)"><rect x="-130.0" y="-48.0" width="260" height="96" rx="14" class="n acc"/><text y="-6" class="t">TZANIX</text><text y="18" class="s">Vigila · reta · frena</text></g><g transform="translate(170 348)"><rect x="-130.0" y="-48.0" width="260" height="96" rx="14" class="n"/><text y="-6" class="t">Servidor propio</text><text y="18" class="s">HTTPS · respaldos</text></g><g transform="translate(170 500)"><rect x="-130.0" y="-48.0" width="260" height="96" rx="14" class="n"/><text y="-6" class="t">Tu sitio</text><text y="18" class="s">Rápido y en línea</text></g><g transform="translate(170 622)"><rect x="-130.0" y="-28.0" width="260" height="56" rx="14" class="n"/><text y="-6" class="t">Red TZANIX</text><text y="18" class="s">Avisa a los demás servidores</text></g></svg>
     </figure>
     <div class="live-metrics rv" id="metrics" hidden>
       <span class="label">Esta página, medida ahora en tu navegador</span>

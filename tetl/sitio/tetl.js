@@ -237,7 +237,8 @@ const CONFIG = {
     const ttfb = Math.round(nav.responseStart - nav.requestStart);
     const bytes = [nav, ...performance.getEntriesByType("resource")].reduce((s, e) => s + (e.transferSize || 0), 0);
     $("#m-load").textContent = load >= 1000 ? (load / 1000).toFixed(2) + " s" : load + " ms";
-    $("#m-ttfb").textContent = ttfb + " ms";
+    // 0 ms = la página salió de la memoria del navegador, no del servidor: se dice así en vez de mostrar 0
+    $("#m-ttfb").textContent = ttfb >= 1 && nav.transferSize !== 0 ? ttfb + " ms" : T.cache;
     $("#m-kb").textContent = bytes ? Math.round(bytes / 1024) + " KB" : T.cache;
     metrics.hidden = false;
   }, 50));
