@@ -390,6 +390,27 @@
 .fig .dot{animation:typing 1.2s ease-in-out infinite}.fig .d1x{animation-delay:.15s}.fig .d2x{animation-delay:.3s}@keyframes typing{30%{transform:translateY(-5px);opacity:.5}60%{transform:none}}
 .fig .pop{transform-box:fill-box;transform-origin:left bottom;animation:pop2 6s ease-in-out infinite}@keyframes pop2{0%,30%{transform:scale(.2);opacity:0}40%,90%{transform:scale(1);opacity:1}100%{transform:scale(.2);opacity:0}}
 .fig .route{stroke-dashoffset:100;animation:route 4s linear infinite}@keyframes route{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.fig .flow{offset-path:path("M36 54 L36 54 L118 54 L118 54 L200 54 L200 54");offset-rotate:0deg;animation:flow 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes flow{0%,12%{offset-distance:0%}33%,45%{offset-distance:50%}66%,92%{offset-distance:100%}100%{offset-distance:100%;opacity:0}}
+.fig .climb{animation:climb 6s cubic-bezier(.5,0,.2,1) infinite}@keyframes climb{0%,10%{transform:translateY(0)}40%,88%{transform:translateY(-112px)}100%{transform:translateY(0)}}
+.fig .res{animation:sink 6s cubic-bezier(.5,0,.2,1) infinite}@keyframes sink{0%,10%{transform:translateY(0)}40%,88%{transform:translateY(56px)}100%{transform:translateY(0)}}
+.fig .q2.res{animation-name:sink2}@keyframes sink2{0%,10%{transform:translateY(0);opacity:1}40%,88%{transform:translateY(56px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.fig .spark{transform-box:fill-box;transform-origin:center;animation:spark 2.6s ease-in-out infinite}.fig .s2{animation-delay:-.9s}.fig .s3{animation-delay:-1.7s}
+@keyframes spark{0%,100%{opacity:.4;scale:.7;rotate:0deg}50%{opacity:1;scale:1.1;rotate:45deg}}
+.fig .typing{transform-box:fill-box;transform-origin:left;animation:fill 6s steps(12) infinite}
+.fig .kpi{transform-box:fill-box;transform-origin:left;animation:fill 6s ease-in-out infinite}.fig .k1{animation-delay:.3s}.fig .k2{animation-delay:.6s}
+.fig .donut{stroke-dashoffset:100;animation:donut 6s ease-in-out infinite}@keyframes donut{0%,8%{stroke-dashoffset:100}45%,88%{stroke-dashoffset:28}100%{stroke-dashoffset:100}}
+/* Todo conectado: atraer, atender, medir */
+.sys{margin-top:clamp(28px,3.4vw,52px);padding:clamp(22px,3vw,40px);border-radius:18px;background:linear-gradient(170deg,#262220,#1A1716 70%);box-shadow:inset 0 0 0 1px var(--line)}
+.sys-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.sys-h h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.3vw,34px);line-height:1.15;color:var(--ink)}
+.sys-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(20px,2.4vw,32px);position:relative}
+.sys-steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:linear-gradient(90deg,transparent,var(--copper) 15%,var(--copper) 85%,transparent);opacity:.5}
+.sys-steps li{position:relative;padding-top:42px}
+.sys-steps li::before{content:attr(data-n);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--gold);box-shadow:0 0 0 6px #201D1B}
+.sys-steps b{display:block;font-size:17px;color:var(--ink)}
+.sys-steps span{display:block;margin-top:6px;color:var(--ink-2);font-size:15px;line-height:1.45}
+@media (max-width:700px){.sys-steps{grid-template-columns:1fr}.sys-steps::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--copper),transparent)}.sys-steps li{padding:0 0 0 46px}}
 .svc-grid.quieto .fig *{animation-play-state:paused!important}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.svc-card.open{grid-column:1/-1}.svc-card.open .svc-stage{aspect-ratio:16/10}}
 @media (max-width:560px){.svc-grid{gap:10px}.svc-txt{padding:14px 14px 16px}.svc-txt .sub{font-size:13.5px}.svc-plus{width:26px;height:26px;top:10px;right:10px;font-size:16px}}
@@ -477,6 +498,131 @@
 </g></g></g>
 </svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Página web">+</button><div class="svc-txt"><h3>Página web</h3><p class="sub">Diseño para celular que abre al instante</p><div class="svc-more"><div><p>Tu negocio en línea, pensado primero para el celular: abre al instante y lleva al cliente directo a escribirte o llamarte.</p><ul><li>Diseño para celular</li><li>Botón de WhatsApp</li><li>Formulario de cotización</li><li>Bilingüe</li></ul></div></div></div></article>
 <article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
+<linearGradient id="fpcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
+<linearGradient id="fpcu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
+<linearGradient id="fpiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
+<linearGradient id="fpivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
+<linearGradient id="fpdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
+<linearGradient id="fpgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
+<radialGradient id="fporb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
+<radialGradient id="fpglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
+<filter id="fpsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="205" cy="318" rx="130" ry="30" fill="#000" opacity=".45" filter="url(#fpsh)"/>
+<g class="d1"><g transform="matrix(.866 .5 -.866 .5 205 240)"><rect x="-90" y="-90" width="180" height="180" rx="18" fill="url(#fpdk)" stroke="#5A504A" stroke-width="2"/>
+  <g stroke="#3E3632" stroke-width="1"><line x1="-90" y1="-45" x2="90" y2="-45"/><line x1="-45" y1="-90" x2="-45" y2="90"/><line x1="-90" y1="0" x2="90" y2="0"/><line x1="0" y1="-90" x2="0" y2="90"/><line x1="-90" y1="45" x2="90" y2="45"/><line x1="45" y1="-90" x2="45" y2="90"/></g></g></g>
+<g class="d2"><g class="col c0"><g><polygon points="128,251.0 150,262.0 150,312.0 128,301.0" fill="#8E5A42"/><polygon points="172,251.0 150,262.0 150,312.0 172,301.0" fill="#C98F72"/><polygon points="150,240.0 172,251.0 150,262.0 128,251.0" fill="url(#fpcu)"/></g></g><g class="col c1"><g><polygon points="178,194.0 200,205.0 200,291.0 178,280.0" fill="#8E5A42"/><polygon points="222,194.0 200,205.0 200,291.0 222,280.0" fill="#C98F72"/><polygon points="200,183.0 222,194.0 200,205.0 178,194.0" fill="url(#fpcu)"/></g></g><g class="col c2"><g><polygon points="228,129.0 250,140.0 250,270.0 228,259.0" fill="#8E5A42"/><polygon points="272,129.0 250,140.0 250,270.0 272,259.0" fill="#C98F72"/><polygon points="250,118.0 272,129.0 250,140.0 228,129.0" fill="url(#fpcu)"/></g></g><path class="trend" d="M118 236 C160 214 196 196 226 168 S282 120 304 96" fill="none" stroke="#F1CDB4" stroke-width="3" stroke-linecap="round" stroke-dasharray="320" />
+  <path d="M292 92 l14 2 -4 14" fill="none" stroke="#F1CDB4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="arrow"/></g>
+<g class="d3">
+  <g class="rise r0"><circle r="17" fill="url(#fpcu)"/><path d="M0 7 C-9 0 -10 -6 -5 -8 C-2 -9 0 -7 0 -5 C0 -7 2 -9 5 -8 C10 -6 9 0 0 7Z" fill="#FBF1EA"/></g>
+  <g class="rise r1"><circle r="15" fill="url(#fporb)"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#8E5A42" font-family="Inter Tight,system-ui,sans-serif">G</text></g>
+  <g class="rise r2"><circle r="13" fill="url(#fpcu)"/><path d="M-5 0 l3 4 l7 -8" fill="none" stroke="#FBF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Manejo de publicidad">+</button><div class="svc-txt"><h3>Manejo de publicidad</h3><p class="sub">Anuncios que sí traen clientes</p><div class="svc-more"><div><p>Creamos y manejamos tus anuncios en Meta y Google para llegar a la gente correcta, y te decimos qué está funcionando.</p><ul><li>Facebook e Instagram</li><li>Google</li><li>Anuncios a WhatsApp</li><li>Creación de anuncios</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
+<linearGradient id="fecu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
+<linearGradient id="fecu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
+<linearGradient id="feiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
+<linearGradient id="feivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
+<linearGradient id="fedk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
+<linearGradient id="fegl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
+<radialGradient id="feorb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
+<radialGradient id="feglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
+<filter id="fesh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="200" cy="340" rx="120" ry="24" fill="#000" opacity=".45" filter="url(#fesh)"/>
+<g class="d1"><circle cx="200" cy="200" r="150" fill="url(#feglow)" class="breathe" opacity=".6"/><g class="res q0"><rect x="96" y="150" width="208" height="44" rx="12" fill="url(#fegl)" stroke="#5A504A"/><circle cx="120" cy="172" r="9" fill="#4A413C"/><rect x="138" y="162" width="110" height="6" rx="3" fill="#8E847C" opacity=".55"/><rect x="138" y="176" width="70" height="5" rx="2.5" fill="#8E847C" opacity=".3"/></g><g class="res q1"><rect x="96" y="206" width="208" height="44" rx="12" fill="url(#fegl)" stroke="#5A504A"/><circle cx="120" cy="228" r="9" fill="#4A413C"/><rect x="138" y="218" width="90" height="6" rx="3" fill="#8E847C" opacity=".55"/><rect x="138" y="232" width="96" height="5" rx="2.5" fill="#8E847C" opacity=".3"/></g><g class="res q2"><rect x="96" y="262" width="208" height="44" rx="12" fill="url(#fegl)" stroke="#5A504A"/><circle cx="120" cy="284" r="9" fill="#4A413C"/><rect x="138" y="274" width="120" height="6" rx="3" fill="#8E847C" opacity=".55"/><rect x="138" y="288" width="60" height="5" rx="2.5" fill="#8E847C" opacity=".3"/></g></g>
+<g class="d2"><g class="climb"><rect x="90" y="262" width="220" height="50" rx="13" fill="url(#fecu)"/>
+  <circle cx="117" cy="287" r="11" fill="#FBF1EA"/><path d="M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z" transform="translate(117 287) scale(.62)" fill="#B57A5E"/>
+  <rect x="138" y="276" width="104" height="7" rx="3.5" fill="#FBF1EA" opacity=".9"/><rect x="138" y="291" width="66" height="6" rx="3" fill="#FBF1EA" opacity=".6"/>
+  <g transform="translate(284 287)"><circle r="11" fill="#FBF1EA" opacity=".25"/><path d="M-4 0 l3 4 l6 -8" fill="none" stroke="#FBF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g class="d3"><g class="bob b1"><rect x="70" y="72" width="260" height="50" rx="25" fill="url(#fedk)" stroke="#7A6C63" stroke-width="1.5"/>
+  <g transform="translate(100 97)"><path d="M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z" fill="url(#fecu)" class="spark"/></g>
+  <rect x="124" y="93" width="120" height="8" rx="4" fill="#D9CEC4" opacity=".75" class="typing"/><rect x="252" y="88" width="2" height="18" fill="#F1CDB4" class="led"/>
+  <circle cx="306" cy="97" r="13" fill="url(#fecu)"/><path d="M301 97 h9 m-4 -4 l4 4 -4 4" fill="none" stroke="#FBF1EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(340 168)"><path d="M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z" fill="#F1CDB4" class="spark s2" transform="scale(.7)"/></g>
+  <g transform="translate(58 230)"><path d="M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z" fill="#D19C7E" class="spark s3" transform="scale(.55)"/></g></g>
+</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Visibilidad en IA">+</button><div class="svc-txt"><h3>Visibilidad en IA</h3><p class="sub">Que te encuentren en Google, ChatGPT y Gemini</p><div class="svc-more"><div><p>Cada vez más gente le pregunta a la IA a quién contratar. Preparamos tu página y tu ficha de Google para que los buscadores y los asistentes de IA entiendan tu negocio y lo puedan recomendar.</p><ul><li>SEO</li><li>Ficha de Google</li><li>Datos estructurados</li><li>ChatGPT y Gemini</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
+<linearGradient id="ficu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
+<linearGradient id="ficu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
+<linearGradient id="fiiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
+<linearGradient id="fiivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
+<linearGradient id="fidk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
+<linearGradient id="figl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
+<radialGradient id="fiorb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
+<radialGradient id="figlow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
+<filter id="fish" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="200" cy="330" rx="100" ry="22" fill="#000" opacity=".5" filter="url(#fish)"/>
+<g class="d1"><circle cx="200" cy="205" r="120" fill="url(#figlow)" class="breathe"/>
+  <ellipse cx="200" cy="215" rx="150" ry="58" fill="none" stroke="#8E7A6E" stroke-width="1.4" opacity=".7"/>
+  <ellipse cx="200" cy="215" rx="116" ry="92" fill="none" stroke="#C98F72" stroke-width="1.4" opacity=".5" transform="rotate(-18 200 215)"/>
+  <circle r="5" fill="#F1CDB4"><animateMotion dur="6s" repeatCount="indefinite" path="M50 215 a150 58 0 1 0 300 0 a150 58 0 1 0 -300 0"/></circle>
+  <circle r="4" fill="#E7AE8D"><animateMotion dur="9s" repeatCount="indefinite" begin="-3s" path="M350 215 a150 58 0 1 0 -300 0 a150 58 0 1 0 300 0"/></circle>
+</g>
+<g class="d2"><g class="bob b1"><circle cx="200" cy="205" r="72" fill="url(#fiorb)"/>
+  <circle cx="200" cy="205" r="40" fill="none" stroke="url(#ficu)" stroke-width="5" opacity=".9"/>
+  <circle cx="200" cy="205" r="22" fill="url(#ficu)" class="core"/></g></g>
+<g class="d3">
+  <g class="bob b2"><g transform="translate(92 92)"><path d="M0 0 h86 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-58 l-16 14 v-14 h-12 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14z" fill="url(#figl)" stroke="#7A6C63" stroke-width="1.5"/>
+    <circle class="dot d0" cx="30" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d1x" cx="50" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d2x" cx="70" cy="31" r="6" fill="#D9CEC4"/></g></g>
+  <g class="bob b3"><g transform="translate(240 78)"><g class="pop"><path d="M14 0 h70 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-10 v14 l-16 -14 h-44 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14z" fill="url(#ficu)"/>
+    <rect x="14" y="17" width="56" height="7" rx="3.5" fill="#FBF1EA" opacity=".85"/><rect x="14" y="31" width="38" height="7" rx="3.5" fill="#FBF1EA" opacity=".6"/></g></g></g>
+</g>
+</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Agente de IA">+</button><div class="svc-txt"><h3>Agente de IA</h3><p class="sub">Atiende por WhatsApp y pasa a una persona</p><div class="svc-more"><div><p>Atiende a tus clientes por WhatsApp día y noche: responde dudas, aparta citas, registra prospectos y te pasa la plática cuando hace falta una persona.</p><ul><li>Atención 24/7</li><li>WhatsApp</li><li>Registro de prospectos</li><li>Pasa a una persona</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
+<linearGradient id="fccu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
+<linearGradient id="fccu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
+<linearGradient id="fciv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
+<linearGradient id="fcivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
+<linearGradient id="fcdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
+<linearGradient id="fcgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
+<radialGradient id="fcorb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
+<radialGradient id="fcglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
+<filter id="fcsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="196" cy="334" rx="140" ry="28" fill="#000" opacity=".45" filter="url(#fcsh)"/>
+<g class="d1"><g transform="matrix(.94 .26 0 1 78 72)"><rect x="0" y="0" width="72" height="218" rx="12" fill="url(#fcgl)" stroke="#6B5F57" stroke-width="1.2"/><rect x="10" y="14" width="34" height="6" rx="3" fill="#8E847C"/><rect x="8" y="36" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/><circle cx="20" cy="48" r="5" fill="#6E625A"/><rect x="30" y="45" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/><rect x="14" y="60" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/><rect x="8" y="80" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/><circle cx="20" cy="92" r="5" fill="#6E625A"/><rect x="30" y="89" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/><rect x="14" y="104" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/><rect x="8" y="124" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/><circle cx="20" cy="136" r="5" fill="#6E625A"/><rect x="30" y="133" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/><rect x="14" y="148" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/><rect x="82" y="0" width="72" height="218" rx="12" fill="url(#fcgl)" stroke="#6B5F57" stroke-width="1.2"/><rect x="92" y="14" width="46" height="6" rx="3" fill="#8E847C"/><rect x="90" y="36" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/><circle cx="102" cy="48" r="5" fill="#6E625A"/><rect x="112" y="45" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/><rect x="96" y="60" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/><rect x="90" y="80" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/><circle cx="102" cy="92" r="5" fill="#6E625A"/><rect x="112" y="89" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/><rect x="96" y="104" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/><rect x="164" y="0" width="72" height="218" rx="12" fill="url(#fcgl)" stroke="#6B5F57" stroke-width="1.2"/><rect x="174" y="14" width="30" height="6" rx="3" fill="#D19C7E"/><rect x="172" y="36" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/><circle cx="184" cy="48" r="5" fill="#6E625A"/><rect x="194" y="45" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/><rect x="178" y="60" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/>
+  <g class="flow"><rect x="-28" y="-18" width="56" height="36" rx="8" fill="url(#fccu)"/><circle cx="-16" cy="-6" r="5" fill="#FBF1EA"/>
+    <rect x="-6" y="-9" width="26" height="5" rx="2.5" fill="#FBF1EA" opacity=".85"/><rect x="-22" y="6" width="40" height="4" rx="2" fill="#FBF1EA" opacity=".55"/></g>
+</g></g>
+<g class="d3"><g class="bob b2"><g transform="translate(302 126)">
+  <circle r="30" fill="url(#fcorb)"/><circle class="ripple" r="30" fill="none" stroke="#F1CDB4" stroke-width="2"/>
+  <path d="M-9 6 h18 l-3 -4 v-7 a6 6 0 0 0 -12 0 v7z M-3 9 a3 3 0 0 0 6 0" fill="#8E5A42"/>
+  <circle cx="11" cy="-12" r="6" fill="#E07B4F" class="led"/></g></g></g>
+<g class="d2"><g class="bob b3"><g transform="translate(92 276)">
+  <rect x="-40" y="-17" width="80" height="34" rx="17" fill="url(#fcgl)" stroke="#7A6C63"/>
+  <circle cx="-22" r="8" fill="url(#fccu)"/><path class="tick t0" d="M-26 0 l3 3 l6 -6" fill="none" stroke="#FBF1EA" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="-8" y="-3" width="36" height="6" rx="3" fill="#8E847C" opacity=".7"/></g></g></g>
+</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Seguimiento de clientes">+</button><div class="svc-txt"><h3>Seguimiento de clientes</h3><p class="sub">Ningún mensaje se queda sin respuesta</p><div class="svc-more"><div><p>Todos los mensajes de WhatsApp, Facebook y tu página llegan a un solo tablero: ves quién escribió, en qué va cada uno y a quién falta contestar. Te avisamos cuando alguien se queda esperando.</p><ul><li>Tablero de prospectos</li><li>WhatsApp y Facebook</li><li>Etapas de venta</li><li>Avisos de seguimiento</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
+<linearGradient id="frcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
+<linearGradient id="frcu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
+<linearGradient id="friv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
+<linearGradient id="frivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
+<linearGradient id="frdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
+<linearGradient id="frgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
+<radialGradient id="frorb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
+<radialGradient id="frglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
+<filter id="frsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="196" cy="334" rx="134" ry="28" fill="#000" opacity=".45" filter="url(#frsh)"/>
+<g class="d1"><g class="bob b1"><g transform="matrix(.94 -.2 0 1 66 118)">
+  <rect x="0" y="0" width="250" height="214" rx="16" fill="url(#frgl)" stroke="#6B5F57" stroke-width="1.5"/>
+  <rect x="18" y="20" width="90" height="9" rx="4.5" fill="#D9CEC4" opacity=".8"/><rect x="190" y="18" width="42" height="14" rx="7" fill="url(#frcu)" opacity=".9"/>
+  <rect x="18" y="54" width="66" height="50" rx="9" fill="#2B2623" stroke="#4A413C"/><rect x="28" y="66" width="30" height="5" rx="2.5" fill="#8E847C" opacity=".55"/><rect class="kpi k0" x="28" y="80" width="40" height="12" rx="4" fill="url(#frcu)"/><rect x="94" y="54" width="66" height="50" rx="9" fill="#2B2623" stroke="#4A413C"/><rect x="104" y="66" width="30" height="5" rx="2.5" fill="#8E847C" opacity=".55"/><rect class="kpi k1" x="104" y="80" width="34" height="12" rx="4" fill="#D9CEC4"/><rect x="170" y="54" width="66" height="50" rx="9" fill="#2B2623" stroke="#4A413C"/><rect x="180" y="66" width="30" height="5" rx="2.5" fill="#8E847C" opacity=".55"/><rect class="kpi k2" x="180" y="80" width="44" height="12" rx="4" fill="#D9CEC4"/><rect class="col c0" x="30" y="168" width="12" height="28" rx="3" fill="#4A413C"/><rect class="col c1" x="52" y="156" width="12" height="40" rx="3" fill="#4A413C"/><rect class="col c2" x="74" y="162" width="12" height="34" rx="3" fill="#4A413C"/><rect class="col c0" x="96" y="144" width="12" height="52" rx="3" fill="#4A413C"/><rect class="col c1" x="118" y="150" width="12" height="46" rx="3" fill="#4A413C"/><rect class="col c2" x="140" y="134" width="12" height="62" rx="3" fill="#4A413C"/><rect class="col c0" x="162" y="118" width="12" height="78" rx="3" fill="url(#frcu)"/>
+  <path class="trend" d="M30 170 C70 160 90 150 120 146 S170 124 196 112" fill="none" stroke="#F1CDB4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="320"/>
+</g></g></g>
+<g class="d3"><g class="bob b2"><g transform="translate(304 132)">
+  <circle r="44" fill="url(#frglow)"/><circle r="30" fill="#1E1A18" stroke="#3E3632" stroke-width="10"/>
+  <circle class="donut" r="30" fill="none" stroke="url(#frcu2)" stroke-width="10" pathLength="100" stroke-dasharray="100" transform="rotate(-90)"/></g></g></g>
+<g class="d2"><g class="bob b3"><g transform="translate(96 92)"><g class="pop">
+  <rect x="-34" y="-18" width="80" height="36" rx="18" fill="url(#frcu)"/>
+  <path d="M-20 4 l6 -6 l5 4 l9 -9" fill="none" stroke="#FBF1EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="-3" width="26" height="6" rx="3" fill="#FBF1EA" opacity=".8"/></g></g></g></g>
+</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Reporte de resultados">+</button><div class="svc-txt"><h3>Reporte de resultados</h3><p class="sub">Cada mes, números claros</p><div class="svc-more"><div><p>Cada mes recibes un reporte en una página privada: cuántas personas te escribieron, de dónde llegaron, qué anuncios funcionaron y cómo vas contra el mes pasado. Solo datos reales de tu cuenta.</p><ul><li>Página privada</li><li>Mensajes y prospectos</li><li>Anuncios</li><li>Mes contra mes</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
 <linearGradient id="facu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
 <linearGradient id="facu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
 <linearGradient id="faiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
@@ -521,56 +667,6 @@
 <g class="d3"><circle class="atk a0" r="5" fill="#E0663C"/><circle class="atk a1" r="5" fill="#E0663C"/><circle class="atk a2" r="5" fill="#E0663C"/><circle class="atk a3" r="5" fill="#E0663C"/><circle class="hit" cx="200" cy="52" r="10" fill="none" stroke="#F1CDB4" stroke-width="2"/></g>
 </svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Alojamiento con TZANIX">+</button><div class="svc-txt"><h3>Alojamiento con TZANIX</h3><p class="sub">Servidores propios, vigilados 24/7</p><div class="svc-more"><div><p>Tu página vive en nuestros propios servidores, no en un hosting compartido. TZANIX la vigila las 24 horas y frena los ataques antes de que lleguen.</p><ul><li>Servidores propios</li><li>Protección 24/7</li><li>HTTPS</li><li>Dominio</li></ul></div></div></div></article>
 <article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
-<linearGradient id="fpcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
-<linearGradient id="fpcu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
-<linearGradient id="fpiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
-<linearGradient id="fpivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
-<linearGradient id="fpdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
-<linearGradient id="fpgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
-<radialGradient id="fporb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
-<radialGradient id="fpglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
-<filter id="fpsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<ellipse cx="205" cy="318" rx="130" ry="30" fill="#000" opacity=".45" filter="url(#fpsh)"/>
-<g class="d1"><g transform="matrix(.866 .5 -.866 .5 205 240)"><rect x="-90" y="-90" width="180" height="180" rx="18" fill="url(#fpdk)" stroke="#5A504A" stroke-width="2"/>
-  <g stroke="#3E3632" stroke-width="1"><line x1="-90" y1="-45" x2="90" y2="-45"/><line x1="-45" y1="-90" x2="-45" y2="90"/><line x1="-90" y1="0" x2="90" y2="0"/><line x1="0" y1="-90" x2="0" y2="90"/><line x1="-90" y1="45" x2="90" y2="45"/><line x1="45" y1="-90" x2="45" y2="90"/></g></g></g>
-<g class="d2"><g class="col c0"><g><polygon points="128,251.0 150,262.0 150,312.0 128,301.0" fill="#8E5A42"/><polygon points="172,251.0 150,262.0 150,312.0 172,301.0" fill="#C98F72"/><polygon points="150,240.0 172,251.0 150,262.0 128,251.0" fill="url(#fpcu)"/></g></g><g class="col c1"><g><polygon points="178,194.0 200,205.0 200,291.0 178,280.0" fill="#8E5A42"/><polygon points="222,194.0 200,205.0 200,291.0 222,280.0" fill="#C98F72"/><polygon points="200,183.0 222,194.0 200,205.0 178,194.0" fill="url(#fpcu)"/></g></g><g class="col c2"><g><polygon points="228,129.0 250,140.0 250,270.0 228,259.0" fill="#8E5A42"/><polygon points="272,129.0 250,140.0 250,270.0 272,259.0" fill="#C98F72"/><polygon points="250,118.0 272,129.0 250,140.0 228,129.0" fill="url(#fpcu)"/></g></g><path class="trend" d="M118 236 C160 214 196 196 226 168 S282 120 304 96" fill="none" stroke="#F1CDB4" stroke-width="3" stroke-linecap="round" stroke-dasharray="320" />
-  <path d="M292 92 l14 2 -4 14" fill="none" stroke="#F1CDB4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="arrow"/></g>
-<g class="d3">
-  <g class="rise r0"><circle r="17" fill="url(#fpcu)"/><path d="M0 7 C-9 0 -10 -6 -5 -8 C-2 -9 0 -7 0 -5 C0 -7 2 -9 5 -8 C10 -6 9 0 0 7Z" fill="#FBF1EA"/></g>
-  <g class="rise r1"><circle r="15" fill="url(#fporb)"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#8E5A42" font-family="Inter Tight,system-ui,sans-serif">G</text></g>
-  <g class="rise r2"><circle r="13" fill="url(#fpcu)"/><path d="M-5 0 l3 4 l7 -8" fill="none" stroke="#FBF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-</g>
-</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Manejo de publicidad">+</button><div class="svc-txt"><h3>Manejo de publicidad</h3><p class="sub">Anuncios que sí traen clientes</p><div class="svc-more"><div><p>Creamos y manejamos tus anuncios en Meta y Google para llegar a la gente correcta, y te decimos qué está funcionando.</p><ul><li>Facebook e Instagram</li><li>Google</li><li>Creación de anuncios</li><li>Reporte de resultados</li></ul></div></div></div></article>
-<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
-<linearGradient id="ficu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
-<linearGradient id="ficu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
-<linearGradient id="fiiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
-<linearGradient id="fiivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
-<linearGradient id="fidk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
-<linearGradient id="figl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
-<radialGradient id="fiorb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
-<radialGradient id="figlow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
-<filter id="fish" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<ellipse cx="200" cy="330" rx="100" ry="22" fill="#000" opacity=".5" filter="url(#fish)"/>
-<g class="d1"><circle cx="200" cy="205" r="120" fill="url(#figlow)" class="breathe"/>
-  <ellipse cx="200" cy="215" rx="150" ry="58" fill="none" stroke="#8E7A6E" stroke-width="1.4" opacity=".7"/>
-  <ellipse cx="200" cy="215" rx="116" ry="92" fill="none" stroke="#C98F72" stroke-width="1.4" opacity=".5" transform="rotate(-18 200 215)"/>
-  <circle r="5" fill="#F1CDB4"><animateMotion dur="6s" repeatCount="indefinite" path="M50 215 a150 58 0 1 0 300 0 a150 58 0 1 0 -300 0"/></circle>
-  <circle r="4" fill="#E7AE8D"><animateMotion dur="9s" repeatCount="indefinite" begin="-3s" path="M350 215 a150 58 0 1 0 -300 0 a150 58 0 1 0 300 0"/></circle>
-</g>
-<g class="d2"><g class="bob b1"><circle cx="200" cy="205" r="72" fill="url(#fiorb)"/>
-  <circle cx="200" cy="205" r="40" fill="none" stroke="url(#ficu)" stroke-width="5" opacity=".9"/>
-  <circle cx="200" cy="205" r="22" fill="url(#ficu)" class="core"/></g></g>
-<g class="d3">
-  <g class="bob b2"><g transform="translate(92 92)"><path d="M0 0 h86 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-58 l-16 14 v-14 h-12 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14z" fill="url(#figl)" stroke="#7A6C63" stroke-width="1.5"/>
-    <circle class="dot d0" cx="30" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d1x" cx="50" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d2x" cx="70" cy="31" r="6" fill="#D9CEC4"/></g></g>
-  <g class="bob b3"><g transform="translate(240 78)"><g class="pop"><path d="M14 0 h70 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-10 v14 l-16 -14 h-44 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14z" fill="url(#ficu)"/>
-    <rect x="14" y="17" width="56" height="7" rx="3.5" fill="#FBF1EA" opacity=".85"/><rect x="14" y="31" width="38" height="7" rx="3.5" fill="#FBF1EA" opacity=".6"/></g></g></g>
-</g>
-</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Agente de IA">+</button><div class="svc-txt"><h3>Agente de IA</h3><p class="sub">Atiende por WhatsApp y pasa a una persona</p><div class="svc-more"><div><p>Atiende a tus clientes por WhatsApp día y noche: responde dudas, aparta citas, registra prospectos y te pasa la plática cuando hace falta una persona.</p><ul><li>Atención 24/7</li><li>WhatsApp</li><li>Registro de prospectos</li><li>Pasa a una persona</li></ul></div></div></div></article>
-<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
 <linearGradient id="focu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
 <linearGradient id="focu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
 <linearGradient id="foiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
@@ -592,6 +688,7 @@
 <g class="d3"><g transform="translate(96 228)"><g class="bob b1"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#foorb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g><g transform="translate(222 219)"><g class="bob b2"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#foorb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g><g transform="translate(292 184)"><g class="bob b3"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#foorb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g></g>
 </svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: Optimizador">+</button><div class="svc-txt"><h3>Optimizador</h3><p class="sub">Rutas y turnos por zona, en tiempo real</p><div class="svc-more"><div><p>Para negocios con equipo en la calle: reparte a tus conductores, cuadrillas o técnicos por zona y horario para que hagan más trabajos con menos vueltas, y les manda su plan por WhatsApp.</p><ul><li>Conductores y cuadrillas</li><li>Zonas y horarios</li><li>Plan diario por WhatsApp</li></ul></div></div></div></article>
 </div>
+<div class="sys rv"><div class="sys-h"><h3>Todo conectado en un solo sistema</h3><span class="label">Atraer · Atender · Medir</span></div><ol class="sys-steps"><li data-n="1"><b>Atraer</b><span>Página web, anuncios y visibilidad en IA para que te encuentren.</span></li><li data-n="2"><b>Atender</b><span>El agente de IA contesta en segundos y cada cliente queda en tu tablero de seguimiento.</span></li><li data-n="3"><b>Medir</b><span>Un reporte cada mes con lo que funcionó, para invertir donde sí hay resultados.</span></li></ol></div>
   </div>
 </section>
 
@@ -782,7 +879,7 @@
         <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
         <div class="field"><label for="f-negocio">Negocio</label><input id="f-negocio" name="negocio" required autocomplete="organization"></div>
         <div class="field"><label for="f-tipo">Qué necesitas</label>
-          <select id="f-tipo" name="tipo"><option>Página web nueva</option><option>Rehacer mi página</option><option>Administración y cambios</option><option>Alojamiento con TZANIX</option><option>Manejo de publicidad</option><option>Agente de IA</option><option>Optimizador</option><option>Varias cosas</option></select>
+          <select id="f-tipo" name="tipo"><option>Página web nueva</option><option>Rehacer mi página</option><option>Administración y cambios</option><option>Alojamiento con TZANIX</option><option>Manejo de publicidad</option><option>Agente de IA</option><option>Visibilidad en IA</option><option>Seguimiento de clientes</option><option>Reporte de resultados</option><option>Optimizador</option><option>Varias cosas</option></select>
         </div>
         <div class="form-foot"><small id="note">Sin compromiso.</small><button class="pill" type="submit">Enviar</button></div>
       </form>

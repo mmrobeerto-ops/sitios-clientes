@@ -544,7 +544,7 @@ body = f'''
         <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
         <div class="field"><label for="f-negocio">Negocio</label><input id="f-negocio" name="negocio" required autocomplete="organization"></div>
         <div class="field"><label for="f-tipo">Qué necesitas</label>
-          <select id="f-tipo" name="tipo"><option>Página web nueva</option><option>Rehacer mi página</option><option>Administración y cambios</option><option>Alojamiento con TZANIX</option><option>Manejo de publicidad</option><option>Agente de IA</option><option>Optimizador</option><option>Varias cosas</option></select>
+          <select id="f-tipo" name="tipo"><option>Página web nueva</option><option>Rehacer mi página</option><option>Administración y cambios</option><option>Alojamiento con TZANIX</option><option>Manejo de publicidad</option><option>Agente de IA</option><option>Visibilidad en IA</option><option>Seguimiento de clientes</option><option>Reporte de resultados</option><option>Optimizador</option><option>Varias cosas</option></select>
         </div>
         <div class="form-foot"><small id="note">Sin compromiso.</small><button class="pill" type="submit">Enviar</button></div>
       </form>

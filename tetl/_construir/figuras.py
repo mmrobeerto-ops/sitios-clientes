@@ -163,6 +163,88 @@ def ruta():
 </svg>'''
 
 
+def crm():
+    p = 'fc'
+    vp = 'matrix(.94 .26 0 1 {x} {y})'
+    cols = ''
+    for i, (name_w, n) in enumerate([(34, 3), (46, 2), (30, 1)]):
+        x = i * 82
+        cols += (f'<rect x="{x}" y="0" width="72" height="218" rx="12" fill="url(#{p}gl)" stroke="#6B5F57" stroke-width="1.2"/>'
+                 f'<rect x="{x+10}" y="14" width="{name_w}" height="6" rx="3" fill="{["#8E847C", "#8E847C", "#D19C7E"][i]}"/>')
+        for k in range(n):
+            y = 36 + k * 44
+            cols += (f'<rect x="{x+8}" y="{y}" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/>'
+                     f'<circle cx="{x+20}" cy="{y+12}" r="5" fill="#6E625A"/>'
+                     f'<rect x="{x+30}" y="{y+9}" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/>'
+                     f'<rect x="{x+14}" y="{y+24}" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/>')
+    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
+<ellipse cx="196" cy="334" rx="140" ry="28" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
+<g class="d1"><g transform="{vp.format(x=78,y=72)}">{cols}
+  <g class="flow"><rect x="-28" y="-18" width="56" height="36" rx="8" fill="url(#{p}cu)"/><circle cx="-16" cy="-6" r="5" fill="#FBF1EA"/>
+    <rect x="-6" y="-9" width="26" height="5" rx="2.5" fill="#FBF1EA" opacity=".85"/><rect x="-22" y="6" width="40" height="4" rx="2" fill="#FBF1EA" opacity=".55"/></g>
+</g></g>
+<g class="d3"><g class="bob b2"><g transform="translate(302 126)">
+  <circle r="30" fill="url(#{p}orb)"/><circle class="ripple" r="30" fill="none" stroke="#F1CDB4" stroke-width="2"/>
+  <path d="M-9 6 h18 l-3 -4 v-7 a6 6 0 0 0 -12 0 v7z M-3 9 a3 3 0 0 0 6 0" fill="#8E5A42"/>
+  <circle cx="11" cy="-12" r="6" fill="#E07B4F" class="led"/></g></g></g>
+<g class="d2"><g class="bob b3"><g transform="translate(92 276)">
+  <rect x="-40" y="-17" width="80" height="34" rx="17" fill="url(#{p}gl)" stroke="#7A6C63"/>
+  <circle cx="-22" r="8" fill="url(#{p}cu)"/><path class="tick t0" d="M-26 0 l3 3 l6 -6" fill="none" stroke="#FBF1EA" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="-8" y="-3" width="36" height="6" rx="3" fill="#8E847C" opacity=".7"/></g></g></g>
+</svg>'''
+
+
+def aeo():
+    p = 'fe'
+    star = 'M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z'
+    res = ''
+    for i in range(3):
+        y = 150 + i * 56
+        res += (f'<g class="res q{i}"><rect x="96" y="{y}" width="208" height="44" rx="12" fill="url(#{p}gl)" stroke="#5A504A"/>'
+                f'<circle cx="120" cy="{y+22}" r="9" fill="#4A413C"/><rect x="138" y="{y+12}" width="{[110,90,120][i]}" height="6" rx="3" fill="#8E847C" opacity=".55"/>'
+                f'<rect x="138" y="{y+26}" width="{[70,96,60][i]}" height="5" rx="2.5" fill="#8E847C" opacity=".3"/></g>')
+    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
+<ellipse cx="200" cy="340" rx="120" ry="24" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
+<g class="d1"><circle cx="200" cy="200" r="150" fill="url(#{p}glow)" class="breathe" opacity=".6"/>{res}</g>
+<g class="d2"><g class="climb"><rect x="90" y="262" width="220" height="50" rx="13" fill="url(#{p}cu)"/>
+  <circle cx="117" cy="287" r="11" fill="#FBF1EA"/><path d="{star}" transform="translate(117 287) scale(.62)" fill="#B57A5E"/>
+  <rect x="138" y="276" width="104" height="7" rx="3.5" fill="#FBF1EA" opacity=".9"/><rect x="138" y="291" width="66" height="6" rx="3" fill="#FBF1EA" opacity=".6"/>
+  <g transform="translate(284 287)"><circle r="11" fill="#FBF1EA" opacity=".25"/><path d="M-4 0 l3 4 l6 -8" fill="none" stroke="#FBF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g class="d3"><g class="bob b1"><rect x="70" y="72" width="260" height="50" rx="25" fill="url(#{p}dk)" stroke="#7A6C63" stroke-width="1.5"/>
+  <g transform="translate(100 97)"><path d="{star}" fill="url(#{p}cu)" class="spark"/></g>
+  <rect x="124" y="93" width="120" height="8" rx="4" fill="#D9CEC4" opacity=".75" class="typing"/><rect x="252" y="88" width="2" height="18" fill="#F1CDB4" class="led"/>
+  <circle cx="306" cy="97" r="13" fill="url(#{p}cu)"/><path d="M301 97 h9 m-4 -4 l4 4 -4 4" fill="none" stroke="#FBF1EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(340 168)"><path d="{star}" fill="#F1CDB4" class="spark s2" transform="scale(.7)"/></g>
+  <g transform="translate(58 230)"><path d="{star}" fill="#D19C7E" class="spark s3" transform="scale(.55)"/></g></g>
+</svg>'''
+
+
+def reporte():
+    p = 'fr'
+    vp = 'matrix(.94 -.2 0 1 {x} {y})'
+    kpis = ''.join(f'<rect x="{18+i*76}" y="54" width="66" height="50" rx="9" fill="#2B2623" stroke="#4A413C"/>'
+                   f'<rect x="{28+i*76}" y="66" width="30" height="5" rx="2.5" fill="#8E847C" opacity=".55"/>'
+                   f'<rect class="kpi k{i}" x="{28+i*76}" y="80" width="{[40,34,44][i]}" height="12" rx="4" fill="{["url(#"+p+"cu)", "#D9CEC4", "#D9CEC4"][i]}"/>' for i in range(3))
+    bars = ''.join(f'<rect class="col c{i%3}" x="{30+i*22}" y="{196-h}" width="12" height="{h}" rx="3" fill="{"url(#"+p+"cu)" if i==6 else "#4A413C"}"/>'
+                   for i, h in enumerate([28, 40, 34, 52, 46, 62, 78]))
+    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
+<ellipse cx="196" cy="334" rx="134" ry="28" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
+<g class="d1"><g class="bob b1"><g transform="{vp.format(x=66,y=118)}">
+  <rect x="0" y="0" width="250" height="214" rx="16" fill="url(#{p}gl)" stroke="#6B5F57" stroke-width="1.5"/>
+  <rect x="18" y="20" width="90" height="9" rx="4.5" fill="#D9CEC4" opacity=".8"/><rect x="190" y="18" width="42" height="14" rx="7" fill="url(#{p}cu)" opacity=".9"/>
+  {kpis}{bars}
+  <path class="trend" d="M30 170 C70 160 90 150 120 146 S170 124 196 112" fill="none" stroke="#F1CDB4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="320"/>
+</g></g></g>
+<g class="d3"><g class="bob b2"><g transform="translate(304 132)">
+  <circle r="44" fill="url(#{p}glow)"/><circle r="30" fill="#1E1A18" stroke="#3E3632" stroke-width="10"/>
+  <circle class="donut" r="30" fill="none" stroke="url(#{p}cu2)" stroke-width="10" pathLength="100" stroke-dasharray="100" transform="rotate(-90)"/></g></g></g>
+<g class="d2"><g class="bob b3"><g transform="translate(96 92)"><g class="pop">
+  <rect x="-34" y="-18" width="80" height="36" rx="18" fill="url(#{p}cu)"/>
+  <path d="M-20 4 l6 -6 l5 4 l9 -9" fill="none" stroke="#FBF1EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="-3" width="26" height="6" rx="3" fill="#FBF1EA" opacity=".8"/></g></g></g></g>
+</svg>'''
+
+
 CSS = '''
 /* ===== Servicios: tarjetas con figuras animadas ===== */
 .svc-grid{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3vw,44px)}
@@ -213,6 +295,27 @@ CSS = '''
 .fig .dot{animation:typing 1.2s ease-in-out infinite}.fig .d1x{animation-delay:.15s}.fig .d2x{animation-delay:.3s}@keyframes typing{30%{transform:translateY(-5px);opacity:.5}60%{transform:none}}
 .fig .pop{transform-box:fill-box;transform-origin:left bottom;animation:pop2 6s ease-in-out infinite}@keyframes pop2{0%,30%{transform:scale(.2);opacity:0}40%,90%{transform:scale(1);opacity:1}100%{transform:scale(.2);opacity:0}}
 .fig .route{stroke-dashoffset:100;animation:route 4s linear infinite}@keyframes route{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.fig .flow{offset-path:path("M36 54 L36 54 L118 54 L118 54 L200 54 L200 54");offset-rotate:0deg;animation:flow 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes flow{0%,12%{offset-distance:0%}33%,45%{offset-distance:50%}66%,92%{offset-distance:100%}100%{offset-distance:100%;opacity:0}}
+.fig .climb{animation:climb 6s cubic-bezier(.5,0,.2,1) infinite}@keyframes climb{0%,10%{transform:translateY(0)}40%,88%{transform:translateY(-112px)}100%{transform:translateY(0)}}
+.fig .res{animation:sink 6s cubic-bezier(.5,0,.2,1) infinite}@keyframes sink{0%,10%{transform:translateY(0)}40%,88%{transform:translateY(56px)}100%{transform:translateY(0)}}
+.fig .q2.res{animation-name:sink2}@keyframes sink2{0%,10%{transform:translateY(0);opacity:1}40%,88%{transform:translateY(56px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.fig .spark{transform-box:fill-box;transform-origin:center;animation:spark 2.6s ease-in-out infinite}.fig .s2{animation-delay:-.9s}.fig .s3{animation-delay:-1.7s}
+@keyframes spark{0%,100%{opacity:.4;scale:.7;rotate:0deg}50%{opacity:1;scale:1.1;rotate:45deg}}
+.fig .typing{transform-box:fill-box;transform-origin:left;animation:fill 6s steps(12) infinite}
+.fig .kpi{transform-box:fill-box;transform-origin:left;animation:fill 6s ease-in-out infinite}.fig .k1{animation-delay:.3s}.fig .k2{animation-delay:.6s}
+.fig .donut{stroke-dashoffset:100;animation:donut 6s ease-in-out infinite}@keyframes donut{0%,8%{stroke-dashoffset:100}45%,88%{stroke-dashoffset:28}100%{stroke-dashoffset:100}}
+/* Todo conectado: atraer, atender, medir */
+.sys{margin-top:clamp(28px,3.4vw,52px);padding:clamp(22px,3vw,40px);border-radius:18px;background:linear-gradient(170deg,#262220,#1A1716 70%);box-shadow:inset 0 0 0 1px var(--line)}
+.sys-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.sys-h h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.3vw,34px);line-height:1.15;color:var(--ink)}
+.sys-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(20px,2.4vw,32px);position:relative}
+.sys-steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:linear-gradient(90deg,transparent,var(--copper) 15%,var(--copper) 85%,transparent);opacity:.5}
+.sys-steps li{position:relative;padding-top:42px}
+.sys-steps li::before{content:attr(data-n);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--gold);box-shadow:0 0 0 6px #201D1B}
+.sys-steps b{display:block;font-size:17px;color:var(--ink)}
+.sys-steps span{display:block;margin-top:6px;color:var(--ink-2);font-size:15px;line-height:1.45}
+@media (max-width:700px){.sys-steps{grid-template-columns:1fr}.sys-steps::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--copper),transparent)}.sys-steps li{padding:0 0 0 46px}}
 .svc-grid.quieto .fig *{animation-play-state:paused!important}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.svc-card.open{grid-column:1/-1}.svc-card.open .svc-stage{aspect-ratio:16/10}}
 @media (max-width:560px){.svc-grid{gap:10px}.svc-txt{padding:14px 14px 16px}.svc-txt .sub{font-size:13.5px}.svc-plus{width:26px;height:26px;top:10px;right:10px;font-size:16px}}
@@ -223,23 +326,36 @@ SERVICIOS = [
     ('web', 'Página web', 'Diseño para celular que abre al instante',
      'Tu negocio en línea, pensado primero para el celular: abre al instante y lleva al cliente directo a escribirte o llamarte.',
      ['Diseño para celular', 'Botón de WhatsApp', 'Formulario de cotización', 'Bilingüe']),
+    ('ads', 'Manejo de publicidad', 'Anuncios que sí traen clientes',
+     'Creamos y manejamos tus anuncios en Meta y Google para llegar a la gente correcta, y te decimos qué está funcionando.',
+     ['Facebook e Instagram', 'Google', 'Anuncios a WhatsApp', 'Creación de anuncios']),
+    ('aeo', 'Visibilidad en IA', 'Que te encuentren en Google, ChatGPT y Gemini',
+     'Cada vez más gente le pregunta a la IA a quién contratar. Preparamos tu página y tu ficha de Google para que los buscadores y los asistentes de IA entiendan tu negocio y lo puedan recomendar.',
+     ['SEO', 'Ficha de Google', 'Datos estructurados', 'ChatGPT y Gemini']),
+    ('ia', 'Agente de IA', 'Atiende por WhatsApp y pasa a una persona',
+     'Atiende a tus clientes por WhatsApp día y noche: responde dudas, aparta citas, registra prospectos y te pasa la plática cuando hace falta una persona.',
+     ['Atención 24/7', 'WhatsApp', 'Registro de prospectos', 'Pasa a una persona']),
+    ('crm', 'Seguimiento de clientes', 'Ningún mensaje se queda sin respuesta',
+     'Todos los mensajes de WhatsApp, Facebook y tu página llegan a un solo tablero: ves quién escribió, en qué va cada uno y a quién falta contestar. Te avisamos cuando alguien se queda esperando.',
+     ['Tablero de prospectos', 'WhatsApp y Facebook', 'Etapas de venta', 'Avisos de seguimiento']),
+    ('reporte', 'Reporte de resultados', 'Cada mes, números claros',
+     'Cada mes recibes un reporte en una página privada: cuántas personas te escribieron, de dónde llegaron, qué anuncios funcionaron y cómo vas contra el mes pasado. Solo datos reales de tu cuenta.',
+     ['Página privada', 'Mensajes y prospectos', 'Anuncios', 'Mes contra mes']),
     ('admin', 'Administración y cambios', 'Tu página siempre al día',
      'Tu página siempre funcionando: la revisamos, la actualizamos y hacemos los cambios que nos pidas por WhatsApp, para que nunca se caiga.',
      ['Monitoreo', 'Actualizaciones', 'Cambios por WhatsApp', 'Respaldos']),
     ('tzanix', 'Alojamiento con TZANIX', 'Servidores propios, vigilados 24/7',
      'Tu página vive en nuestros propios servidores, no en un hosting compartido. TZANIX la vigila las 24 horas y frena los ataques antes de que lleguen.',
      ['Servidores propios', 'Protección 24/7', 'HTTPS', 'Dominio']),
-    ('ads', 'Manejo de publicidad', 'Anuncios que sí traen clientes',
-     'Creamos y manejamos tus anuncios en Meta y Google para llegar a la gente correcta, y te decimos qué está funcionando.',
-     ['Facebook e Instagram', 'Google', 'Creación de anuncios', 'Reporte de resultados']),
-    ('ia', 'Agente de IA', 'Atiende por WhatsApp y pasa a una persona',
-     'Atiende a tus clientes por WhatsApp día y noche: responde dudas, aparta citas, registra prospectos y te pasa la plática cuando hace falta una persona.',
-     ['Atención 24/7', 'WhatsApp', 'Registro de prospectos', 'Pasa a una persona']),
     ('ruta', 'Optimizador', 'Rutas y turnos por zona, en tiempo real',
      'Para negocios con equipo en la calle: reparte a tus conductores, cuadrillas o técnicos por zona y horario para que hagan más trabajos con menos vueltas, y les manda su plan por WhatsApp.',
      ['Conductores y cuadrillas', 'Zonas y horarios', 'Plan diario por WhatsApp']),
 ]
-FIG = {'web': web, 'admin': admin, 'tzanix': tzanix, 'ads': ads, 'ia': ia, 'ruta': ruta}
+FIG = {'web': web, 'admin': admin, 'tzanix': tzanix, 'ads': ads, 'ia': ia, 'ruta': ruta, 'crm': crm, 'aeo': aeo, 'reporte': reporte}
+
+SISTEMA = [('Atraer', 'Página web, anuncios y visibilidad en IA para que te encuentren.'),
+           ('Atender', 'El agente de IA contesta en segundos y cada cliente queda en tu tablero de seguimiento.'),
+           ('Medir', 'Un reporte cada mes con lo que funcionó, para invertir donde sí hay resultados.')]
 
 
 def html():
@@ -251,4 +367,7 @@ def html():
                   f'<button class="svc-plus" type="button" aria-expanded="false" aria-label="Ver detalles: {t}">+</button>'
                   f'<div class="svc-txt"><h3>{t}</h3><p class="sub">{sub}</p>'
                   f'<div class="svc-more"><div><p>{body}</p><ul>{li}</ul></div></div></div></article>\n')
-    return f'<div class="svc-grid" id="svc-grid">\n{cards}</div>'
+    pasos = ''.join(f'<li data-n="{n}"><b>{t}</b><span>{d}</span></li>' for n, (t, d) in enumerate(SISTEMA, 1))
+    sistema = (f'<div class="sys rv"><div class="sys-h"><h3>Todo conectado en un solo sistema</h3>'
+               f'<span class="label">Atraer · Atender · Medir</span></div><ol class="sys-steps">{pasos}</ol></div>')
+    return f'<div class="svc-grid" id="svc-grid">\n{cards}</div>\n{sistema}'
