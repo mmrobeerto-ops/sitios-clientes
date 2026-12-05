@@ -223,18 +223,17 @@ css = '''<style>
 }
 
 /* ===== Portada clara ===== */
-.hero2{position:relative;overflow:hidden;isolation:isolate;min-height:min(92vh,960px);display:flex;align-items:center;padding:clamp(96px,10vw,168px) 0 clamp(72px,8vw,128px);border-bottom:1px solid var(--line)}
+.hero2{position:relative;overflow:hidden;isolation:isolate;margin-top:-77px;min-height:min(100vh,980px);display:flex;align-items:center;padding:calc(77px + clamp(56px,7vw,120px)) 0 clamp(72px,8vw,128px);border-bottom:1px solid var(--line)}
 .hero2>.wrap{width:100%}
 @media (min-width:901px){.hero2>.wrap>h1{max-width:10.5ch;font-size:clamp(48px,5.4vw,96px)}}
-.hero-bg{position:absolute;top:0;right:0;bottom:0;width:64%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,24,23,.55),rgba(26,24,23,0) 30%),rgba(26,24,23,.08)}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:#1A1817}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,17,.94) 0%,rgba(20,18,17,.86) 30%,rgba(20,18,17,.45) 55%,rgba(20,18,17,.08) 80%,rgba(20,18,17,0) 100%),linear-gradient(0deg,rgba(20,18,17,.7) 0%,rgba(20,18,17,0) 25%),linear-gradient(180deg,rgba(20,18,17,.55) 0%,rgba(20,18,17,0) 18%)}
 @media (max-width:900px){
-  .hero2{min-height:0;display:block;padding:clamp(56px,12vw,96px) 0 clamp(300px,86vw,520px)}
-  .hero-bg{top:auto;left:0;width:100%;height:clamp(320px,92vw,560px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%)}
-  .hero-bg img{object-position:52% 50%}
+  .hero2{min-height:min(100svh,920px);align-items:flex-end;padding:calc(77px + 48px) 0 clamp(40px,10vw,72px)}
+  .hero-bg img{object-position:58% 50%}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(20,18,17,.5) 0%,rgba(20,18,17,.25) 22%,rgba(20,18,17,.72) 48%,rgba(20,18,17,.93) 70%,#141211 100%)}
 }
-
 .hero2 .wrap{position:relative;z-index:1}
 .hero-sub{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:46ch;margin-top:clamp(24px,3vw,36px)}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px)}
