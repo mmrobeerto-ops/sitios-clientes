@@ -578,4 +578,8 @@ EN = {
 '¿Listo para dejar de perder clientes?': 'Ready to stop losing customers?',
 '¿Qué te interesa?': 'What are you interested in?',
 'Última actualización: diciembre de 2026.': 'Last updated: December 2026.',
+'Dos personas platicando de su negocio frente a una laptop en un café': 'Two people talking about their business over a laptop in a café',
+'Laptop con el diseño de una página de Tetl proyectado en una pantalla transparente': 'Laptop with a Tetl website design projected on a transparent screen',
+'Programador construyendo la página en su laptop': 'Developer building the website on a laptop',
+'La página terminada en la pantalla de la laptop, lista para publicarse': 'The finished website on the laptop screen, ready to go live',
 }
