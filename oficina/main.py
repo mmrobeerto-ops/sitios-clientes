@@ -44,7 +44,7 @@ SERVICIOS = {
     "otro": ("Otro", "", "proyecto"),
 }
 ESTADOS_CLIENTE = ["activo", "en construcción", "pausado", "prospecto", "se fue"]
-ESTADOS_SERVICIO = ["activo", "cotizado", "en construcción", "entregado", "pausado", "terminado"]
+ESTADOS_SERVICIO = ["activo", "cotizado", "en construcción", "entregado", "pausado", "terminado", "incluido"]   # incluido: va dentro de otro plan, no se cobra aparte
 TIPOS_TRABAJO = ["Proyecto", "Cambio menor", "Falla", "Reporte", "Publicidad", "Reunión", "Otro"]
 MONEDAS = ["MXN", "USD"]
 SESSION = "oficina_session"
@@ -119,6 +119,8 @@ def desglose(s, tarifas, hasta=None):
     lo, hi = (t["desde"], t["hasta"]) if t else (0, 0)
     moneda = t["moneda"] if t else (s.get("moneda") or "MXN")
     precio = float(s.get("precio") or 0)
+    if s["estado"] == "incluido":
+        return []
     nombre = nombre_servicio(s["servicio"])
     filas = []
     try:
@@ -330,7 +332,7 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
 
     def pill_estado(s):
         cls = {"activo": "ok", "entregado": "ok", "pagado": "ok", "se fue": "bad", "terminado": "", "pausado": "warn",
-               "cotizado": "warn", "en construcción": "warn", "prospecto": "warn"}.get(s, "")
+               "cotizado": "warn", "en construcción": "warn", "prospecto": "warn", "incluido": ""}.get(s, "")
         return f'<span class="pill {cls}">{e(s)}</span>'
 
     def dias_para(fecha):
@@ -347,6 +349,8 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         mn, mx, sin_tope, pag = defaultdict(float), defaultdict(float), set(), defaultdict(float)
         sin_tarifa = []
         for s in srv:
+            if s["estado"] == "incluido":
+                continue
             v = valor_servicio(s, tarifas)
             if not v:
                 sin_tarifa.append(s)
@@ -567,6 +571,7 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
 <form class="row" method="post" action="/servicios/{s['id']}/tarea" style="margin-top:8px"><input name="texto" placeholder="Agregar un paso" style="flex:1;min-width:200px" required><button class="sec mini" type="submit">Agregar</button></form>
 <form class="f" method="post" action="/servicios/{s['id']}/editar" style="margin-top:12px">
 <label>Estado<select name="estado">{opciones(ESTADOS_SERVICIO, s['estado'])}</select></label>
+<label>Desde<input name="desde" type="date" value="{e(s['desde'])}"></label>
 <label>Precio<input name="precio" type="number" step="0.01" min="0" value="{e(s['precio'])}"></label>
 <label>Moneda<select name="moneda">{opciones(MONEDAS, s['moneda'])}</select></label>
 <label>Cobro<select name="tipo">{opciones(['proyecto', 'mensual'], s['tipo'])}</select></label>
@@ -675,10 +680,13 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
 
     @app.post("/servicios/{sid}/editar")
     def servicio_editar(sid: int, estado: str = Form(...), precio: float = Form(0), moneda: str = Form("MXN"), tipo: str = Form("mensual"), notas: str = Form(""),
-                        tarifa: str = Form("")):
+                        tarifa: str = Form(""), desde: str = Form("")):
         s = servicio(sid)
         tarifa = tarifa if tarifa in tarifas_por_concepto() else ""
-        db.update("servicios", sid, {"estado": estado, "precio": max(precio, 0), "moneda": moneda, "tipo": tipo, "notas": notas.strip(), "tarifa": tarifa})
+        datos = {"estado": estado, "precio": max(precio, 0), "moneda": moneda, "tipo": tipo, "notas": notas.strip(), "tarifa": tarifa}
+        if desde:
+            datos["desde"] = desde
+        db.update("servicios", sid, datos)
         return RedirectResponse(f"/clientes/{s['slug']}#servicios", status_code=303)
 
     @app.post("/servicios/{sid}/borrar")

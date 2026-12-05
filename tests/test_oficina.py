@@ -208,3 +208,17 @@ def test_importar_desde_la_terminal(tmp_path, monkeypatch, capsys):
     assert DB(str(tmp_path / "t.db")).one("SELECT nombre FROM clientes")["nombre"] == "BIG'S"
     with pytest.raises(SystemExit):
         importar.leer("esto no sirve")
+
+
+def test_servicio_incluido_no_se_cobra_doble(ofi):
+    from datetime import date
+    entrar(ofi)
+    hoy_ = date.today().isoformat()
+    datos = {"tarifas": [{"concepto": "Crecimiento", "tipo": "mensual", "desde": 3000, "hasta": 5000, "moneda": "MXN"}],
+             "clientes": [{"slug": "bigs", "nombre": "BIG'S", "servicios": [
+                 {"servicio": "publicidad", "tipo": "mensual", "estado": "activo", "desde": hoy_, "tarifa": "Crecimiento"},
+                 {"servicio": "alojamiento", "tipo": "mensual", "estado": "incluido", "desde": hoy_}]}]}
+    ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)
+    ficha = ofi.get("/clientes/bigs").text
+    assert "$3,000 MXN – $5,000 MXN" in ficha and "sin tarifa ligada: no entran" not in ofi.get("/cobros").text
+    assert "Mensualidad " + hoy_[:7] + " · Alojamiento" not in ficha
