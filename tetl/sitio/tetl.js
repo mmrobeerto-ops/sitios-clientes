@@ -4,7 +4,7 @@ const CONFIG = {
   correo: "",     // ej. "hola@tetl.mx"
   telefono: "",   // ej. "664 000 0000"
   redes: { instagram: "", facebook: "", linkedin: "", github: "" },
-  lawn: { url: "" },                         // dirección del sitio de Big's Lawn Service
+  lawn: { url: "https://bigslawn.com" },                         // dirección del sitio de Big's Lawn Service
   repos: { aether: "", tzanix: "" },         // GitHub de aether-core y TZANIX
   agente: { url: "" }                        // opcional: endpoint de un agente real para la demo (POST {negocio, mensaje} → {respuesta})
 };

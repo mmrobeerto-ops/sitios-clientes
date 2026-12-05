@@ -86,6 +86,17 @@
 .case-info h3{font-family:var(--serif);font-size:clamp(30px,3.2vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1.05;color:var(--copper-2)}
 .case-info p{font-size:clamp(17px,1.4vw,20px);margin-bottom:6px}
 .case-info .tags{color:var(--ink-2);font-size:16px;margin-bottom:18px}
+.case-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+.case-meta b{color:var(--copper);font-weight:500}
+.case-meta span+span::before{content:"·";margin-right:14px;color:var(--copper)}
+@media (max-width:560px){.case-meta{font-size:11.5px;letter-spacing:.08em;gap:4px 10px}.case-meta span+span{flex-basis:100%}.case-meta span+span::before{display:none}}
+.case-list{list-style:none;padding:0;margin:14px 0 16px;display:grid;gap:8px;color:var(--ink-2);font-size:16px}
+.case-list li{position:relative;padding-left:22px}
+.case-list li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--copper)}
+.case-links{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--copper);border-radius:4px;color:var(--copper-2);font-size:15px;transition:background .3s var(--ease),color .3s var(--ease)}
+.live:hover{background:var(--copper);color:var(--accent-ink)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
 .bg-orange{background:#FF5F14}
 .bg-green{background:#133A25}
 .bg-tzx{background:radial-gradient(120% 90% at 50% 30%,#2A1A10 0%,#0E0C0B 70%)}
@@ -783,48 +794,55 @@
       <div class="phone"><img src="img/aliado-movil.webp" alt="Aliado Zona Este en celular" width="780" height="1688" loading="lazy"></div>
     </a>
     <div class="case-info rv">
-      <h3>Aliado Zona Este</h3>
+      <div><p class="case-meta"><b>01</b><span>Movilidad</span><span>Tijuana, Tecate y Rosarito</span></p><h3>Aliado Zona Este</h3></div>
       <div>
         <p>Registro, premios y red de seguridad nocturna para los conductores de un aliado autorizado de DiDi en Tijuana.</p>
         <div class="tags">Sitio web · Agente de IA · Premios · Red de seguridad</div>
         <div class="facts"><div><b>6</b><span>herramientas del agente Zoe</span></div><div><b>24/7</b><span>atención por WhatsApp</span></div><div><b>25</b><span>pruebas automáticas</span></div><div><b>0</b><span>documentos pedidos por chat</span></div></div>
-        <a class="more" href="casos/aliado-zona-este.html"><span>Ver el proyecto</span><i>→</i></a>
+        <div class="case-links"><a class="more" href="casos/aliado-zona-este.html"><span>Ver el proyecto</span><i>→</i></a><a class="live" href="https://didialiadotijuana.com" target="_blank" rel="noopener">didialiadotijuana.com ↗</a></div>
       </div>
     </div>
   </article>
 
   <article class="wrap case-wrap case">
     <a class="stage bg-green rv" href="casos/bigs-lawn-service.html" aria-label="Proyecto: Big's Lawn Service">
-      <div class="duo">
-        <div class="phone solo scroller"><div class="screen"><img src="img/bigs/movil-largo.webp" alt="Sitio de Big's Lawn Service en celular" width="600" height="2384" loading="lazy"></div></div>
-        <div class="phone solo"><img src="img/bigs/estimador.webp" alt="Estimador de precio de Big's Lawn Service" width="780" height="1688" loading="lazy"></div>
-      </div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/bigs/escritorio.webp" alt="Sitio de Big's Lawn Service en computadora, con el estimador de precio" width="1440" height="900" loading="lazy"></div>
+      <div class="phone scroller"><div class="screen"><img src="img/bigs/movil-largo.webp" alt="Sitio de Big's Lawn Service en celular" width="600" height="2384" loading="lazy"></div></div>
     </a>
     <div class="case-info rv">
-      <h3>Big's Lawn Service</h3>
+      <div><p class="case-meta"><b>02</b><span>Jardinería</span><span>Salem, Oregon · EE. UU.</span></p><h3>Big's Lawn Service</h3></div>
       <div>
-        <p>Sitio bilingüe con estimador de precio y reserva en línea para jardinería en Salem, Oregon.</p>
-        <div class="tags">Sitio web · Estimador de precios · Bilingüe · Diseño móvil</div>
-        <div class="facts"><div><b>4</b><span>preguntas para un precio</span></div><div><b>2</b><span>idiomas, un solo sitio</span></div><div><b>4</b><span>formas de contacto en un toque</span></div></div>
-        <a class="more" href="casos/bigs-lawn-service.html"><span>Ver el proyecto</span><i>→</i></a>
+        <p>Sitio bilingüe para una empresa de jardinería y paisajismo: el cliente calcula su precio, reserva y llama en un toque.</p>
+        <ul class="case-list">
+          <li>Estimador de precio en 4 preguntas, con reserva en línea.</li>
+          <li>Una página para cada uno de sus 10 servicios, con fotos de antes y después.</li>
+          <li>Sus reseñas reales de Google, con 5 estrellas, a la vista desde el inicio.</li>
+          <li>En inglés y español, y un panel propio para que el dueño cambie precios y fotos.</li>
+        </ul>
+        <div class="tags">Sitio web · Estimador de precios · Reservas · Bilingüe · Protegido por TZANIX</div>
+        <div class="facts"><div><b>10</b><span>páginas de servicio</span></div><div><b>4</b><span>preguntas para un precio</span></div><div><b>5.0</b><span>estrellas en Google</span></div><div><b>2</b><span>idiomas, un solo sitio</span></div></div>
+        <div class="case-links"><a class="more" href="casos/bigs-lawn-service.html"><span>Ver el proyecto</span><i>→</i></a><a class="live" href="https://bigslawn.com" target="_blank" rel="noopener">bigslawn.com ↗</a></div>
       </div>
     </div>
   </article>
   <article class="wrap case-wrap case">
-    <a class="stage bg-tzx rv" href="#tzanix" aria-label="Proyecto: TZANIX">
-      <div class="tzx-brand">
-        <img class="tzx-esc" src="marca/tzanix/tzanix-escudo-crema.png" alt="Escudo de TZANIX" width="320" height="325" loading="lazy">
-        <img class="tzx-pal" src="marca/tzanix/tzanix-palabra-crema.png" alt="TZANIX" width="1050" height="155" loading="lazy">
-        <span class="tzx-sw" aria-hidden="true"><i style="background:#F4EDE4"></i><i style="background:#FF5F14"></i><i style="background:#1E1B19"></i><i style="background:#0E0C0B"></i></span>
-      </div>
+    <a class="stage bg-tzx rv" href="https://tzanix.com" target="_blank" rel="noopener" aria-label="Proyecto: TZANIX (abre tzanix.com)">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/tzanix/escritorio.webp" alt="Sitio de TZANIX en computadora" width="1440" height="900" loading="lazy"></div>
+      <div class="phone scroller"><div class="screen"><img src="img/tzanix/movil-largo.webp" alt="Sitio de TZANIX en celular" width="600" height="5692" loading="lazy"></div></div>
     </a>
     <div class="case-info rv">
-      <h3>TZANIX</h3>
+      <div><p class="case-meta"><b>03</b><span>Ciberseguridad</span><span>Marca y sitio web</span></p><h3>TZANIX</h3></div>
       <div>
-        <p>Identidad e imagen web de una plataforma de ciberseguridad: escudo, logotipo, colores y la forma de explicar en pantalla cómo protege cada sitio.</p>
-        <div class="tags">Identidad de marca · Logotipo · Imagen web · Diagramas animados</div>
-        <div class="facts"><div><b>3</b><span>versiones del logo</span></div><div><b>2</b><span>tonos: claro y oscuro</span></div><div><b>24/7</b><span>vigilando los sitios que entregamos</span></div></div>
-        <a class="more" href="#tzanix"><span>Ver cómo funciona</span><i>→</i></a>
+        <p>Marca y sitio web de una plataforma de ciberseguridad: logotipo, escudo, colores y una página que explica en lenguaje claro cómo protege cada sitio.</p>
+        <ul class="case-list">
+          <li>Seis capacidades explicadas con cifras medidas en servidores reales.</li>
+          <li>Diagrama del recorrido de cada visita, en cuatro etapas.</li>
+          <li>Revisión gratis: escribes la dirección de tu sitio y en segundos ves su HTTPS, sus cabeceras de seguridad y si ya usa cifrado post-cuántico.</li>
+          <li>Atención por WhatsApp, preguntas frecuentes y servicios para empresas y agencias.</li>
+        </ul>
+        <div class="tags">Identidad de marca · Sitio web · Revisión de seguridad en vivo · Diagramas</div>
+        <div class="facts"><div><b>6</b><span>capacidades explicadas</span></div><div><b>4</b><span>etapas en el diagrama</span></div><div><b>24/7</b><span>vigilando los sitios que entregamos</span></div></div>
+        <div class="case-links"><a class="more" href="#tzanix"><span>Ver cómo funciona</span><i>→</i></a><a class="live" href="https://tzanix.com" target="_blank" rel="noopener">tzanix.com ↗</a></div>
       </div>
     </div>
   </article>
@@ -856,7 +874,7 @@
       <span class="label" style="display:block;margin-top:40px">Infraestructura y Defensa</span>
       <h2>Protegemos cada sitio que entregamos.</h2>
       <p>TZANIX es nuestra plataforma de seguridad. Tu página no vive en un hosting compartido con miles de desconocidos: corre en nuestros servidores, y TZANIX revisa cada visita para frenar a los robots y ataques antes de que lleguen, sin molestar a tus clientes.</p>
-      <a href="#" data-repo="tzanix" class="more"><span>Conoce TZANIX</span><i>→</i></a>
+      <a href="https://tzanix.com" target="_blank" rel="noopener" class="more"><span>Conoce TZANIX en tzanix.com</span><i>↗</i></a>
     </div>
     <ul class="specs rv">
       <li>Servidores propios<span>Sin hosting compartido</span></li>
