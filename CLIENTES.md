@@ -1,12 +1,15 @@
 # Clientes
 
 Una fila por página web. Sin contraseñas aquí: esas van en el gestor de contraseñas.
+Cómo se opera todo (alta de clientes, servicios paso a paso, fallas): [`operacion/`](operacion/README.md).
+
+**¿Algo falla?** En el servidor: `bash /root/sitios-clientes/deploy/servidor/diagnostico.sh` y sigue [`operacion/FALLAS.md`](operacion/FALLAS.md).
 
 | Cliente | Carpeta | Dominio | Servidor | Puerto | Estado |
 |---|---|---|---|---|---|
 | BIG'S Lawn Service LLC (Salem, OR) | repo `mmrobeerto-ops/bigs-lawn-` | bigslawn.com (GoDaddy) | DigitalOcean SFO2 "sitios-sfo" · 167.99.160.90 | 8101 | Activo |
 | DiDi Aliado Tijuana · Aliado Zona Este | repo `mmrobeerto-ops/didialiado` (carpeta `docs/`, estática) | didialiadotijuana.com (GoDaddy) | DigitalOcean SFO2 "sitios-sfo" · 167.99.160.90 | — (nginx directo) | Activo |
-| **Tetl Digital (sitio propio del estudio)** | este repo, carpeta `tetl/sitio/` (estática; ver `tetl/README.md`) | aureasystems.mx | DigitalOcean SFO2 "sitios-sfo" · 167.99.160.90 | — (nginx directo) | Por publicar |
+| **Tetl Digital (sitio propio del estudio)** | este repo, carpeta `tetl/sitio/` (estática; ver `tetl/README.md`) | aureasystems.mx | DigitalOcean SFO2 "sitios-sfo" · 167.99.160.90 | — (nginx directo) | Activo |
 
 ## Reto silencioso (TZANIX)
 `bash deploy/servidor/activar-reto.sh` lo instala en todas las páginas `sitio-*`. Córrelo otra vez después de instalar una página nueva. Apagar: `touch /etc/tzanix/reto-apagado` · encender: `rm /etc/tzanix/reto-apagado`.

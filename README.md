@@ -2,6 +2,7 @@
 
 Motor de páginas web para negocios de servicios + instaladores del servidor de páginas (DigitalOcean `sitios-sfo`).
 El contenido de cada cliente vive en su propio repo (BIG'S: `bigs-lawn-`). Lista de clientes en `CLIENTES.md`.
+**Cómo operar el negocio** (servicios paso a paso, fallas y diagnóstico del servidor): [`operacion/`](operacion/README.md).
 
 ---
 
