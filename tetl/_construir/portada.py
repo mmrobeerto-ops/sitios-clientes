@@ -288,7 +288,8 @@ css = '''<style>
   .logo-grid .you{padding:20px}
 }
 
-.hero-tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.hero-tag{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-2);display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;padding:9px 16px;border:1px solid rgba(214,164,135,.45);border-radius:999px;background:rgba(20,18,17,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--copper-2)}
 @media (max-width:560px){.hero-tag{font-size:12px;letter-spacing:.1em}}
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
