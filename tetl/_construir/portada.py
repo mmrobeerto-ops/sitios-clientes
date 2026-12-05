@@ -267,29 +267,8 @@ css = '''<style>
   .logo-grid .you{padding:20px}
 }
 
-/* ===== Identidad: greca escalonada (xicalcoliuhqui), raíz y frontera ===== */
-.greca{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2748%27 height=%2724%27 viewBox=%270 0 48 24%27%3E%3Cpath d=%27M0 23 H48 M3 23 V17 H9 V11 H15 V5 H21 V1 H45 V17 H29 V7 H39 V12 H34%27 fill=%27none%27 stroke=%27%23C98A6B%27 stroke-width=%271.6%27/%3E%3C/svg%3E") repeat-x;background-position:center;opacity:.85}
-.greca.abajo{transform:scaleY(-1)}
-.raiz{padding:0;position:relative;overflow:hidden}
-.raiz>.wrap{padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px)}
-.raiz::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2748%27 viewBox=%270 0 48 24%27%3E%3Cpath d=%27M0 23 H48 M3 23 V17 H9 V11 H15 V5 H21 V1 H45 V17 H29 V7 H39 V12 H34%27 fill=%27none%27 stroke=%27%23C98A6B%27 stroke-width=%271%27/%3E%3C/svg%3E") repeat;opacity:.05;pointer-events:none}
-.raiz .label{color:var(--copper)}
-.raiz-vision{font-size:clamp(34px,5vw,76px);max-width:20ch;margin-top:20px}
-.raiz-sub{font-size:clamp(18px,1.5vw,22px);color:var(--ink-2);max-width:52ch;margin-top:28px}
-.raiz-words{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(56px,7vw,104px);border-top:1px solid var(--line);padding-top:clamp(32px,4vw,48px)}
-.raiz-words .glifo{width:56px;height:56px;color:var(--copper);margin-bottom:24px}
-.raiz-words h3{font-size:clamp(30px,2.8vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1}
-.raiz-words .lit{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin:10px 0 16px}
-.raiz-words p{color:var(--ink-2)}
-.frontera{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:clamp(56px,7vw,104px);padding-top:24px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.frontera span:nth-child(2){color:var(--copper)}
 .hero-tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.hero-tag::before{content:"";width:72px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2712%27 viewBox=%270 0 48 24%27%3E%3Cpath d=%27M0 23 H48 M3 23 V17 H9 V11 H15 V5 H21 V1 H45 V17 H29 V7 H39 V12 H34%27 fill=%27none%27 stroke=%27%23C8957A%27 stroke-width=%272.2%27/%3E%3C/svg%3E") repeat-x;background-size:24px 12px}
-@media (max-width:960px){
-  .raiz-words{grid-template-columns:1fr}
-  .frontera{flex-direction:column}
-}
-@media (max-width:560px){.hero-tag{font-size:12px;letter-spacing:.1em;gap:10px}.hero-tag::before{width:48px}}
+@media (max-width:560px){.hero-tag{font-size:12px;letter-spacing:.1em}}
 /* Preguntas */
 .faq{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
 .faq .acc{border-top:1px solid var(--line)}
@@ -394,7 +373,7 @@ body = f'''
 <section class="hero2">
   <div class="shards" aria-hidden="true"><i class="glow"></i><svg class="s1" viewBox="0 0 100 60"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9C6"/><stop offset=".45" stop-color="#C98F72"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs><polygon points="4,10 96,2 70,58" fill="url(#g1)"/></svg><svg class="s2" viewBox="0 0 100 60"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9C6"/><stop offset=".45" stop-color="#C98F72"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs><polygon points="0,56 100,4 64,50" fill="url(#g2)"/></svg><svg class="s3" viewBox="0 0 100 60"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9C6"/><stop offset=".45" stop-color="#C98F72"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs><polygon points="10,6 92,30 30,56" fill="url(#g3)"/></svg></div>
   <div class="wrap">
-    <p class="hero-tag rv">Tijuana, México · Para el mundo</p>
+    <p class="hero-tag rv">Diseño · IA · Servidores</p>
     <h1 class="rv">Tetl Digital: páginas web e IA que le traen clientes a tu negocio.</h1>
     <div class="hero-cta rv"><a class="pill" href="#empezar">Pedir diagnóstico gratis</a><a class="pill light" href="#trabajo">Ver nuestro trabajo</a></div>
   </div>
@@ -414,7 +393,7 @@ body = f'''
 
 <section class="intro2">
   <div class="wrap">
-    <p class="rv">Creamos páginas web, agentes de IA y servidores para negocios que quieren más clientes y menos trabajo. Diseño, tecnología e inteligencia artificial en un solo equipo, desde Tijuana.</p>
+    <p class="rv">Creamos páginas web, agentes de IA y servidores para negocios que quieren más clientes y menos trabajo. Diseño, tecnología e inteligencia artificial en un solo equipo.</p>
   </div>
 </section>
 
@@ -614,11 +593,11 @@ body = f'''
 
 <section class="sec" id="nosotros" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Nosotros</h2><span class="label">Tetl · piedra</span></div>
+    <div class="sec-head rv"><h2>Nosotros</h2><span class="label">Tetl Digital</span></div>
     <figure class="firma rv"><img src="marca/tetl-logo-3d-cobre.webp" alt="Logo de Tetl Digital: monolito de piedra tallada junto a la palabra TETL" width="1452" height="510" loading="lazy"></figure>
     <div class="about">
       <div class="rv">
-        <p class="story"><b>Tetl Digital</b> es un equipo de Tijuana que construye sus propias herramientas, para que tu negocio no dependa de nadie más.</p>
+        <p class="story"><b>Tetl Digital</b> es un equipo que construye sus propias herramientas, para que tu negocio no dependa de nadie más.</p>
         <p class="sub">Hacemos nuestras propias herramientas porque una página rápida y segura no se logra con plantillas, sino tallando cada detalle y controlando toda la infraestructura.</p>
       </div>
       <div class="tools rv">
@@ -689,7 +668,7 @@ lawn_js = '''</body>
 '''
 
 html = head("Tetl Digital · Páginas web, servidores e IA",
-            "Tetl Digital: diseño y desarrollo web, renta y cuidado de servidores, agentes de IA y campañas publicitarias con IA. Desde Tijuana, protegido 24/7 por TZANIX.",
+            "Tetl Digital: diseño y desarrollo web, renta y cuidado de servidores, agentes de IA y campañas publicitarias con IA, protegido 24/7 por TZANIX.",
             "", css + "<style>" + figuras.CSS + "</style>\n") + nav("", True) + body + footer("", True) + lawn_js
 html = html.replace('<body>', '<body class="home">', 1)
 html = html.replace('@@SERVICIOS@@', figuras.html())

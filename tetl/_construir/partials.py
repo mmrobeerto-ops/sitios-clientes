@@ -56,7 +56,7 @@ def nav(root, home):
 </header>
 <div class="menu" id="menu">
   <nav aria-label="Menú">{ml}</nav>
-  <div class="menu-foot"><a data-correo href="#"></a><a data-tel href="#"></a><span>Tijuana, B.C., México</span></div>
+  <div class="menu-foot"><a data-correo href="#"></a><a data-tel href="#"></a></div>
 </div>
 '''
 
@@ -68,11 +68,10 @@ def footer(root, home):
       <div><h4>Tetl Digital</h4><a href="{h}#trabajo">Trabajo</a><a href="{h}#servicios">Servicios</a><a href="{h}#proceso">Proceso</a><a href="{h}#nosotros">Nosotros</a></div>
       <div><h4>Servicios</h4><a href="{h}#servicios">Página web</a><a href="{h}#servicios">Agente de IA</a><a href="{h}#servicios">Publicidad</a><a href="{h}#tzanix">Alojamiento con TZANIX</a><a href="{h}#empezar">Diagnóstico gratis</a></div>
       <div><h4>Contacto</h4><a data-correo href="#"></a><a data-tel href="#"></a><a href="{h}#contacto">Escríbenos</a></div>
-      <div><h4>Ubicación</h4><address>Tijuana, Baja California<br>México</address></div>
       <div data-redes><h4>Redes</h4><a data-red="instagram" href="#">Instagram</a><a data-red="facebook" href="#">Facebook</a><a data-red="linkedin" href="#">LinkedIn</a><a data-red="github" href="#">GitHub</a></div>
     </div>
     <svg class="big" viewBox="0 0 {_b["WW"]:g} {_b["WH"]:g}" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="{WORD}"/></svg>
-    <div class="legal"><span>© <span data-yr></span> Tetl Digital · Páginas web, IA y servidores</span><a href="{root}aviso-de-privacidad.html">Aviso de privacidad</a><span class="tagline">Hecho en la frontera para competir en el mundo · Est. Tijuana, México</span></div>
+    <div class="legal"><span>© <span data-yr></span> Tetl Digital · Páginas web, IA y servidores</span><a href="{root}aviso-de-privacidad.html">Aviso de privacidad</a></div>
   </div>
 </footer>
 <script src="{root}tetl.js"></script>

@@ -105,7 +105,7 @@ h1 *,h2 *{color:inherit}
 .foot-cta h2{font-size:clamp(52px,8.4vw,140px);letter-spacing:-.025em;line-height:1}
 .direct{display:grid;gap:4px;margin-top:28px;font-size:clamp(19px,1.6vw,22px)}
 footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) 0 36px;font-size:15px}
-.foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .foot-grid h4{font-size:14px;font-weight:400;color:var(--ink-2);margin-bottom:14px}
 .foot-grid a{display:block;padding:3px 0;transition:color .3s var(--ease)}
 .foot-grid a:hover{color:var(--ink-2)}

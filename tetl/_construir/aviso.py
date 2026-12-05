@@ -24,7 +24,7 @@ body = '''
   <p class="lead">Cuidamos tus datos igual que cuidamos los sitios de nuestros clientes. Aquí te explicamos qué datos pedimos, para qué y cómo puedes pedirnos que los cambiemos o los borremos.</p>
   <div class="txt">
     <h2>Quién es responsable de tus datos</h2>
-    <p>Tetl Digital, con domicilio en Tijuana, Baja California, México, es responsable del uso y protección de los datos personales que nos compartes en este sitio, por WhatsApp o por correo.</p>
+    <p>Tetl Digital, con domicilio en México, es responsable del uso y protección de los datos personales que nos compartes en este sitio, por WhatsApp o por correo.</p>
 
     <h2>Qué datos pedimos</h2>
     <ul>
