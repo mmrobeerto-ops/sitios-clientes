@@ -54,6 +54,92 @@ const CONFIG = {
     else $("#note").textContent = T.pronto;
   });
 
+  // Cotizador: precio al instante y envío por WhatsApp. Precios en data-mxn / data-usd (USD en /en/).
+  const cot = $("#cot");
+  if (cot) {
+    const C = EN ? {
+      mon: "USD", mes: "/mo", nada: "Choose what you need to see the price.", cotiza: "quoted separately",
+      plan: "Plan", paquete: "Package", medida: "Custom", desc: "Package price (−10%)", proy: "Project", ant: "Deposit to start (50%)", mens: "Monthly",
+      hola: "Hi, I built this quote on aureasystems.mx:", nom: "Name", neg: "Business", notas: "Notes",
+      falta: "Add your name and business so we know who's asking."
+    } : {
+      mon: "MXN", mes: "/mes", nada: "Elige lo que necesitas para ver el precio.", cotiza: "se cotiza aparte",
+      plan: "Plan", paquete: "Paquete", medida: "A mi medida", desc: "Precio de paquete (−10 %)", proy: "Proyecto", ant: "Anticipo para empezar (50 %)", mens: "Mensualidad",
+      hola: "Hola, armé esta cotización en aureasystems.mx:", nom: "Nombre", neg: "Negocio", notas: "Notas",
+      falta: "Escribe tu nombre y tu negocio para saber quién nos escribe."
+    };
+    const precio = el => +(EN ? el.dataset.usd : el.dataset.mxn) || 0;
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    const paso = EN ? 5 : 50;   // el precio de paquete se redondea hacia abajo a $5 USD o $50 MXN
+    const opciones = $$(".cot-o input", cot);
+    opciones.forEach(i => { const p = $(".cot-p", i.closest("label")); const v = precio(i);
+      p.textContent = i.dataset.fl.includes("q") ? C.cotiza : v ? fmt(v) + (i.name === "plan" ? C.mes : "") : ""; });
+
+    const calcula = () => {
+      const sel = opciones.filter(i => i.checked && i.value);
+      const proyecto = sel.filter(i => i.name !== "plan"), plan = sel.find(i => i.name === "plan");
+      const lista = proyecto.reduce((s, i) => s + precio(i), 0);
+      const conPaquete = plan && plan.dataset.fl.includes("m") && proyecto.some(i => i.name === "pagina");
+      const base = proyecto.filter(i => i.dataset.fl.includes("p")).reduce((s, i) => s + precio(i), 0);
+      const total = conPaquete ? Math.floor((lista - base * 0.1) / paso) * paso : lista;
+      return { sel, proyecto, plan, lista, total, desc: lista - total, mes: plan ? precio(plan) : 0 };
+    };
+    const nombre = i => $(".cot-n", i.closest("label")).textContent;
+    const pinta = () => {
+      const r = calcula();
+      const ul = $("#cot-lines"); ul.innerHTML = "";
+      if (!r.sel.length) ul.innerHTML = `<li class="vacio">${C.nada}</li>`;
+      r.sel.forEach(i => { const li = document.createElement("li"); const s = document.createElement("span"); const b = document.createElement("b");
+        s.textContent = (i.name === "plan" ? C.plan + " " : "") + nombre(i);
+        b.textContent = i.dataset.fl.includes("q") ? C.cotiza : fmt(precio(i)) + (i.name === "plan" ? C.mes : "");
+        li.append(s, b); ul.append(li); });
+      $$('[data-cot="proy"]', cot).forEach(e => e.textContent = fmt(r.total));
+      $$('[data-cot="mes"]', cot).forEach(e => e.textContent = fmt(r.mes) + C.mes);
+      $('[data-cot="ant"]', cot).textContent = fmt(r.total / 2);
+      $(".cot-desc", cot).hidden = !r.desc; $('[data-cot="desc"]', cot).textContent = "−" + fmt(r.desc);
+      return r;
+    };
+    // Paquetes: rellenan las opciones; si luego cambias algo a mano, pasa a "A mi medida"
+    const aplica = set => {
+      const m = Object.fromEntries(set.split(";").map(p => p.split("=")));
+      opciones.forEach(i => { const v = (m[i.name] || "").split(","); i.checked = i.type === "radio" ? i.value === (m[i.name] || "") : v.includes(i.value); });
+    };
+    const estado = () => ["pagina", "agente", "extra", "plan"].map(g => g + "=" + opciones.filter(i => i.name === g && i.checked && i.value).map(i => i.value).join(",")).join(";");
+    const paquetes = $$('[name="paquete"]', cot);
+    paquetes.forEach(p => {
+      if (p.dataset.set) {   // precio de cada paquete en su tarjeta
+        const antes = estado(); aplica(p.dataset.set); const r = calcula();
+        $(`[data-pk="${p.value}"]`, cot).textContent = fmt(r.total) + " + " + fmt(r.mes) + C.mes; aplica(antes);
+      }
+      p.addEventListener("change", () => { if (p.dataset.set) aplica(p.dataset.set); pinta(); });
+    });
+    opciones.forEach(i => i.addEventListener("change", () => {
+      const e = estado(); const igual = paquetes.find(p => p.dataset.set === e);
+      (igual || paquetes.find(p => p.value === "medida")).checked = true; pinta();
+    }));
+    pinta();
+
+    cot.addEventListener("submit", ev => {
+      ev.preventDefault();
+      const f = new FormData(cot), r = pinta();
+      const nom = (f.get("nombre") || "").trim(), neg = (f.get("negocio") || "").trim(), notas = (f.get("notas") || "").trim();
+      $$(".cot-f", cot).forEach(l => l.classList.toggle("err", !!$("input[required]", l) && !$("input", l).value.trim()));
+      if (!nom || !neg) { $("#cot-note").textContent = C.falta; return; }
+      if (!r.sel.length) { $("#cot-note").textContent = C.nada; return; }
+      const pk = paquetes.find(p => p.checked);
+      const lineas = r.sel.map(i => "• " + (i.name === "plan" ? C.plan + " " : "") + nombre(i) + ": " +
+        (i.dataset.fl.includes("q") ? C.cotiza : fmt(precio(i)) + (i.name === "plan" ? C.mes : "")));
+      const msg = [C.hola, "", `${C.paquete}: ${pk.value === "medida" ? C.medida : $("b", pk.closest("label")).textContent}`, ...lineas, "",
+        ...(r.desc ? [`${C.desc}: −${fmt(r.desc)}`] : []),
+        `${C.proy}: ${fmt(r.total)} ${C.mon} · ${C.ant}: ${fmt(r.total / 2)}`,
+        `${C.mens}: ${fmt(r.mes)} ${C.mon}`, "",
+        `${C.nom}: ${nom}`, `${C.neg}: ${neg}`, ...(notas ? [`${C.notas}: ${notas}`] : [])].join("\n");
+      if (CONFIG.whatsapp) { $("#cot-note").textContent = ""; window.open(wa(msg), "_blank", "noopener"); }
+      else if (CONFIG.correo) location.href = `mailto:${CONFIG.correo}?subject=${encodeURIComponent(T.asunto + neg)}&body=${encodeURIComponent(msg)}`;
+      else $("#cot-note").textContent = T.pronto;
+    });
+  }
+
   // Botones "Pedir diagnóstico", "Cotizar proyecto"…: dejan elegida esa opción en el formulario
   $$("[data-interes]").forEach(a => a.addEventListener("click", () => {
     const r = form && form.querySelector(`[name="tipo"][value="${a.dataset.interes}"]`);

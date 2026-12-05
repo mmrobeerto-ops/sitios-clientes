@@ -3,6 +3,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from partials import head, nav, footer, MARK, WORD, B
 import figuras
+import cotizador
 
 css = '''<style>
 /* Portada */
@@ -592,11 +593,7 @@ body = f'''
   </div>
 </section>
 
-<section class="sec" id="cotizar">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>Cotización a la medida</h2><span class="label">Sin letras chiquitas</span></div>
-    <p class="lead rv" style="max-width:44ch">Cada negocio es distinto. Platicamos de lo que necesitas y te mandamos una cotización cerrada antes de empezar.</p>
-    <div class="terms rv" style="margin-top:clamp(36px,4vw,56px)">
+@@COTIZADOR@@    <div class="terms rv" style="margin-top:clamp(36px,4vw,56px)">
       <div><b>Revisión gratis</b>10 minutos para revisar tu página o tu ficha de Google y decirte qué mejorar.</div>
       <div><b>Cotización cerrada</b>Sabes exactamente qué incluye y cuánto cuesta antes de empezar.</div>
       <div><b>Forma de pago</b>50% de anticipo y 50% al entregar.</div>
@@ -604,7 +601,6 @@ body = f'''
       <div><b>Recomienda y gana</b>Te regalamos un mes gratis por cada cliente que nos recomiendes.</div>
       <div><b>Todo incluido</b>Diseño, dominio, HTTPS, servidor y la protección de TZANIX.</div>
     </div>
-    <div class="price-cta rv"><a href="#contacto" class="pill">Pedir cotización</a><a href="#demo" class="pill ghost">Probar el agente de IA</a></div>
   </div>
 </section>
 
@@ -689,6 +685,8 @@ html = head("Tetl Digital · Páginas web, servidores e IA",
             "", css + "<style>" + figuras.CSS + "</style>\n") + nav("", True) + body + footer("", True) + lawn_js
 html = html.replace('<body>', '<body class="home">', 1)
 html = html.replace('@@SERVICIOS@@', figuras.html())
+html = html.replace('@@COTIZADOR@@', cotizador.html())
+html = html.replace('</style>', cotizador.CSS + '</style>', 1)
 html = html.replace('@@DEMO@@', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demo.json')).read())
 open(B + 'index.html', 'w').write(html)
 print(len(html))

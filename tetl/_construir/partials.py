@@ -49,7 +49,7 @@ def nav(root, home):
     <div class="nav-r">
       <ul>{li}</ul>
       <a class="lang-sw" href="@@ALT@@" hreflang="@@ALTLANG@@" lang="@@ALTLANG@@" aria-label="@@ALTNAME@@">@@ALTLABEL@@</a>
-      <a href="{h}#contacto" class="pill"><span class="lg">Cotizar proyecto</span><span class="sm">Cotizar</span></a>
+      <a href="{h}#cotizar" class="pill"><span class="lg">Cotizar proyecto</span><span class="sm">Cotizar</span></a>
       <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
