@@ -377,6 +377,7 @@ async function settingsView(v) {
     ["daily_capacity", "Jobs per day"], ["min_notice_days", "Minimum notice (days)"], ["horizon_days", "Book up to X days ahead"], ["currency_symbol", "Currency symbol"]];
   const dn = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   const logo = settings.logo_src ? `/media/${settings.logo_src}` : "", hero = settings.hero_src ? `/media/${settings.hero_src}` : "",
+    heroVid = settings.hero_video_src ? `/media/${settings.hero_video_src}` : "",
     banner = settings.banner_src ? `/media/${settings.banner_src}` : "";
   v.innerHTML = `<div class="card" style="margin-bottom:10px"><h2 class="sec">Logo</h2><div class="row" style="align-items:center">
       ${logo ? `<img src="${esc(logo)}" alt="Logo" style="height:70px;background:#fff;border-radius:6px;padding:4px">` : `<span class="muted">No logo yet — the site shows a leaf icon.</span>`}
@@ -386,6 +387,10 @@ async function settingsView(v) {
       ${hero ? `<img src="${esc(hero)}" alt="Background" style="height:90px;border-radius:6px">` : `<span class="muted">No photo yet — the homepage uses a plain green background.</span>`}
       <label>A wide, bright photo of a finished yard works best<input type="file" id="herofile" accept="image/png,image/jpeg,image/webp"></label>
       <button class="primary" id="heroup" type="button">Upload photo</button>${hero ? `<button class="danger" id="herodel" type="button">Remove</button>` : ""}</div></div>
+    <div class="card" style="margin-bottom:10px"><h2 class="sec">Homepage background video</h2><div class="row" style="align-items:center">
+      ${heroVid ? `<video src="${esc(heroVid)}" muted loop autoplay playsinline style="height:90px;border-radius:6px"></video>` : `<span class="muted">No video yet — the homepage uses the background photo.</span>`}
+      <label>A short clip (5–15 s) of your crew working. No sound needed · MP4, max 20 MB<input type="file" id="herovidfile" accept="video/mp4,video/webm"></label>
+      <button class="primary" id="herovidup" type="button">Upload video</button>${heroVid ? `<button class="danger" id="heroviddel" type="button">Remove</button>` : ""}</div></div>
     <div class="card" style="margin-bottom:10px"><h2 class="sec">Panel header photo</h2><div class="row" style="align-items:center">
       ${banner ? `<img src="${esc(banner)}" alt="Panel header" style="height:90px;border-radius:6px">` : `<span class="muted">No photo yet — the panel header is plain.</span>`}
       <label>A job of yours with the landscape in the background<input type="file" id="bannerfile" accept="image/png,image/jpeg,image/webp"></label>
@@ -408,6 +413,12 @@ async function settingsView(v) {
     const fd = new FormData(); fd.append("file", f);
     try { await api("/api/admin/hero", {method: "POST", body: fd}); show(); } catch (e) { alert(e.message); }
   };
+  $("#herovidup").onclick = async () => {
+    const f = $("#herovidfile").files[0]; if (!f) return alert("Choose a video first");
+    const fd = new FormData(); fd.append("file", f);
+    try { await api("/api/admin/hero-video", {method: "POST", body: fd}); show(); } catch (e) { alert(e.message); }
+  };
+  if ($("#heroviddel")) $("#heroviddel").onclick = async () => { if (confirm("Remove background video?")) { await api("/api/admin/hero-video", {method: "DELETE"}); show(); } };
   $("#bannerup").onclick = async () => {
     const f = $("#bannerfile").files[0]; if (!f) return alert("Choose a photo first");
     const fd = new FormData(); fd.append("file", f);
@@ -543,6 +554,9 @@ const ES = {
   "Spanish translations of your content — JSON {\"English text\": \"texto en español\"}": "Traducciones al español de tu contenido — JSON {\"English text\": \"texto en español\"}",
   "Days you work": "Días que trabajas", "Only add a “Licensed & insured” badge if it's true for your business.": "Agrega el sello “Licensed & insured” solo si es cierto para tu negocio.",
   "✓ Saved": "✓ Guardado", "Choose an image first": "Primero elige una imagen", "Choose a photo first": "Primero elige una foto",
+  "Homepage background video": "Video de fondo de la portada", "No video yet — the homepage uses the background photo.": "Todavía no hay video — la portada usa la foto de fondo.",
+  "A short clip (5–15 s) of your crew working. No sound needed · MP4, max 20 MB": "Un clip corto (5–15 s) de tu equipo trabajando. Sin sonido · MP4, máx. 20 MB",
+  "Upload video": "Subir video", "Choose a video first": "Primero elige un video", "Remove background video?": "¿Quitar el video de fondo?",
   "Remove background photo?": "¿Quitar la foto de fondo?", "Remove logo?": "¿Quitar el logo?", "Remove panel header photo?": "¿Quitar la foto del encabezado?",
   // errores
   "Please sign in": "Inicia sesión", "Please check the details": "Revisa los datos", "Wrong username or password": "Usuario o contraseña incorrectos",

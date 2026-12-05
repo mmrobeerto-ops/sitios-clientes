@@ -260,6 +260,19 @@ def test_hero_background_upload(client):
     assert client.get(u).status_code == 404
 
 
+def test_hero_video_upload_and_light_clips(client):
+    assert client.get("/api/site").json()["settings"]["hero_video_url"] == ""
+    assert client.post("/api/admin/hero-video", files={"file": ("h.mp4", b"x", "video/mp4")}).status_code == 401
+    assert client.post("/api/admin/hero-video", headers=ADMIN, files={"file": ("h.jpg", b"x", "image/jpeg")}).status_code == 400
+    u = client.post("/api/admin/hero-video", headers=ADMIN, files={"file": ("h.mp4", b"\x00video", "video/mp4")}).json()["hero_video_url"]
+    assert client.get("/api/site").json()["settings"]["hero_video_url"] == u and client.get(u).status_code == 200
+    client.delete("/api/admin/hero-video", headers=ADMIN)
+    assert client.get("/api/site").json()["settings"]["hero_video_url"] == "" and client.get(u).status_code == 404
+    # los videos traen su tamaño para que la página reproduzca sola solo los clips ligeros
+    client.post("/api/admin/media", headers=ADMIN, files={"file": ("clip.mp4", b"123456", "video/mp4")})
+    assert [m["size"] for m in client.get("/api/site").json()["media"] if m["kind"] == "video"] == [6]
+
+
 def test_admin_banner_upload(client):
     assert client.get("/api/admin/settings", headers=ADMIN).json()["banner_src"] == ""
     u = client.post("/api/admin/banner", headers=ADMIN, files={"file": ("b.jpg", b"\xff\xd8banner", "image/jpeg")}).json()["banner_url"]

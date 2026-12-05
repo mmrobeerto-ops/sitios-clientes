@@ -22,32 +22,30 @@
 
 <main id="top">
 <section class="hero" id="hero" style="padding:0"><div class="hero-bg" id="hero-bg"></div><div class="wrap">
-  <div>
+  <div class="hero-main">
     <div class="eyebrow" style="color:var(--sun)" data-s="zone"></div>
     <h1 id="headline"></h1>
     <p class="lead" data-s="about"></p>
-    <div class="ctas">
+    <div class="ctas" id="hero-ctas" data-mbar-hide>
       <a class="btn sun" href="#book">Book Online</a>
-      <a class="btn line" data-sms hidden><svg class="ico"><use href="#i-msg"/></svg>Text Us</a>
-      <a class="btn wa" data-wa hidden target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>WhatsApp</a>
       <a class="btn line" data-tel hidden><svg class="ico"><use href="#i-phone"/></svg>Call Now</a>
+      <a class="btn line" data-hero-wa hidden target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
-    <div class="badges" id="badges"></div>
+    <div class="trust" id="badges"></div>
   </div>
   <div class="quote" id="quick">
-    <h2>Price estimate</h2>
-    <div class="sub">A rough price for your yard. We confirm the exact price before we start.</div>
+    <div class="q-head"><h2>Price estimate</h2><a href="#book" class="q-more">Book →</a></div>
     <label class="f" for="q-pkg">Service</label><select id="q-pkg" data-k="package_id"></select>
-    <label class="f" for="q-size">Lot size</label><select id="q-size" data-k="size"></select>
-    <div class="row2">
+    <div class="row2 q-grid">
+      <div><label class="f" for="q-size">Lot size</label><select id="q-size" data-k="size"></select></div>
       <div><label class="f" for="q-cond">Condition</label><select id="q-cond" data-k="condition"></select></div>
       <div id="q-freq-wrap"><label class="f" for="q-freq">How often</label><select id="q-freq" data-k="frequency"></select></div>
     </div>
     <div class="price-box"><div><small>Estimated price</small><span class="amt" data-est>—</span></div><small data-est-unit></small></div>
+    <p class="q-note">Rough range only. The final price depends on your yard's real size and condition — we confirm it before we start.</p>
     <a class="btn dark block" href="#book">Book this service</a>
   </div>
 </div></section>
-
 <section id="services"><div class="wrap">
   <div class="head"><div><div class="eyebrow">What we do</div><h2>Services &amp; Pricing</h2></div>
     <p>Starting prices for a standard 1/4-acre Willamette Valley lot. Larger or overgrown yards cost more. We give you the exact price before any work starts.</p></div>
@@ -157,6 +155,19 @@ const money = c => (site.settings.currency_symbol || "$") + (c % 100 ? (c / 100)
 const pkgById = id => site.packages.find(p => p.id === +id);
 // foto real de un trabajo de ese servicio (el "después" si es antes/después)
 const svcPhoto = p => { const m = site.media.find(m => m.package_id === p.id && m.kind === "photo"); return m ? (m.after_url || m.url) : ""; };
+// clips que se reproducen solos, sin sonido y en bucle (los videos pesados quedan con botón de play)
+const LIGHT_VIDEO = 4 * 1024 * 1024;
+const isLoopClip = m => m.kind === "video" && m.size && m.size <= LIGHT_VIDEO;
+const svcClip = p => site.media.find(m => m.package_id === p.id && isLoopClip(m));
+const loopVideo = (m, cls, poster) => `<video class="${cls}" data-loop src="${esc(m.url)}" ${poster ? `poster="${esc(poster)}"` : ""} muted loop playsinline preload="none" aria-label="${esc(m.title || "Video")}"></video>`;
+// los clips solo corren mientras se ven en pantalla
+const clipObs = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.muted = v.dataset.sound ? v.muted : true; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: "100px"}) : null;
+function watchClips(root) {
+  root.querySelectorAll("video[data-loop]").forEach(v => {
+    if (clipObs) clipObs.observe(v); else { v.controls = true; v.preload = "metadata"; }
+  });
+}
 
 function renderStatic() {
   const s = site.settings;
@@ -167,7 +178,10 @@ function renderStatic() {
   $$("[data-tel]").forEach(a => { if (s.tel_link) { a.href = s.tel_link; a.hidden = false; } else a.style.display = "none"; });
   $$("[data-sms]").forEach(a => { const l = s.sms_link || s.whatsapp_link; if (l) { a.href = l; a.hidden = false; if (!s.sms_link) a.lastChild.textContent = "WhatsApp"; } else a.style.display = "none"; });
   const t = site.testimonials, rate = s.google_rating ? parseFloat(s.google_rating) : t.length ? t.reduce((a, r) => a + r.rating, 0) / t.length : 0;
-  $("#badges").innerHTML = (rate >= 4.5 ? `<a class="badge rate" href="#reviews"><span class="stars">★★★★★</span>${rate.toFixed(1)} on Google</a>` : "") + s.trust_badges.map(b => `<span class="badge"><svg class="ico"><use href="#i-shield"/></svg>${esc(b)}</span>`).join("");
+  $("#badges").innerHTML = (rate >= 4.5 ? `<a class="rate" href="#reviews"><span class="stars">★★★★★</span>${rate.toFixed(1)} on Google</a>` : "")
+    + s.trust_badges.map(b => `<span><svg class="ico"><use href="#i-check"/></svg>${esc(b)}</span>`).join("");
+  // sin teléfono, el segundo botón de la portada es WhatsApp
+  if (!s.tel_link && s.whatsapp_link) { const w = $("[data-hero-wa]"); w.href = s.whatsapp_link; w.hidden = false; }
   const c = [];
   if (s.phone_display) c.push(`<a href="${esc(s.tel_link)}">${esc(s.phone_display)}</a>`);
   if (s.sms_link) c.push(`<a href="${esc(s.sms_link)}">Text us</a>`);
@@ -179,11 +193,12 @@ function renderStatic() {
   // servicios
   $("#svcs").innerHTML = site.packages.map((p, i) => `<article class="svc ${p.highlight ? "hl" : ""}">
     ${p.highlight ? `<span class="tag">Most popular</span>` : ""}
-    ${svcPhoto(p) ? `<img class="svc-ph" src="${esc(svcPhoto(p))}" alt="${esc(p.name)}" loading="lazy">` : `<div class="icon"><svg class="ico"><use href="#${ICONS[i % ICONS.length]}"/></svg></div>`}
+    ${svcClip(p) ? loopVideo(svcClip(p), "svc-ph", svcPhoto(p)) : svcPhoto(p) ? `<img class="svc-ph" src="${esc(svcPhoto(p))}" alt="${esc(p.name)}" loading="lazy">` : `<div class="icon"><svg class="ico"><use href="#${ICONS[i % ICONS.length]}"/></svg></div>`}
     <h3>${esc(p.name)}</h3><div class="desc">${esc(p.description)}</div>
     <div>${p.price_cents ? `<span class="from">Starting at</span><br><span class="amt">${money(p.price_cents)}</span><span class="unit">${esc(p.price_note.replace(/^from\s*/i, ""))}</span>` : `<span class="amt" style="font-size:34px">Free quote</span>`}</div>
     <ul>${p.features.slice(0, 3).map(f => `<li><svg class="ico"><use href="#i-check"/></svg>${esc(f)}</li>`).join("")}</ul>
     <a class="btn ${p.highlight ? "sun" : "line"} block" href="/services/${p.slug}/">View service</a></article>`).join("");
+  watchClips($("#svcs"));
   $$("[data-pick]").forEach(b => b.onclick = () => setEst({package_id: +b.dataset.pick}));
   if (site.addons.length) { $("#addons-box").hidden = false; $("#addons").innerHTML = site.addons.map(a => `<div><span>${esc(a.name)}</span><b>+${money(a.price_cents)}${a.unit_note ? ` <span class="muted" style="font-weight:500">${esc(a.unit_note)}</span>` : ""}</b></div>`).join(""); }
 
@@ -200,6 +215,19 @@ function renderStatic() {
   renderReviews($("#reviews"), site);
 
   if (s.hero_url) { $("#hero").classList.add("has-photo"); $("#hero-bg").style.backgroundImage = `url("${s.hero_url.replace(/"/g, "")}")`; }
+  // video de fondo: sin sonido y en bucle. No se carga si el visitante pidió menos movimiento o ahorro de datos.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (s.hero_video_url && !calm) {
+    $("#hero").classList.add("has-photo");
+    const v = document.createElement("video");
+    Object.assign(v, {muted: true, loop: true, autoplay: true, playsInline: true, preload: "auto"});
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    if (s.hero_url) v.poster = s.hero_url;
+    v.className = "hero-video"; v.src = s.hero_video_url;
+    v.addEventListener("playing", () => v.classList.add("on"), {once: true});
+    $("#hero-bg").appendChild(v);
+    v.play().catch(() => {});
+  }
   // about
   $("#about-long").textContent = s.about_long || s.about || "";
   $("#owner").textContent = s.owner_name ? "— " + s.owner_name + ", owner" : "";
@@ -218,9 +246,11 @@ function renderStatic() {
   const opts = (list, lab = x => x.label) => list.map((x, i) => `<option value="${i}">${esc(lab(x))}</option>`).join("");
   const pk = site.packages.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
   ["#q-pkg", "#b-pkg"].forEach(s => $(s).innerHTML = pk);
-  ["#q-size", "#b-size"].forEach(s => $(s).innerHTML = opts(site.estimator.est_sizes));
-  $("#q-cond").innerHTML = opts(site.estimator.est_conditions);
-  $("#q-freq").innerHTML = opts(fr);
+  // etiquetas cortas para que quepan completas en el celular: "Standard — 1/4 acre (≈10,000 sq ft)" → "Standard — 1/4 acre"
+  const short = x => tr(x.label).replace(/\s*\(.*\)/, "").replace(/ \/.*/, "");
+  ["#q-size", "#b-size"].forEach(s => $(s).innerHTML = opts(site.estimator.est_sizes, short));
+  $("#q-cond").innerHTML = opts(site.estimator.est_conditions, short);
+  $("#q-freq").innerHTML = opts(fr, short);
   const seg = (name, list) => list.map((x, i) => `<label><input type="radio" name="${name}" value="${i}"><span>${esc(x.label.replace(/\s*\(.*\)/, "").replace(/ \/.*/, ""))}</span></label>`).join("");
   $("#b-cond").innerHTML = seg("cond", site.estimator.est_conditions);
   $("#b-freq").innerHTML = seg("freq", fr);
@@ -243,7 +273,7 @@ function setEst(patch) {
   $$("#b-cond input").forEach(i => i.checked = +i.value === est.condition);
   $$("#b-freq input").forEach(i => i.checked = +i.value === est.frequency);
   $$("#b-add input").forEach(i => i.checked = est.addon_ids.includes(+i.value));
-  $("#q-freq-wrap").style.visibility = p && p.recurring ? "visible" : "hidden";
+  $("#q-freq-wrap").hidden = !(p && p.recurring);
   $("#b-freq-wrap").hidden = !(p && p.recurring);
   clearTimeout(estTimer);
   estTimer = setTimeout(async () => {
@@ -266,11 +296,17 @@ function renderGallery(filter) {
   $("#gallery").innerHTML = items.map(m => {
     const el = m.kind === "photo" && m.after_url ? `<div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative"><img class="m" src="${esc(m.url)}" alt="Before: ${esc(m.title)}" loading="lazy" data-zoom><img class="m" src="${esc(m.after_url)}" alt="After: ${esc(m.title)}" loading="lazy" data-zoom><span class="ba-tag b">Before</span><span class="ba-tag a">After</span></div>`
       : m.kind === "photo" ? `<img class="m" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" data-zoom>`
+      : isLoopClip(m) ? `<div class="clip">${loopVideo(m, "m")}<button type="button" class="snd" data-snd>Tap for sound</button></div>`
       : m.kind === "video" ? `<video class="m" src="${esc(m.url)}#t=0.5" controls playsinline preload="metadata"></video>`
       : `<iframe class="m" src="${esc(m.url)}" title="${esc(m.title || "Video")}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     return `<figure class="tile" style="margin:0">${el}${m.title || m.package_id ? `<figcaption class="cap">${esc(m.title)}<small>${esc((pkgById(m.package_id) || {}).name || "")}</small></figcaption>` : ""}</figure>`;
   }).join("") || `<div class="empty">Photos and videos of our latest jobs are coming soon.</div>`;
   $$("[data-zoom]").forEach(i => i.onclick = () => { $("#lightbox img").src = i.src; $("#lightbox").style.display = "flex"; });
+  watchClips($("#gallery"));
+  // tocar un clip: se oye y aparecen los controles
+  $$("#gallery [data-snd]").forEach(b => b.onclick = () => {
+    const v = b.previousElementSibling; v.dataset.sound = "1"; v.muted = false; v.controls = true; v.play().catch(() => {}); b.remove();
+  });
 }
 $("#lightbox").onclick = () => $("#lightbox").style.display = "none";
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").style.display = "none"; });

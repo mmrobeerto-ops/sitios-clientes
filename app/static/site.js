@@ -186,6 +186,18 @@ function renderChrome(site, opts = {}) {
     s.instagram && `<a href="${esc(s.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
     s.google_review_url && `<a href="${esc(s.google_review_url)}" target="_blank" rel="noopener">Google Reviews</a>`].filter(Boolean).join(" · ");
 
+  // barra inferior del celular: se esconde mientras se ven los botones de la portada (no repetir acciones)
+  // y mientras el cliente escribe en un formulario (el teclado la empujaría encima de los campos)
+  const mbar = $(".mbar");
+  if (mbar) {
+    let ctaVisible = false, typing = false;
+    const upd = () => mbar.classList.toggle("away", ctaVisible || typing);
+    const cta = $("[data-mbar-hide]");
+    if (cta && "IntersectionObserver" in window)
+      new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting; upd(); }).observe(cta);
+    document.addEventListener("focusin", e => { if (e.target.matches("input:not([type=checkbox]):not([type=radio]),textarea,select")) { typing = true; upd(); } });
+    document.addEventListener("focusout", () => { typing = false; upd(); });
+  }
   // hamburguesa
   const burger = $("#burger"), drawer = $("#drawer");
   if (burger && drawer) {
