@@ -194,3 +194,17 @@ def test_migra_base_sin_columna_tarifa(tmp_path, monkeypatch):
     DB(str(p))
     with sqlite3.connect(p) as c:
         assert "tarifa" in {r[1] for r in c.execute("PRAGMA table_info(servicios)")}
+
+
+def test_importar_desde_la_terminal(tmp_path, monkeypatch, capsys):
+    import base64, gzip, io
+    from oficina import importar
+    datos = {"clientes": [{"slug": "bigs", "nombre": "BIG'S"}]}
+    linea = base64.b64encode(gzip.compress(json.dumps(datos).encode())).decode()
+    monkeypatch.setattr("sys.stdin", io.StringIO(linea + "\n"))
+    importar.main([str(tmp_path / "t.db")])
+    assert "IMPORTADO" in capsys.readouterr().out
+    from oficina.db import DB
+    assert DB(str(tmp_path / "t.db")).one("SELECT nombre FROM clientes")["nombre"] == "BIG'S"
+    with pytest.raises(SystemExit):
+        importar.leer("esto no sirve")
