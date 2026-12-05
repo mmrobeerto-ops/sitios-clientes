@@ -113,7 +113,10 @@ Si dice `TODO BIEN ✓`, listo. Si no, ve a [FALLAS.md](FALLAS.md).
 
 ## 5. Instalar la Oficina (una sola vez)
 
-1. En el DNS de `aureasystems.mx` (GoDaddy): registro **A** `oficina` → `167.99.160.90`.
+1. El DNS de `aureasystems.mx` está en **Cloudflare** (GoDaddy solo apunta a `val`/`watson.ns.cloudflare.com`).
+   En Cloudflare → `aureasystems.mx` → DNS → **Agregar registro**: tipo **A**, nombre `oficina`,
+   IPv4 `167.99.160.90`, proxy **apagado** (nube gris, "Solo DNS"). Revisa en el servidor que ya responda:
+   `getent ahostsv4 oficina.aureasystems.mx` debe dar `167.99.160.90`.
 2. En el servidor, como root:
    ```bash
    git -C /root/sitios-clientes pull

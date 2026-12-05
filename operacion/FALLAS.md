@@ -73,7 +73,7 @@ Si `certbot renew` falla, casi siempre es porque el DNS ya no apunta al servidor
 ```bash
 getent ahostsv4 DOMINIO          # debe dar 167.99.160.90
 ```
-- Da otra IP o nada: entra al registrador (GoDaddy) → DNS → registros **A** de `@` y `www` → `167.99.160.90`.
+- Da otra IP o nada: entra a donde vive el DNS del dominio (GoDaddy, o **Cloudflare** si los servidores de nombres dicen `cloudflare.com`, como `aureasystems.mx`) → DNS → registros **A** de `@` y `www` → `167.99.160.90`.
   Tarda de minutos a unas horas.
 - El dominio **venció**: renuévalo en GoDaddy ya. Después de unos días se puede perder para siempre.
 
