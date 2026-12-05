@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS servicios (
   id INTEGER PRIMARY KEY,
   cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE,
   servicio TEXT NOT NULL, tipo TEXT NOT NULL DEFAULT 'mensual',
-  precio REAL DEFAULT 0, moneda TEXT DEFAULT 'MXN', desde TEXT DEFAULT '', estado TEXT DEFAULT 'activo', notas TEXT DEFAULT ''
+  precio REAL DEFAULT 0, moneda TEXT DEFAULT 'MXN', desde TEXT DEFAULT '', estado TEXT DEFAULT 'activo', notas TEXT DEFAULT '',
+  tarifa TEXT DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS tareas (
   id INTEGER PRIMARY KEY,
@@ -54,7 +55,7 @@ COLUMNAS = {
     "clientes": ["slug", "nombre", "contacto", "telefono", "correo", "ciudad", "idioma", "desde", "estado", "dominio",
                  "dominio_vence", "registrador", "repo", "servidor", "tipo_pagina", "panel_url", "notas"],
     "accesos": ["nombre", "url", "usuario", "donde", "dueno"],
-    "servicios": ["servicio", "tipo", "precio", "moneda", "desde", "estado", "notas"],
+    "servicios": ["servicio", "tipo", "precio", "moneda", "desde", "estado", "notas", "tarifa"],
     "tareas": ["texto", "hecho", "orden"],
     "trabajos": ["fecha", "descripcion", "tipo", "minutos", "cobrable"],
     "cobros": ["fecha", "concepto", "monto", "moneda", "pagado_el", "forma", "notas"],
@@ -69,6 +70,11 @@ class DB:
         self._lock = threading.Lock()
         with self.conn() as c:
             c.executescript(ESQUEMA)
+            # Bases creadas antes de que existiera la columna (la tarifa se liga por su concepto, no por id,
+            # porque al importar las tarifas se vuelven a crear)
+            cols = {r[1] for r in c.execute("PRAGMA table_info(servicios)")}
+            if "tarifa" not in cols:
+                c.execute("ALTER TABLE servicios ADD COLUMN tarifa TEXT DEFAULT ''")
 
     def conn(self):
         c = sqlite3.connect(self.path, timeout=10)

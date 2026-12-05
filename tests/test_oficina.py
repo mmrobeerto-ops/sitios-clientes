@@ -133,3 +133,37 @@ def test_guias_se_ven_y_no_salen_de_operacion(ofi):
 def test_markdown_escapa_html():
     out = md.render("Hola <script>alert(1)</script> **bien** [x](javascript:alert(1))")
     assert "<script>" not in out and "<b>bien</b>" in out and "javascript:" not in out
+
+
+def test_valor_segun_tarifas(ofi):
+    from datetime import date
+    from oficina.main import meses_desde
+    assert meses_desde("2026-11-26", date(2026, 12, 5)) == 1
+    assert meses_desde("2026-11-26", date(2026, 12, 26)) == 2
+    assert meses_desde("2027-01-01", date(2026, 12, 5)) == 0
+    entrar(ofi)
+    datos = {"tarifas": [{"concepto": "Sitio", "tipo": "proyecto", "desde": 8000, "hasta": 15000, "moneda": "MXN"},
+                         {"concepto": "Presencia", "tipo": "mensual", "desde": 500, "hasta": 900, "moneda": "MXN"}],
+             "clientes": [{"slug": "didi", "nombre": "Aliado", "servicios": [
+                 {"servicio": "web", "tipo": "proyecto", "estado": "entregado", "tarifa": "Sitio"},
+                 {"servicio": "alojamiento", "tipo": "mensual", "estado": "activo", "desde": date.today().isoformat(), "tarifa": "Presencia"},
+                 {"servicio": "otro", "tipo": "proyecto", "estado": "entregado"}],
+                 "cobros": [{"fecha": "2026-12-01", "concepto": "Anticipo", "monto": 4000, "moneda": "MXN", "pagado_el": "2026-12-01"}]}]}
+    ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)
+    ficha = ofi.get("/clientes/didi").text
+    assert "$8,500 MXN – $15,900 MXN" in ficha          # sitio + 1 mes de alojamiento
+    assert "Falta al menos $4,500 MXN" in ficha and "Sin tarifa ligada" in ficha
+    assert "$4,500 MXN" in ofi.get("/cobros").text
+    assert ofi.get("/exportar").json()["clientes"][0]["servicios"][0]["tarifa"] == "Sitio"
+
+
+def test_migra_base_sin_columna_tarifa(tmp_path, monkeypatch):
+    import sqlite3
+    p = tmp_path / "vieja.db"
+    with sqlite3.connect(p) as c:
+        c.execute("CREATE TABLE servicios (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL, servicio TEXT NOT NULL, tipo TEXT NOT NULL DEFAULT 'mensual', "
+                  "precio REAL DEFAULT 0, moneda TEXT DEFAULT 'MXN', desde TEXT DEFAULT '', estado TEXT DEFAULT 'activo', notas TEXT DEFAULT '')")
+    from oficina.db import DB
+    DB(str(p))
+    with sqlite3.connect(p) as c:
+        assert "tarifa" in {r[1] for r in c.execute("PRAGMA table_info(servicios)")}
