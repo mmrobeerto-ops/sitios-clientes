@@ -41,16 +41,24 @@ const CONFIG = {
   $$("[data-repo]").forEach(a => { const u = CONFIG.repos[a.dataset.repo]; if (u) ext(a, u); else a.addEventListener("click", e => e.preventDefault()); });
   $$("[data-redes]").forEach(el => { if (!el.querySelector("a")) el.remove(); });
 
-  // Formulario de 3 campos → WhatsApp (o correo)
+  // Formulario → WhatsApp (o correo)
   const form = $("#form");
   if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     const f = new FormData(form);
-    const msg = T.waForm(f.get("nombre"), f.get("negocio"), f.get("tipo"));
+    const sel = form.querySelector('[name="tipo"]:checked');   // el texto visible ya viene traducido en /en/
+    const det = (f.get("detalle") || "").trim();
+    const msg = T.waForm(f.get("nombre"), f.get("negocio"), sel ? sel.nextElementSibling.textContent : "") + (det ? "\n\n" + det : "");
     if (CONFIG.whatsapp) window.open(wa(msg), "_blank", "noopener");
     else if (CONFIG.correo) location.href = `mailto:${CONFIG.correo}?subject=${encodeURIComponent(T.asunto + f.get("negocio"))}&body=${encodeURIComponent(msg)}`;
     else $("#note").textContent = T.pronto;
   });
+
+  // Botones "Pedir diagnóstico", "Cotizar proyecto"…: dejan elegida esa opción en el formulario
+  $$("[data-interes]").forEach(a => a.addEventListener("click", () => {
+    const r = form && form.querySelector(`[name="tipo"][value="${a.dataset.interes}"]`);
+    if (r) r.checked = true;
+  }));
 
   // Menú
   const btn = $("#burger"), menu = $("#menu");

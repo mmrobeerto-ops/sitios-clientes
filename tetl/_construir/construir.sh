@@ -4,5 +4,6 @@
 set -e
 cd "$(dirname "$0")"
 python3 portada.py
+python3 aviso.py
 python3 caso_bigs.py      # también regenera el caso de Aliado
 python3 i18n.py           # crea tetl/sitio/en/ y llena el botón ES/EN

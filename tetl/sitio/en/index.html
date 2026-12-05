@@ -319,9 +319,58 @@
 .field{border-bottom:1px solid var(--line);transition:border-color .3s var(--ease)}
 .field:focus-within{border-color:var(--ink)}
 .field label{display:block;font-size:14px;color:var(--ink-2);padding-top:18px}
-.field input,.field select{width:100%;border:0;outline:none;background:none;font:inherit;font-size:20px;padding:6px 0 14px;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input,.field select,.field textarea{width:100%;border:0;outline:none;background:none;font:inherit;font-size:20px;padding:6px 0 14px;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
-.form-foot small{color:var(--ink-2);font-size:14px}
+.form-foot small{color:var(--ink-2);font-size:14px;max-width:38ch}
+.form-foot small a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.field textarea{resize:vertical;font-size:18px;min-height:3.2em}
+.interes{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.interes>p{font-size:14px;color:var(--ink-2);margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:9px 14px;border-radius:999px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2);transition:background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease)}
+.opts label:hover span{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-2)}
+.opts input:checked+span{background:var(--gold);color:var(--accent-ink);box-shadow:none}
+.opts input:focus-visible+span{outline:2px solid var(--copper);outline-offset:2px}
+
+/* Resultados con foto */
+.res-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,104px);align-items:center}
+.res-foto{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 90px -50px rgba(214,164,135,.45)}
+.res-img,.diag-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s var(--ease)}
+.res-foto:hover .res-img,.diag-foto:hover .diag-img{transform:scale(1.035)}
+.res-foto figcaption{position:absolute;left:18px;bottom:18px;padding:14px 18px;border-radius:14px;background:rgba(20,17,15,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(244,237,228,.14)}
+.res-foto figcaption b{display:block;font-size:24px;font-weight:500;color:var(--copper);letter-spacing:-.02em}
+.res-foto figcaption span{font-size:13px;color:var(--ink-2)}
+.res2 h2{margin-top:16px;max-width:13ch}
+.res-list{list-style:none;margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
+.res-list li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.res-list i{font-style:normal;color:var(--copper);font-size:14px;padding-top:6px}
+.res-list h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em}
+.res-list p{color:var(--ink-2);margin-top:6px;max-width:48ch}
+
+/* Elige cómo empezar */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
+.path{display:flex;flex-direction:column;gap:14px;padding:clamp(26px,2.6vw,40px);border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.path:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--copper)}
+.path.hot{background:linear-gradient(160deg,#2A1A10 0%,var(--surface) 70%);box-shadow:inset 0 0 0 1px rgba(214,164,135,.45)}
+.path .chip{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(214,164,135,.14);color:var(--copper)}
+.path h3{font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.path p{color:var(--ink-2);flex:1}
+.path b{font-weight:500;font-size:15px}
+.path .pill{align-self:flex-start;margin-top:6px}
+
+/* Banda de diagnóstico */
+.diag{padding:clamp(24px,4vw,64px) 0 clamp(72px,9vw,140px)}
+.diag-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(28px,4vw,64px);border-radius:28px;background:radial-gradient(120% 120% at 0% 0%,#2A1A10 0%,var(--surface) 60%);box-shadow:inset 0 0 0 1px var(--line)}
+.diag h2{margin-top:16px;font-size:clamp(40px,5.4vw,88px);line-height:1;letter-spacing:-.03em;max-width:12ch}
+.diag p{color:var(--ink-2);margin:24px 0 32px;max-width:46ch;font-size:clamp(17px,1.4vw,19px)}
+.diag-foto{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+@media (max-width:900px){
+  .res-grid,.diag-grid,.paths{grid-template-columns:1fr}
+  .res-foto{aspect-ratio:4/4}
+  .diag-foto{aspect-ratio:4/3;order:-1}
+}
 
 @media (max-width:960px){
   .reel{aspect-ratio:4/5}
@@ -457,7 +506,7 @@
   <div class="wrap">
     <p class="hero-tag rv">Tijuana, Mexico · For the world</p>
     <h1 class="rv">Tetl Digital: websites and AI that bring customers to your business.</h1>
-    <div class="hero-cta rv"><a class="pill" href="#contacto">Get a quote</a><a class="pill light" href="#trabajo">See our work</a></div>
+    <div class="hero-cta rv"><a class="pill" href="#empezar">Get a free assessment</a><a class="pill light" href="#trabajo">See our work</a></div>
   </div>
 </section>
 
@@ -708,6 +757,23 @@
   </div>
 </section>
 
+<section class="sec res2" id="resultados">
+  <div class="wrap res-grid">
+    <figure class="res-foto rv"><img class="res-img" src="../img/gente/datos-equipo-900.webp" srcset="../img/gente/datos-equipo-560.webp 560w, img/gente/datos-equipo-900.webp 900w" sizes="(max-width:900px) 92vw, 44vw" alt="Person reviewing their business's customers and results on a transparent screen" width="900" height="1125" loading="lazy">
+      <figcaption><b>+ customers</b><span>measured every month in your report</span></figcaption>
+    </figure>
+    <div>
+      <span class="label rv">What changes in your business</span>
+      <h2 class="rv">More customers. Less work. Everything measured.</h2>
+      <ol class="res-list">
+        <li class="rv"><i>01</i><div><h3>Customers who find you</h3><p>Your website, your ads and your Google profile work together so people find you when they search, in ChatGPT and Gemini too.</p></div></li>
+        <li class="rv"><i>02</i><div><h3>Nobody goes unanswered</h3><p>An AI agent answers on WhatsApp at any hour, and every message lands in your follow-up dashboard.</p></div></li>
+        <li class="rv"><i>03</i><div><h3>Decisions based on real data</h3><p>Every month you know how many visits, messages and customers each dollar brought in. No guessing.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section class="logos" aria-label="Clients">
   <div class="wrap">
     <div class="logo-grid rv">
@@ -851,6 +917,17 @@
   </div>
 </section>
 
+<section class="sec" id="empezar">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Choose how to start</h2><span class="label">Three paths, one team</span></div>
+    <div class="paths">
+      <article class="path rv"><span class="chip">Starting point</span><h3>Free assessment</h3><p>We review your website, your Google profile, your ads and how customers reach you. We show you what's costing you customers and what to fix first.</p><b>Ideal if you don't know where to start</b><a class="pill" href="#contacto" data-interes="Diagnóstico gratis">Get an assessment</a></article>
+      <article class="path rv"><span class="chip">Per project</span><h3>We build it</h3><p>Website, AI agent, follow-up dashboard or optimizer, custom-built. Fixed quote: 50% to start and 50% on delivery.</p><b>Ideal if you already know what you need</b><a class="pill light" href="#contacto" data-interes="Página web nueva">Get a quote</a></article>
+      <article class="path hot rv"><span class="chip">Monthly</span><h3>We stay with you</h3><p>Hosting with TZANIX, updates, advertising, AI visibility and your results report. Your business grows month after month without worrying about the technical side.</p><b>Ideal for growing without hiring anyone</b><a class="pill light" href="#contacto" data-interes="Plan mensual">Let's talk about the plan</a></article>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="cotizar">
   <div class="wrap">
     <div class="sec-head rv"><h2>A quote made for you</h2><span class="label">No fine print</span></div>
@@ -889,6 +966,18 @@
   </div>
 </section>
 
+<section class="diag">
+  <div class="wrap"><div class="diag-grid">
+    <div class="rv">
+      <span class="label">Free assessment</span>
+      <h2>Ready to stop losing customers?</h2>
+      <p>Stop guessing what's broken. We review your website, your ads and your WhatsApp, and give you a clear plan of what to fix first. Free and with no commitment.</p>
+      <a class="pill" href="#contacto" data-interes="Diagnóstico gratis">Get a free assessment</a>
+    </div>
+    <figure class="diag-foto rv"><img class="diag-img" src="../img/gente/ia-mano-900.webp" srcset="../img/gente/ia-mano-560.webp 560w, img/gente/ia-mano-900.webp 900w" sizes="(max-width:900px) 92vw, 44vw" alt="Hand touching a transparent screen with a customer message and a connection map" width="900" height="1125" loading="lazy"></figure>
+  </div></div>
+</section>
+
 <section class="sec">
   <div class="wrap faq">
     <h2 class="rv">Frequently asked questions</h2>
@@ -917,10 +1006,9 @@
       <form id="form" class="rv">
         <div class="field"><label for="f-nombre">Name</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
         <div class="field"><label for="f-negocio">Business</label><input id="f-negocio" name="negocio" required autocomplete="organization"></div>
-        <div class="field"><label for="f-tipo">What you need</label>
-          <select id="f-tipo" name="tipo"><option>New website</option><option>Rebuild my website</option><option>Management & updates</option><option>Hosting protected by TZANIX</option><option>Ad management</option><option>AI agent</option><option>AI visibility</option><option>Customer follow-up</option><option>Results report</option><option>Optimizer</option><option>Several things</option></select>
-        </div>
-        <div class="form-foot"><small id="note">No commitment.</small><button class="pill" type="submit">Send</button></div>
+        <div class="interes" role="radiogroup" aria-labelledby="f-int"><p id="f-int">What are you interested in?</p><div class="opts"><label><input type="radio" name="tipo" value="Diagnóstico gratis" checked><span>Free assessment</span></label><label><input type="radio" name="tipo" value="Página web nueva"><span>New website</span></label><label><input type="radio" name="tipo" value="Rehacer mi página"><span>Rebuild my website</span></label><label><input type="radio" name="tipo" value="Agente de IA"><span>AI agent</span></label><label><input type="radio" name="tipo" value="Manejo de publicidad"><span>Ad management</span></label><label><input type="radio" name="tipo" value="Visibilidad en IA"><span>AI visibility</span></label><label><input type="radio" name="tipo" value="Seguimiento de clientes"><span>Customer follow-up</span></label><label><input type="radio" name="tipo" value="Alojamiento con TZANIX"><span>Hosting protected by TZANIX</span></label><label><input type="radio" name="tipo" value="Administración y cambios"><span>Management & updates</span></label><label><input type="radio" name="tipo" value="Plan mensual"><span>Monthly plan</span></label><label><input type="radio" name="tipo" value="Aún no estoy seguro"><span>Not sure yet</span></label></div></div>
+        <div class="field"><label for="f-detalle">Tell us about your business (optional)</label><textarea id="f-detalle" name="detalle" rows="3" maxlength="600"></textarea></div>
+        <div class="form-foot"><small id="note">No commitment. By sending you accept our <a href="aviso-de-privacidad.html">privacy notice</a>.</small><button class="pill" type="submit">Send request</button></div>
       </form>
     </div>
   </div>
@@ -930,12 +1018,13 @@
   <div class="wrap">
     <div class="foot-grid">
       <div><h4>Tetl Digital</h4><a href="#trabajo">Work</a><a href="#servicios">Services</a><a href="#proceso">Process</a><a href="#nosotros">About</a></div>
+      <div><h4>Services</h4><a href="#servicios">Website</a><a href="#servicios">AI agent</a><a href="#servicios">Advertising</a><a href="#tzanix">Hosting protected by TZANIX</a><a href="#empezar">Free assessment</a></div>
       <div><h4>Contact</h4><a data-correo href="#"></a><a data-tel href="#"></a><a href="#contacto">Write to us</a></div>
       <div><h4>Location</h4><address>Tijuana, Baja California<br>Mexico · minutes from San Diego</address></div>
       <div data-redes><h4>Social</h4><a data-red="instagram" href="#">Instagram</a><a data-red="facebook" href="#">Facebook</a><a data-red="linkedin" href="#">LinkedIn</a><a data-red="github" href="#">GitHub</a></div>
     </div>
     <svg class="big" viewBox="0 0 687 204.3" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M57.1 204.3 L57.1 60.7 L83.8 42.3 L0.1 42.3 L0.1 0 L163.7 0 L163.7 42.3 L106.5 42.3 L106.5 181.1 Z M191.1 204.3 L191.1 0 L332.3 0 L332.3 42.3 L239.9 42.3 L239.9 101.9 L259.7 81.1 L324.2 81.1 L305.7 123.3 L240.2 123.3 L240.2 162.6 L339.3 162.6 L322.7 204.3 Z M549.6 204.3 L549.6 23.6 L598.5 0 L598.5 146.6 L578.1 162.6 L687.1 162.6 L669.1 204.3 Z M417 204.3 L417 60.7 L442.8 42.3 L360 42.3 L360 0 L523.1 0 L523.1 42.3 L466 42.3 L466 181.1 Z"/></svg>
-    <div class="legal"><span>© <span data-yr></span> Tetl Digital · Websites, AI & servers</span><span class="tagline">Made on the border to compete globally · Est. Tijuana, Mexico</span></div>
+    <div class="legal"><span>© <span data-yr></span> Tetl Digital · Websites, AI & servers</span><a href="aviso-de-privacidad.html">Privacy notice</a><span class="tagline">Made on the border to compete globally · Est. Tijuana, Mexico</span></div>
   </div>
 </footer>
 <script src="../tetl.js"></script>

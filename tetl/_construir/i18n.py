@@ -7,7 +7,7 @@ from en_tr import EN
 SITE = 'https://aureasystems.mx'   # dominio público: vistas previas, canonical y hreflang
 B = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sitio', '')
 S = os.path.dirname(os.path.abspath(__file__))
-PAGES = ['index.html', 'casos/aliado-zona-este.html', 'casos/bigs-lawn-service.html']
+PAGES = ['index.html', 'aviso-de-privacidad.html', 'casos/aliado-zona-este.html', 'casos/bigs-lawn-service.html']
 DEMO_EN = json.load(open(S + '/demo_en.json'))
 missing = set()
 
