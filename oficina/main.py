@@ -976,6 +976,16 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
             for tabla, claves in llaves.items():
                 for r in c.get(tabla) or []:
                     r = {k: v for k, v in r.items() if k in COLUMNAS[tabla]}
+                    if tabla == "cobros" and r.get("concepto") and not r.get("pagado_el"):
+                        # Un cobro pendiente con el mismo concepto se actualiza (fecha, monto) en vez de duplicarse
+                        pend = db.one("SELECT id FROM cobros WHERE cliente_id=? AND concepto=? AND (pagado_el IS NULL OR pagado_el='')",
+                                      (cid, r["concepto"]))
+                        if pend:
+                            db.update("cobros", pend["id"], {k: v for k, v in r.items() if k in ("fecha", "monto", "moneda", "notas")})
+                            continue
+                        if db.one("SELECT id FROM cobros WHERE cliente_id=? AND concepto=?", (cid, r["concepto"])):
+                            continue   # ya está pagado: no se toca
+
                     if all(r.get(k) for k in claves) and not db.one(
                             f"SELECT id FROM {tabla} WHERE cliente_id=? AND " + " AND ".join(f"{k}=?" for k in claves), (cid, *[r[k] for k in claves])):
                         db.insert(tabla, r, cliente_id=cid)

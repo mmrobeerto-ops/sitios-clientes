@@ -222,3 +222,17 @@ def test_servicio_incluido_no_se_cobra_doble(ofi):
     ficha = ofi.get("/clientes/bigs").text
     assert "$3,000 MXN – $5,000 MXN" in ficha and "sin tarifa ligada: no entran" not in ofi.get("/cobros").text
     assert "Mensualidad " + hoy_[:7] + " · Alojamiento" not in ficha
+
+
+def test_importar_actualiza_cobro_pendiente_sin_duplicar(tmp_path):
+    from oficina.db import DB
+    app = create_app(str(tmp_path / "c.db"))
+    cobro = {"fecha": "2026-11-26", "concepto": "Mensualidad 2026-11 · Manejo de publicidad", "monto": 199, "moneda": "USD"}
+    app.state.importar({"clientes": [{"slug": "bigs", "nombre": "BIG'S", "cobros": [cobro]}]})
+    app.state.importar({"clientes": [{"slug": "bigs", "nombre": "BIG'S", "cobros": [{**cobro, "fecha": "2026-11-30", "monto": 249}]}]})
+    db = DB(str(tmp_path / "c.db"))
+    filas = db.all("SELECT fecha, monto FROM cobros")
+    assert [(f["fecha"], f["monto"]) for f in filas] == [("2026-11-30", 249)]
+    db.run("UPDATE cobros SET pagado_el='2026-12-01'")
+    app.state.importar({"clientes": [{"slug": "bigs", "nombre": "BIG'S", "cobros": [{**cobro, "monto": 1}]}]})
+    assert [f["monto"] for f in db.all("SELECT monto FROM cobros")] == [249]   # lo pagado no se toca
