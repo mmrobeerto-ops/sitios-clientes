@@ -11,6 +11,10 @@ y las contraseñas **nunca** se guardan aquí (ver "Dónde vive cada cosa").
 | [FALLAS.md](FALLAS.md) | Qué hacer si una página se cae o algo falla, con los comandos |
 | [plantilla-cliente/](plantilla-cliente/) | Carpeta modelo para cada cliente nuevo (ficha, bitácora, cobros, accesos) |
 
+**La Oficina** (tu panel privado, en tu servidor): clientes, servicios con su checklist, bitácora, cobros, tarifas,
+estas guías y "Revisar páginas". Los datos viven **solo en el servidor**, nunca en GitHub.
+Se instala una vez con `deploy/servidor/instalar-oficina.sh` (ver la sección 5).
+
 ---
 
 ## 1. El modelo de negocio
@@ -53,7 +57,7 @@ Las tres etapas del sistema (las mismas de la página):
 | Motor de páginas, instaladores, esta guía | Este repo (`sitios-clientes`) | Público |
 | Contenido de cada cliente (textos, fotos, logo) | Un repo por cliente (`bigs-lawn-`, `didialiado`…) | Según el repo |
 | Lista técnica de clientes (dominio, servidor, puerto) | [`CLIENTES.md`](../CLIENTES.md) | Público, sin datos sensibles |
-| **Ficha de cada cliente, bitácora de trabajos, cobros, tarifas** | **Lugar privado** (ver abajo) | Solo tú |
+| **Ficha de cada cliente, bitácora de trabajos, cobros, tarifas** | **La Oficina** (panel privado en el servidor) | Solo tú |
 | **Contraseñas, llaves, accesos** | **Gestor de contraseñas** (Bitwarden, gratis) | Solo tú |
 | Página en vivo y sus datos | Servidor `sitios-sfo` (167.99.160.90): `/opt/sitios/<slug>` y `/var/lib/sitios/<slug>` | Servidor |
 | Copias de seguridad diarias | Servidor: `/var/backups/sitios/<slug>` (14 días) | Servidor |
@@ -80,11 +84,11 @@ Se usa igual en el servidor (`sitio-bigs`), en Bitwarden, en su carpeta privada 
 
 1. **Primer contacto.** Revisión gratis de 10 minutos de su página o su ficha de Google. Anota qué necesita.
 2. **Cotización cerrada.** Elige servicios con la tarifa privada, manda la cotización y pide el 50 %.
-3. **Alta.** Copia [`plantilla-cliente/`](plantilla-cliente/) a su carpeta privada con su slug, llena la ficha y
-   crea su carpeta en Bitwarden. Mándale el [`CUESTIONARIO_CLIENTE.md`](../CUESTIONARIO_CLIENTE.md).
-4. **Construcción.** Sigue el paso a paso del servicio en [`servicios/`](servicios/). Anota en su bitácora lo que se hace.
-5. **Entrega.** Revisa la lista de entrega del servicio, agrega su fila a `CLIENTES.md`, cobra el otro 50 %.
-6. **Mensualidad.** Cada mes: reporte, cambios pedidos, revisión de que todo funcione, cobro. Todo en su bitácora.
+3. **Alta.** En la Oficina: **+ Cliente nuevo**, llena su ficha y agrega sus servicios (cada uno crea su
+   checklist con los pasos de su guía). Crea su carpeta en Bitwarden con el mismo slug. Mándale el [`CUESTIONARIO_CLIENTE.md`](../CUESTIONARIO_CLIENTE.md).
+4. **Construcción.** Ve palomeando su checklist en la Oficina. Anota en su bitácora lo que se hace.
+5. **Entrega.** Checklist completo, agrega su fila a `CLIENTES.md`, cobra el otro 50 % (Cobros → Marcar pagado).
+6. **Mensualidad.** Cada mes: **Generar cobro del mes** en su ficha, reporte, cambios pedidos. Todo en su bitácora.
 
 ---
 
@@ -104,3 +108,21 @@ Si dice `TODO BIEN ✓`, listo. Si no, ve a [FALLAS.md](FALLAS.md).
 - Actualizar el servidor una vez al mes: `apt update && apt upgrade -y` (de noche, y después correr el diagnóstico).
 
 **Cada año:** renovar dominios (GoDaddy avisa) y revisar tarifas.
+
+---
+
+## 5. Instalar la Oficina (una sola vez)
+
+1. En el DNS de `aureasystems.mx` (GoDaddy): registro **A** `oficina` → `167.99.160.90`.
+2. En el servidor, como root:
+   ```bash
+   git -C /root/sitios-clientes pull
+   OFICINA_USER=tu-usuario bash /root/sitios-clientes/deploy/servidor/instalar-oficina.sh oficina.aureasystems.mx tu@correo.com
+   ```
+3. Al final imprime la contraseña **una sola vez**: guárdala en Bitwarden.
+4. Entra a `https://oficina.aureasystems.mx` → **Respaldo → Importar** y pega el archivo inicial que te preparó Claude.
+
+Para actualizarla después de un cambio: `git -C /root/sitios-clientes pull` y vuelve a correr el mismo comando
+(no toca tus datos ni tu contraseña). Copia diaria en `/var/backups/oficina` (30 días); de vez en cuando,
+**Respaldo → Descargar** para tener una copia fuera del servidor.
+

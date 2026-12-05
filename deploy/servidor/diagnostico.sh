@@ -92,6 +92,15 @@ for CONF in /etc/nginx/sites-available/sitio-*.conf; do
   [ -d "/opt/sitios/$SLUG/.git" ] && echo "   Código: $(git -C "/opt/sitios/$SLUG" log -1 --format='%h %ad %s' --date=short 2>/dev/null | cut -c1-90)"
 done
 
+if [ -f /etc/systemd/system/oficina.service ] && [ -z "$SOLO" ]; then
+  echo
+  echo "-- Oficina de Tetl (panel privado)"
+  if systemctl is-active --quiet oficina; then bien "servicio oficina corriendo"; else mal "La oficina está APAGADA (systemctl restart oficina)"; fi
+  OB="$(find /var/backups/oficina -maxdepth 1 -name 'oficina-*.db' -printf '%T@ %p\n' 2>/dev/null | sort -nr | awk 'NR==1{print $2}')"
+  if [ -z "$OB" ]; then mal "La oficina no tiene copias en /var/backups/oficina"
+  else H=$(( ( $(date +%s) - $(stat -c %Y "$OB") ) / 3600 )); [ "$H" -le 30 ] && bien "última copia de la oficina hace ${H} h" || mal "La última copia de la oficina tiene ${H} h"; fi
+fi
+
 echo
 echo "== Renovación automática de HTTPS"
 if systemctl list-timers 2>/dev/null | grep -q certbot; then bien "certbot.timer activo"; else mal "No está programada la renovación de certificados (certbot.timer)"; fi

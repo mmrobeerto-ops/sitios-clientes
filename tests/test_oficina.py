@@ -1,0 +1,135 @@
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from oficina import md
+from oficina.main import create_app
+
+H = {"origin": "http://testserver"}
+
+
+@pytest.fixture
+def ofi(tmp_path, monkeypatch):
+    monkeypatch.setenv("OFICINA_USER", "martin")
+    monkeypatch.setenv("OFICINA_PASSWORD", "clave-de-prueba")
+    monkeypatch.setenv("OFICINA_SECRET", "secreto-de-prueba")
+    app = create_app(str(tmp_path / "o.db"))
+    with TestClient(app) as c:
+        c.app_ = app
+        yield c
+
+
+def entrar(c, clave="clave-de-prueba"):
+    return c.post("/login", data={"usuario": "Martin", "clave": clave}, headers=H, follow_redirects=False)
+
+
+def test_sin_sesion_manda_al_login(ofi):
+    r = ofi.get("/", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/login"
+    assert ofi.post("/clientes", data={"nombre": "x", "slug": "x"}, headers=H).status_code == 401
+    assert ofi.get("/exportar", follow_redirects=False).status_code == 303
+
+
+def test_login_malo_y_bueno(ofi):
+    r = entrar(ofi, "mala")
+    assert "incorrectos" in r.headers["location"]
+    r = entrar(ofi)
+    assert r.status_code == 303 and r.headers["location"] == "/"
+    assert "samesite=strict" in r.headers["set-cookie"].lower() and "httponly" in r.headers["set-cookie"].lower()
+    r = ofi.get("/")
+    assert r.status_code == 200 and "Clientes activos" in r.text and r.headers["x-robots-tag"].startswith("noindex")
+
+
+def test_demasiados_intentos(ofi):
+    for _ in range(6):
+        entrar(ofi, "mala")
+    assert "Demasiados" in entrar(ofi).headers["location"]
+
+
+def test_rechaza_formularios_de_otro_sitio(ofi):
+    entrar(ofi)
+    r = ofi.post("/clientes", data={"nombre": "X", "slug": "x"}, headers={"origin": "https://malo.example"})
+    assert r.status_code == 403
+
+
+def test_cliente_servicio_checklist_trabajo_y_cobro(ofi):
+    entrar(ofi)
+    r = ofi.post("/clientes", data={"nombre": "Big's <Lawn>", "slug": "bigs", "estado": "activo", "dominio": "https://bigslawn.com/"}, headers=H)
+    assert r.status_code == 200 and "Big&#x27;s &lt;Lawn&gt;" in r.text and "<Lawn>" not in r.text   # se escapa
+    db = ofi.app_.state.db
+    assert db.one("SELECT dominio FROM clientes")["dominio"] == "bigslawn.com"
+    # Servicio con su checklist sacado de la guía
+    ofi.post("/clientes/bigs/servicios", data={"servicio": "web", "precio": "12000", "moneda": "MXN", "estado": "entregado", "checklist": "1"}, headers=H)
+    ofi.post("/clientes/bigs/servicios", data={"servicio": "alojamiento", "precio": "600", "moneda": "MXN", "estado": "activo"}, headers=H)
+    tareas = db.all("SELECT * FROM tareas")
+    assert len(tareas) >= 8 and any("Diagnóstico" in t["texto"] for t in tareas)
+    ofi.post(f"/tareas/{tareas[0]['id']}/marcar", headers=H)
+    assert db.one("SELECT hecho FROM tareas WHERE id=?", (tareas[0]["id"],))["hecho"] == 1
+    # Bitácora y cobros
+    ofi.post("/clientes/bigs/trabajos", data={"fecha": "2026-12-01", "descripcion": "Cambié precios", "tipo": "Cambio menor", "minutos": "20"}, headers=H)
+    ofi.post("/clientes/bigs/cobros", data={"fecha": "2026-12-01", "concepto": "Página, anticipo", "monto": "6000", "moneda": "MXN"}, headers=H)
+    ofi.post("/clientes/bigs/cobrar-mes", headers=H)
+    ofi.post("/clientes/bigs/cobrar-mes", headers=H)          # no duplica
+    assert db.one("SELECT COUNT(*) n FROM cobros")["n"] == 2
+    ficha = ofi.get("/clientes/bigs").text
+    assert "Cambié precios" in ficha and "$6,600 MXN" in ficha and "$600 MXN" in ficha
+    b = db.one("SELECT id FROM cobros WHERE concepto LIKE 'Página%'")
+    ofi.post(f"/cobros/{b['id']}/pagado", data={"forma": "Transferencia"}, headers=H)
+    assert "$600 MXN" in ofi.get("/cobros").text
+    assert "Cobrado este mes" in ofi.get("/").text
+
+
+def test_accesos_no_tiene_campo_de_contrasena(ofi):
+    entrar(ofi)
+    ofi.post("/clientes", data={"nombre": "DiDi", "slug": "didi"}, headers=H)
+    ficha = ofi.get("/clientes/didi").text
+    assert 'type="password"' not in ficha and "Bitwarden" in ficha
+
+
+def test_exportar_e_importar(ofi, tmp_path, monkeypatch):
+    entrar(ofi)
+    datos = {"tarifas": [{"concepto": "Sitio de 4 a 6 secciones", "tipo": "proyecto", "desde": 8000, "hasta": 15000, "moneda": "MXN"}],
+             "clientes": [{"slug": "didi", "nombre": "Aliado Zona Este", "estado": "activo", "dominio": "didialiadotijuana.com",
+                           "servicios": [{"servicio": "agente", "tipo": "proyecto", "estado": "entregado", "precio": 0, "moneda": "MXN",
+                                          "tareas": [{"texto": "Probar 20 conversaciones", "hecho": 1}]}],
+                           "trabajos": [{"fecha": "2026-12-03", "descripcion": "Página nueva", "tipo": "Proyecto"}]}]}
+    r = ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)
+    assert r.status_code == 200 and "Importado" in r.text
+    ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)     # dos veces no duplica
+    db = ofi.app_.state.db
+    assert db.one("SELECT COUNT(*) n FROM trabajos")["n"] == 1 and db.one("SELECT COUNT(*) n FROM servicios")["n"] == 1
+    assert db.one("SELECT COUNT(*) n FROM tarifas")["n"] == 1
+    assert "$8,000 MXN" in ofi.get("/tarifas").text
+    out = ofi.get("/exportar").json()
+    assert out["clientes"][0]["servicios"][0]["tareas"][0]["texto"] == "Probar 20 conversaciones"
+    # El respaldo se puede cargar en un panel vacío
+    monkeypatch.setenv("OFICINA_PASSWORD", "clave-de-prueba")
+    with TestClient(create_app(str(tmp_path / "otra.db"))) as c2:
+        entrar(c2)
+        c2.post("/importar", data={"datos": json.dumps(out)}, headers=H)
+        assert "Aliado Zona Este" in c2.get("/clientes").text
+    assert ofi.post("/importar", data={"datos": "no es json"}, headers=H).status_code == 400
+
+
+def test_borrar_cliente_pide_confirmar(ofi):
+    entrar(ofi)
+    ofi.post("/clientes", data={"nombre": "Prueba", "slug": "prueba"}, headers=H)
+    assert ofi.post("/clientes/prueba/borrar", data={"confirmar": "otra"}, headers=H).status_code == 400
+    ofi.post("/clientes/prueba/borrar", data={"confirmar": "prueba"}, headers=H)
+    assert ofi.get("/clientes/prueba").status_code == 404
+
+
+def test_guias_se_ven_y_no_salen_de_operacion(ofi):
+    entrar(ofi)
+    r = ofi.get("/guias/FALLAS")
+    assert r.status_code == 200 and "diagnostico.sh" in r.text and "<pre><code>" in r.text
+    assert ofi.get("/guias/servicios").status_code == 200
+    assert "Antes de entregar" in ofi.get("/guias/servicios/pagina-web").text
+    assert ofi.get("/guias/../CLAUDE").status_code == 404
+    assert ofi.get("/guias/..%2F..%2Fetc%2Fpasswd").status_code == 404
+
+
+def test_markdown_escapa_html():
+    out = md.render("Hola <script>alert(1)</script> **bien** [x](javascript:alert(1))")
+    assert "<script>" not in out and "<b>bien</b>" in out and "javascript:" not in out

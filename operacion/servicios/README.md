@@ -18,5 +18,5 @@ antes de entregar y qué se hace cada mes.** Lo que se cobra está en la tarifa 
 Los 🟡 se pueden vender, pero el primer cliente que los compre paga la construcción de la herramienta,
 y desde ahí ya queda para todos.
 
-**Antes de empezar cualquier servicio:** el cliente ya pagó el 50 %, ya tiene su carpeta privada (copia de
-[`plantilla-cliente/`](../plantilla-cliente/)) y su carpeta en Bitwarden con el mismo slug.
+**Antes de empezar cualquier servicio:** el cliente ya pagó el 50 %, ya está en la Oficina con este
+servicio agregado (eso crea su checklist con estos pasos) y tiene su carpeta en Bitwarden con el mismo slug.

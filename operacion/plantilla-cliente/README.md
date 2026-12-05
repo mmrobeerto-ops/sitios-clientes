@@ -1,5 +1,8 @@
 # Carpeta de un cliente (plantilla)
 
+> Lo normal es llevar todo esto en **la Oficina** (panel privado). Esta plantilla queda para quien prefiera
+> archivos, o para guardar contratos y logos originales junto a la ficha.
+
 Copia esta carpeta **a tu lugar privado** (nunca a este repo, que es público) con el slug del cliente:
 
 ```

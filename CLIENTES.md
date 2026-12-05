@@ -3,6 +3,8 @@
 Una fila por página web. Sin contraseñas aquí: esas van en el gestor de contraseñas.
 Cómo se opera todo (alta de clientes, servicios paso a paso, fallas): [`operacion/`](operacion/README.md).
 
+**Ficha, bitácora y cobros de cada cliente:** en la Oficina (panel privado, `instalar-oficina.sh`), no aquí.
+
 **¿Algo falla?** En el servidor: `bash /root/sitios-clientes/deploy/servidor/diagnostico.sh` y sigue [`operacion/FALLAS.md`](operacion/FALLAS.md).
 
 | Cliente | Carpeta | Dominio | Servidor | Puerto | Estado |
