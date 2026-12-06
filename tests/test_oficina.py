@@ -249,3 +249,36 @@ def test_importar_puede_quitar_cobros_pendientes(tmp_path):
     app.state.importar({"clientes": [{"slug": "d", "nombre": "D", "cobros": [
         {"concepto": a["concepto"], "quitar": True}, {"concepto": b["concepto"], "quitar": True}]}]})
     assert [f["concepto"] for f in db.all("SELECT concepto FROM cobros")] == [b["concepto"]]   # lo pagado se queda
+
+
+def test_costos_margen_y_calculadora(ofi):
+    entrar(ofi)
+    datos = {"ajustes": {"tipo_cambio": 20, "valor_hora": 100},
+             "tarifas": [{"concepto": "Presencia", "tipo": "mensual", "desde": 700, "moneda": "MXN"},
+                         {"concepto": "Sitio", "tipo": "proyecto", "desde": 10000, "moneda": "MXN"}],
+             "costos": [{"categoria": "fijo", "concepto": "Servidor", "monto": 12, "moneda": "USD", "frecuencia": "mensual"},
+                        {"categoria": "fijo", "concepto": "Dominio propio", "monto": 600, "moneda": "MXN", "frecuencia": "anual"},
+                        {"categoria": "cliente", "concepto": "Espacio en el servidor", "monto": 1.5, "moneda": "USD",
+                         "frecuencia": "mensual", "tarifas": "Presencia"},
+                        {"categoria": "tiempo", "concepto": "Cambios del mes", "monto": 1, "frecuencia": "horas al mes", "tarifas": "Presencia"},
+                        {"categoria": "tiempo", "concepto": "Hacer el sitio", "monto": 20, "frecuencia": "horas (único)", "tarifas": "Sitio"},
+                        {"categoria": "uso", "concepto": "IA por conversación", "monto": 0.1, "moneda": "USD",
+                         "frecuencia": "por uso", "unidad": "conversación"}]}
+    ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)
+    ofi.post("/importar", data={"datos": json.dumps(datos)}, headers=H)   # reemplaza, no duplica
+    db = ofi.app_.state.db
+    assert db.one("SELECT COUNT(*) n FROM costos")["n"] == 6
+    r = ofi.get("/costos")
+    assert r.status_code == 200
+    assert "$290 MXN" in r.text            # fijos: 12 USD × 20 + 600/12
+    assert "$130 MXN/mes" in r.text        # Presencia: 1.5 × 20 + 1 h × 100
+    assert "81 %" in r.text                # (700 − 130) / 700
+    assert "$2,000 MXN" in r.text and "80 %" in r.text   # Sitio: 20 h × 100
+    cid = db.one("SELECT id FROM costos WHERE concepto='IA por conversación'")["id"]
+    assert "$600 MXN" in ofi.get(f"/costos?u{cid}=300").text   # 300 × 0.1 × 20
+    ofi.post("/costos/ajustes", data={"tipo_cambio": "18", "valor_hora": "100"}, headers=H)
+    assert "$266 MXN" in ofi.get("/costos").text   # 12 × 18 + 50
+    ofi.post("/costos", data={"concepto": "Canva", "categoria": "crecer", "monto": "120", "moneda": "USD", "frecuencia": "anual"}, headers=H)
+    assert "Canva" in ofi.get("/costos").text and "$266 MXN" in ofi.get("/costos").text   # "para crecer" no suma a los fijos
+    out = ofi.get("/exportar").json()
+    assert len(out["costos"]) == 7 and float(out["ajustes"]["tipo_cambio"]) == 18

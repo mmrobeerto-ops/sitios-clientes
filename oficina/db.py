@@ -48,6 +48,13 @@ CREATE TABLE IF NOT EXISTS tarifas (
   servicio TEXT DEFAULT '', concepto TEXT NOT NULL, tipo TEXT DEFAULT 'proyecto',
   desde REAL DEFAULT 0, hasta REAL DEFAULT 0, moneda TEXT DEFAULT 'MXN', notas TEXT DEFAULT '', orden INTEGER DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS costos (
+  id INTEGER PRIMARY KEY,
+  categoria TEXT DEFAULT 'fijo', concepto TEXT NOT NULL, proveedor TEXT DEFAULT '',
+  monto REAL DEFAULT 0, moneda TEXT DEFAULT 'USD', frecuencia TEXT DEFAULT 'mensual', unidad TEXT DEFAULT '',
+  tarifas TEXT DEFAULT '', notas TEXT DEFAULT '', orden INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT DEFAULT '');
 """
 
 # Columnas que se pueden escribir desde formularios o al importar (todo lo demás se ignora)
@@ -60,6 +67,10 @@ COLUMNAS = {
     "trabajos": ["fecha", "descripcion", "tipo", "minutos", "cobrable"],
     "cobros": ["fecha", "concepto", "monto", "moneda", "pagado_el", "forma", "notas"],
     "tarifas": ["servicio", "concepto", "tipo", "desde", "hasta", "moneda", "notas", "orden"],
+    # categoria: fijo (lo pagas aunque no haya clientes) · cliente (por cada cliente) · uso (por conversación, mensaje…)
+    #            crecer (lo que tendrías que contratar para proyectos más grandes)
+    # tarifas: conceptos de tarifas separados por ";" a los que se suma este costo (para el margen)
+    "costos": ["categoria", "concepto", "proveedor", "monto", "moneda", "frecuencia", "unidad", "tarifas", "notas", "orden"],
 }
 
 

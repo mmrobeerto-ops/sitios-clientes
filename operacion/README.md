@@ -8,6 +8,7 @@ y las contraseñas **nunca** se guardan aquí (ver "Dónde vive cada cosa").
 |---|---|
 | [README.md](README.md) | Modelo de negocio, organización y rutina (este archivo) |
 | [servicios/](servicios/) | Paso a paso de cada servicio que vendemos, de la venta a la entrega |
+| [costos.md](costos.md) | Qué nos cuesta dar cada servicio, dónde se paga y qué agentes se pueden vender (montos en la Oficina → Costos) |
 | [FALLAS.md](FALLAS.md) | Qué hacer si una página se cae o algo falla, con los comandos |
 | [plantilla-cliente/](plantilla-cliente/) | Carpeta modelo para cada cliente nuevo (ficha, bitácora, cobros, accesos) |
 

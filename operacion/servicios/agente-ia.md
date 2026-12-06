@@ -7,6 +7,8 @@ Aliado Zona Este (DiDi).
 ## Costos que hay que cubrir (dilos en la cotización)
 - **API de WhatsApp (Meta):** cobra por conversación. Va a nombre del cliente o lo incluimos en su mensualidad.
 - **API del modelo de IA:** cobra por uso. Se incluye en la mensualidad del agente con un límite razonable.
+- Qué agentes se pueden vender, qué modelo usa cada uno y cuánto cuesta su consumo: [costos.md](../costos.md)
+  y la calculadora de la Oficina → Costos.
 
 ## Qué pedirle al cliente
 - Un número de teléfono **que no esté usando en WhatsApp normal** (o pasar el suyo a WhatsApp Business API).

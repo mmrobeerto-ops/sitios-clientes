@@ -1,6 +1,6 @@
 """Oficina de Tetl: el panel privado del estudio.
 
-Clientes (ficha, accesos, servicios con su checklist, bitácora de trabajos, cobros), tarifas,
+Clientes (ficha, accesos, servicios con su checklist, bitácora de trabajos, cobros), tarifas, costos,
 las guías de operacion/ y una revisión en vivo de las páginas de los clientes.
 
 Arranque (lo hace instalar-oficina.sh):
@@ -268,7 +268,7 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         return r
 
     def pagina(titulo, cuerpo, activo=""):
-        nav = [("/", "Inicio"), ("/clientes", "Clientes"), ("/cobros", "Cobros"), ("/tarifas", "Tarifas"),
+        nav = [("/", "Inicio"), ("/clientes", "Clientes"), ("/cobros", "Cobros"), ("/tarifas", "Tarifas"), ("/costos", "Costos"),
                ("/guias", "Guías"), ("/revisar", "Revisar páginas"), ("/respaldo", "Respaldo")]
         links = "".join(f'<a class="nav{" on" if activo == h else ""}" href="{h}">{t}</a>' for h, t in nav)
         return HTMLResponse(f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -878,6 +878,171 @@ Proyectos: 50 % al empezar y 50 % al entregar. Mensualidades: una por mes desde 
         db.delete("tarifas", rid)
         return RedirectResponse("/tarifas", status_code=303)
 
+    # ------------------------------------------------------------------ costos (lo que le cuesta al estudio dar cada servicio)
+    CATEGORIAS_COSTO = [
+        ("fijo", "Fijos del estudio", "Los pagas aunque no tengas clientes."),
+        ("cliente", "Por cada cliente", "Se suman con cada página o agente nuevo (estimados por cliente)."),
+        ("uso", "Por uso", "Suben con las conversaciones de los agentes y los mensajes de WhatsApp. Usa la calculadora de abajo."),
+        ("tiempo", "Tu tiempo", "Horas que te lleva cada servicio, al valor de tu hora. Es el costo más grande: no lo regales."),
+        ("crecer", "Para crecer u opcional", "Lo que contratarías si llega un proyecto más grande. No entra en los totales."),
+    ]
+    FRECUENCIAS = ["mensual", "anual", "único", "por uso", "horas al mes", "horas (único)"]
+    AJUSTES = {"tipo_cambio": ("Tipo de cambio (MXN por 1 USD)", 18.0), "valor_hora": ("Valor de tu hora (MXN)", 250.0)}
+
+    def ajuste(clave):
+        r = db.one("SELECT valor FROM ajustes WHERE clave=?", (clave,))
+        try:
+            return float(r["valor"]) if r and r["valor"] not in ("", None) else AJUSTES[clave][1]
+        except ValueError:
+            return AJUSTES[clave][1]
+
+    def a_mxn(monto, moneda, tc):
+        return float(monto or 0) * (tc if moneda == "USD" else 1)
+
+    def costo_mxn(c, tc, hora):
+        """(al mes, una vez) en MXN de un renglón de costos."""
+        f, m = c["frecuencia"], float(c["monto"] or 0)
+        if f == "mensual":
+            return a_mxn(m, c["moneda"], tc), 0
+        if f == "anual":
+            return a_mxn(m, c["moneda"], tc) / 12, 0
+        if f == "horas al mes":
+            return m * hora, 0
+        if f in ("único", "horas (único)"):
+            return 0, (m * hora if f == "horas (único)" else a_mxn(m, c["moneda"], tc))
+        return 0, 0   # por uso: depende de cuánto se use (calculadora)
+
+    def pesos(v):
+        return dinero(round(v), "MXN")
+
+    def texto_costo(c):
+        f = c["frecuencia"]
+        if f.startswith("horas"):
+            return f'{float(c["monto"] or 0):g} h{"/mes" if f == "horas al mes" else ""}'
+        if not float(c["monto"] or 0):
+            return '<span class="pill ok">gratis</span>'
+        suf = {"mensual": "/mes", "anual": "/año", "único": " una vez", "por uso": f' por {e(c["unidad"] or "uso")}'}.get(f, "")
+        return dinero(c["monto"], c["moneda"]) + suf
+
+    @app.get("/costos", response_class=HTMLResponse)
+    def costos(request: Request):
+        tc, hora = ajuste("tipo_cambio"), ajuste("valor_hora")
+        cs = db.all("SELECT * FROM costos ORDER BY orden, id")
+        q = request.query_params
+        secciones, fijo_mes = "", 0
+        for cat, titulo, ayuda in CATEGORIAS_COSTO:
+            filas = ""
+            for c in [c for c in cs if c["categoria"] == cat]:
+                mes, una = costo_mxn(c, tc, hora)
+                if cat == "fijo":
+                    fijo_mes += mes
+                equiv = pesos(mes) + "/mes" if mes else (pesos(una) + " una vez" if una else "—")
+                filas += f"""<tr><td><b>{e(c['concepto'])}</b><br><span class="muted">{e(c['proveedor'])}</span></td><td>{texto_costo(c)}</td>
+<td>{equiv if c['frecuencia'] != 'por uso' else '<span class="muted">calculadora</span>'}</td><td class="muted">{e(c['notas'])}{('<br>Va en: ' + e(c['tarifas'].replace(';', ' · '))) if c['tarifas'] else ''}</td>
+<td><details><summary class="muted" style="cursor:pointer">Editar</summary>{form_costo(c, f"/costos/{c['id']}", "Guardar")}
+<form method="post" action="/costos/{c['id']}/borrar" style="margin-top:6px"><button class="del" type="submit">Borrar</button></form></details></td></tr>"""
+            if filas:
+                secciones += (f'<h2>{titulo}</h2><p class="muted">{ayuda}</p><div class="tabla"><table><tr><th>Qué</th><th>Cuesta</th>'
+                              f'<th>En pesos</th><th>Notas</th><th></th></tr>{filas}</table></div>')
+        # Calculadora de uso
+        uso, total_uso, filas_u = [c for c in cs if c["frecuencia"] == "por uso"], 0, ""
+        for c in uso:
+            try:
+                n = max(float(q.get(f"u{c['id']}") or 0), 0)
+            except ValueError:
+                n = 0
+            sub = a_mxn(c["monto"], c["moneda"], tc) * n
+            total_uso += sub
+            filas_u += (f'<tr><td>{e(c["concepto"])}<br><span class="muted">{texto_costo(c)}</span></td>'
+                        f'<td><input name="u{c["id"]}" type="number" min="0" step="1" value="{n:g}" style="max-width:110px"> {e(c["unidad"])}s</td><td>{pesos(sub)}</td></tr>')
+        calc = (f"""<h2>Calculadora: ¿cuánto me va a costar este agente?</h2><p class="muted">Escribe cuántas conversaciones o mensajes al mes esperas.
+Una conversación ≈ 6 mensajes del cliente con sus respuestas.</p><form method="get" action="/costos#calc" id="calc"><div class="tabla"><table>
+<tr><th>Qué</th><th>Cuántos al mes</th><th>Cuesta</th></tr>{filas_u}<tr><td><b>Total al mes</b></td><td><button class="mini" type="submit">Calcular</button></td><td><b>{pesos(total_uso)}</b></td></tr></table></div></form>""" if uso else "")
+        # Márgenes por tarifa
+        filas_m = ""
+        for t in db.all("SELECT * FROM tarifas ORDER BY tipo DESC, orden, id"):
+            ligados = [c for c in cs if t["concepto"] in [x.strip() for x in (c["tarifas"] or "").split(";")]]
+            if not ligados:
+                continue
+            precio = a_mxn(t["desde"], t["moneda"], tc)
+            mensual = t["tipo"] == "mensual"
+            costo = sum(costo_mxn(c, tc, hora)[0 if mensual else 1] for c in ligados)
+            gan = precio - costo
+            pct = (gan / precio * 100) if precio else 0
+            cls = "ok" if pct >= 50 else "warn" if pct >= 25 else "bad"
+            detalle = " · ".join(e(c["concepto"]) for c in ligados)
+            filas_m += (f'<tr><td><b>{e(t["concepto"])}</b><br><span class="muted">{detalle}</span></td><td>{dinero(t["desde"], t["moneda"])}{"/mes" if mensual else ""}</td>'
+                        f'<td>{pesos(costo)}{"/mes" if mensual else ""}</td><td>{pesos(gan)}</td><td><span class="pill {cls}">{pct:.0f} %</span></td></tr>')
+        margen = (f"""<h2>Lo que te queda de cada servicio</h2><p class="muted">Precio de lista menos lo que te cuesta darlo (tu tiempo incluido). Verde: 50 % o más · amarillo: 25–50 % · rojo: menos de 25 %.
+Los planes mensuales cuentan lo de cada mes; los proyectos, lo de una vez.</p><div class="tabla"><table><tr><th>Servicio</th><th>Precio</th><th>Te cuesta</th><th>Te queda</th><th>Margen</th></tr>{filas_m}</table></div>""" if filas_m else "")
+        aj = "".join(f'<label>{lbl}<input name="{k}" type="number" step="0.01" min="0" value="{ajuste(k):g}"></label>' for k, (lbl, _) in AJUSTES.items())
+        cuerpo = f"""<h1>Costos</h1><p class="sub">Lo que te cuesta a ti dar cada servicio: servidor, dominios, IA, WhatsApp y tu tiempo. Privado (no sale en la página).
+Cómo se consigue cada cosa: <a href="/guias/costos">guía de costos</a>.</p>
+<div class="grid"><div class="card kpi"><span>Fijos del estudio al mes</span><b>{pesos(fijo_mes)}</b></div>
+<div class="card kpi"><span>Ingreso mensual fijo (mensualidades activas)</span><b>{sumas(mensual_activo(), "precio")}</b></div>
+<div class="card kpi"><span>Tipo de cambio · tu hora</span><b>${tc:g} · ${hora:g}</b></div></div>
+<form class="f card" method="post" action="/costos/ajustes" style="margin-top:12px">{aj}<div><button class="mini" type="submit">Guardar</button></div></form>
+{margen}{secciones or '<p class="muted">Sin costos todavía. Agrégalos abajo o cárgalos desde <a href="/respaldo">Respaldo → Importar</a>.</p>'}{calc}
+<details class="card" style="margin-top:14px"><summary>+ Agregar costo</summary>{form_costo({}, "/costos", "Agregar")}</details>"""
+        return pagina("Costos", cuerpo, "/costos")
+
+    def form_costo(c, accion, boton):
+        return f"""<form class="f" method="post" action="{accion}" style="margin-top:8px;min-width:260px">
+<label class="full">Qué<input name="concepto" value="{e(c.get('concepto', ''))}" required placeholder="Ej. Servidor de 4 GB"></label>
+<label>Proveedor<input name="proveedor" value="{e(c.get('proveedor', ''))}"></label>
+<label>Tipo<select name="categoria">{opciones([k for k, *_ in CATEGORIAS_COSTO], c.get('categoria', 'fijo'), {k: t for k, t, _ in CATEGORIAS_COSTO})}</select></label>
+<label>Monto<input name="monto" type="number" step="0.0001" min="0" value="{e(c.get('monto', ''))}"></label>
+<label>Moneda<select name="moneda">{opciones(MONEDAS, c.get('moneda', 'USD'))}</select></label>
+<label>Cada cuándo<select name="frecuencia">{opciones(FRECUENCIAS, c.get('frecuencia', 'mensual'))}</select></label>
+<label>Unidad (si es por uso)<input name="unidad" value="{e(c.get('unidad', ''))}" placeholder="conversación, mensaje…"></label>
+<label class="full">Va en las tarifas (separadas por ;)<input name="tarifas" value="{e(c.get('tarifas', ''))}"></label>
+<label class="full">Notas<input name="notas" value="{e(c.get('notas', ''))}"></label><input type="hidden" name="orden" value="{e(c.get('orden', 0))}">
+<div class="full"><button class="mini" type="submit">{boton}</button></div></form>"""
+
+    def leer_costo(form):
+        d = {k: (form.get(k) or "").strip() for k in COLUMNAS["costos"]}
+        try:
+            d["monto"] = max(float(d["monto"] or 0), 0)
+        except ValueError:
+            d["monto"] = 0
+        d["orden"] = int(d["orden"]) if str(d["orden"]).isdigit() else 0
+        if d["categoria"] not in [k for k, *_ in CATEGORIAS_COSTO]:
+            d["categoria"] = "fijo"
+        if d["frecuencia"] not in FRECUENCIAS:
+            d["frecuencia"] = "mensual"
+        if d["moneda"] not in MONEDAS:
+            d["moneda"] = "USD"
+        if not d["concepto"]:
+            raise HTTPException(400, "Falta qué es")
+        return d
+
+    @app.post("/costos")
+    async def costo_alta(request: Request):
+        db.insert("costos", leer_costo(await request.form()))
+        return RedirectResponse("/costos", status_code=303)
+
+    @app.post("/costos/ajustes")
+    async def costos_ajustes(request: Request):
+        form = await request.form()
+        for k in AJUSTES:
+            try:
+                v = max(float(form.get(k) or 0), 0)
+            except ValueError:
+                continue
+            if v:
+                db.run("INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)", (k, str(v)))
+        return RedirectResponse("/costos", status_code=303)
+
+    @app.post("/costos/{rid}")
+    async def costo_editar(rid: int, request: Request):
+        db.update("costos", rid, leer_costo(await request.form()))
+        return RedirectResponse("/costos", status_code=303)
+
+    @app.post("/costos/{rid}/borrar")
+    def costo_borrar(rid: int):
+        db.delete("costos", rid)
+        return RedirectResponse("/costos", status_code=303)
+
     # ------------------------------------------------------------------ guías
     @app.get("/guias", response_class=HTMLResponse)
     def guias():
@@ -894,7 +1059,7 @@ Proyectos: 50 % al empezar y 50 % al entregar. Mensualidades: una por mes desde 
             raise HTTPException(404, "No existe esa guía")
         carpeta = str(f.parent.relative_to(base)).replace("\\", "/")
         carpeta = "" if carpeta == "." else carpeta
-        indice = '<p class="sub"><a href="/guias">Operación</a> · <a href="/guias/servicios">Servicios</a> · <a href="/guias/FALLAS">Si algo falla</a></p>'
+        indice = '<p class="sub"><a href="/guias">Operación</a> · <a href="/guias/servicios">Servicios</a> · <a href="/guias/costos">Costos</a> · <a href="/guias/FALLAS">Si algo falla</a></p>'
         return pagina("Guías", f'{indice}<article class="guia">{md.render(f.read_text(encoding="utf-8"), carpeta)}</article>', "/guias")
 
     # ------------------------------------------------------------------ revisar páginas en vivo
@@ -941,7 +1106,9 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
     # ------------------------------------------------------------------ respaldo: exportar / importar
     def exportar_datos():
         out = {"version": 1, "exportado": datetime.now().isoformat(timespec="seconds"),
-               "tarifas": [{k: t[k] for k in COLUMNAS["tarifas"]} for t in db.all("SELECT * FROM tarifas ORDER BY orden, id")], "clientes": []}
+               "tarifas": [{k: t[k] for k in COLUMNAS["tarifas"]} for t in db.all("SELECT * FROM tarifas ORDER BY orden, id")],
+               "costos": [{k: t[k] for k in COLUMNAS["costos"]} for t in db.all("SELECT * FROM costos ORDER BY orden, id")],
+               "ajustes": {r["clave"]: r["valor"] for r in db.all("SELECT * FROM ajustes")}, "clientes": []}
         for c in db.all("SELECT * FROM clientes ORDER BY id"):
             d = {k: c[k] for k in COLUMNAS["clientes"]}
             for tabla in ("accesos", "trabajos", "cobros"):
@@ -961,6 +1128,16 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
             for i, t in enumerate(data["tarifas"]):
                 db.insert("tarifas", {"orden": i, **{k: v for k, v in t.items() if k in COLUMNAS["tarifas"]}})
                 n["tarifas"] += 1
+        if isinstance(data.get("costos"), list) and data["costos"]:
+            db.run("DELETE FROM costos")
+            for i, t in enumerate(data["costos"]):
+                if isinstance(t, dict) and t.get("concepto"):
+                    db.insert("costos", {"orden": i, **{k: v for k, v in t.items() if k in COLUMNAS["costos"]}})
+                    n["costos"] += 1
+        if isinstance(data.get("ajustes"), dict):
+            for k, v in data["ajustes"].items():
+                if k in ("tipo_cambio", "valor_hora"):
+                    db.run("INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)", (k, str(v)))
         for c in data.get("clientes") or []:
             datos = {k: v for k, v in c.items() if k in COLUMNAS["clientes"] and v is not None}
             if not datos.get("slug") or not datos.get("nombre"):
@@ -1021,7 +1198,7 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
 <div class="card"><h3 style="margin-top:0">Descargar todo</h3><p class="muted">Un archivo con clientes, servicios, checklist, bitácora, cobros, accesos (sin contraseñas) y tarifas.</p>
 <p style="margin-top:10px"><a class="btn" href="/exportar">Descargar respaldo (.json)</a></p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Importar</h3><p class="muted">Pega aquí un respaldo o el archivo que te preparó Claude. Los clientes se identifican por su slug: si ya existe se actualiza, si no se crea.
-Los trabajos y cobros repetidos (misma fecha y texto) no se duplican. Si el archivo trae tarifas, <b>reemplaza</b> tu lista de tarifas.</p>
+Los trabajos y cobros repetidos (misma fecha y texto) no se duplican. Si el archivo trae tarifas o costos, <b>reemplaza</b> esa lista.</p>
 <form method="post" action="/importar" enctype="multipart/form-data" style="display:grid;gap:10px;margin-top:10px">
 <label style="color:var(--ink)"><b>Opción 1 (la fácil): elige el archivo .json</b><input type="file" name="archivo" accept=".json,application/json,text/plain" style="margin-top:6px"></label>
 <label style="color:var(--ink)"><b>Opción 2: o pega aquí su contenido completo</b><textarea name="datos" style="min-height:180px;margin-top:6px;font:12.5px ui-monospace,Menlo,monospace" placeholder='{{"clientes": [...], "tarifas": [...]}}'></textarea></label>

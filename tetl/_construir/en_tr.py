@@ -695,3 +695,12 @@ EN.update({
     "¿Qué vendes y a quién?": "What do you sell and to whom?",
     "¿Tienes un buen proyecto, pero no el capital?": "Have a good project but not the capital?",
 })
+
+EN.update({
+    "Ver precios en": "Show prices in",
+    "MXN · México": "MXN · Mexico",
+    "USD · Estados Unidos": "USD · United States",
+    "Moneda": "Currency",
+    "Precios sin IVA. Los anuncios se pagan directo a Meta o Google. El consumo del agente (IA y mensajes de WhatsApp) va incluido en los planes Pro y Sistema completo hasta un límite de uso; sin esos planes se cobra según uso.":
+        "Prices before tax. Ad spend is paid directly to Meta or Google. The agent's usage (AI and WhatsApp messages) is included in the Pro and Full System plans up to a usage limit; without those plans it's billed by usage.",
+})

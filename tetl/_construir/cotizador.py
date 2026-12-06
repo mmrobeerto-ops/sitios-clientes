@@ -59,6 +59,7 @@ def html():
     <p class="lead rv" style="max-width:48ch">Elige un paquete o arma el tuyo. Ves el precio al momento y nos lo mandas por WhatsApp para prepararte la cotización formal.</p>
     <form class="cot rv" id="cot" novalidate>
       <div class="cot-opts">
+        <div class="cot-mon" role="group" aria-label="Moneda"><span>Ver precios en</span><button type="button" data-mon="MXN" aria-pressed="true">MXN · México</button><button type="button" data-mon="USD" aria-pressed="false">USD · Estados Unidos</button></div>
         <div class="cot-g"><p class="cot-t"><i>1</i>Elige un paquete</p><div class="cot-pks">{pk}</div><p class="cot-hint">Los paquetes tienen 10 % menos en el proyecto con 6 meses mínimo del plan. ¿Sin capital para empezar? Mira el <a href="#socio">Plan Socio</a>.</p></div>
         {grupos}
         <div class="cot-bar" aria-hidden="true"><span>Proyecto <b data-cot="proy">$0</b></span><span>Mensual <b data-cot="mes">$0</b></span><a href="#cot-sum">Ver cotización ↓</a></div>
@@ -72,7 +73,7 @@ def html():
           <div><dt>Anticipo para empezar (50 %)</dt><dd data-cot="ant">$0</dd></div>
           <div class="big"><dt>Mensualidad</dt><dd data-cot="mes">$0</dd></div>
         </dl>
-        <p class="cot-small">Precios sin IVA. Los anuncios se pagan directo a Meta o Google y el WhatsApp del agente se paga aparte.</p>
+        <p class="cot-small">Precios sin IVA. Los anuncios se pagan directo a Meta o Google. El consumo del agente (IA y mensajes de WhatsApp) va incluido en los planes Pro y Sistema completo hasta un límite de uso; sin esos planes se cobra según uso.</p>
         <label class="cot-f">Tu nombre<input name="nombre" autocomplete="name" required></label>
         <label class="cot-f">Tu negocio<input name="negocio" autocomplete="organization" required></label>
         <label class="cot-f">¿Algo más que debamos saber? (opcional)<textarea name="notas" rows="2" maxlength="400"></textarea></label>
@@ -108,6 +109,10 @@ CSS = '''
 /* Cotizador */
 .cot{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,56px);align-items:start}
 .cot-g+.cot-g{margin-top:36px}
+.cot-mon{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px;font-size:13px;color:var(--ink-2)}
+.cot-mon span{margin-right:4px}
+.cot-mon button{font:inherit;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:border-color .25s var(--ease),color .25s var(--ease)}
+.cot-mon button[aria-pressed="true"]{color:var(--copper-2);border-color:var(--copper)}
 .cot-t{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
 .cot-t i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--copper);border-radius:50%;color:var(--copper-2);letter-spacing:0;font-size:12px}
 .cot-pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}

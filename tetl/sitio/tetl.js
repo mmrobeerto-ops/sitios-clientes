@@ -54,25 +54,29 @@ const CONFIG = {
     else $("#note").textContent = T.pronto;
   });
 
-  // Cotizador: precio al instante y envío por WhatsApp. Precios en data-mxn / data-usd (USD en /en/).
+  // Cotizador: precio al instante y envío por WhatsApp. Precios en data-mxn / data-usd.
+  // Moneda: USD en /en/ o si el navegador es de EE. UU.; se cambia con los botones y se recuerda.
   const cot = $("#cot");
   if (cot) {
+    let USD = EN || (navigator.languages || [navigator.language]).some(l => /-US$/i.test(l || ""));
+    try { const m = localStorage.getItem("tetl-moneda"); if (m) USD = m === "USD"; } catch (e) {}
     const C = EN ? {
-      mon: "USD", mes: "/mo", nada: "Choose what you need to see the price.", cotiza: "quoted separately",
+      mes: "/mo", nada: "Choose what you need to see the price.", cotiza: "quoted separately",
       plan: "Plan", paquete: "Package", medida: "Custom", desc: "Package price (−10%)", proy: "Project", ant: "Deposit to start (50%)", mens: "Monthly",
       hola: "Hi, I built this quote on aureasystems.mx:", nom: "Name", neg: "Business", notas: "Notes",
       falta: "Add your name and business so we know who's asking."
     } : {
-      mon: "MXN", mes: "/mes", nada: "Elige lo que necesitas para ver el precio.", cotiza: "se cotiza aparte",
+      mes: "/mes", nada: "Elige lo que necesitas para ver el precio.", cotiza: "se cotiza aparte",
       plan: "Plan", paquete: "Paquete", medida: "A mi medida", desc: "Precio de paquete (−10 %)", proy: "Proyecto", ant: "Anticipo para empezar (50 %)", mens: "Mensualidad",
       hola: "Hola, armé esta cotización en aureasystems.mx:", nom: "Nombre", neg: "Negocio", notas: "Notas",
       falta: "Escribe tu nombre y tu negocio para saber quién nos escribe."
     };
-    const precio = el => +(EN ? el.dataset.usd : el.dataset.mxn) || 0;
+    const precio = el => +(USD ? el.dataset.usd : el.dataset.mxn) || 0;
     const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
-    const paso = EN ? 5 : 50;   // el precio de paquete se redondea hacia abajo a $5 USD o $50 MXN
+    const mon = () => USD ? "USD" : "MXN";
+    const paso = () => USD ? 5 : 50;   // el precio de paquete se redondea hacia abajo a $5 USD o $50 MXN
     const opciones = $$(".cot-o input", cot);
-    opciones.forEach(i => { const p = $(".cot-p", i.closest("label")); const v = precio(i);
+    const precios = () => opciones.forEach(i => { const p = $(".cot-p", i.closest("label")); const v = precio(i);
       p.textContent = i.dataset.fl.includes("q") ? C.cotiza : v ? fmt(v) + (i.name === "plan" ? C.mes : "") : ""; });
 
     const calcula = () => {
@@ -81,7 +85,7 @@ const CONFIG = {
       const lista = proyecto.reduce((s, i) => s + precio(i), 0);
       const conPaquete = plan && plan.dataset.fl.includes("m") && proyecto.some(i => i.name === "pagina");
       const base = proyecto.filter(i => i.dataset.fl.includes("p")).reduce((s, i) => s + precio(i), 0);
-      const total = conPaquete ? Math.floor((lista - base * 0.1) / paso) * paso : lista;
+      const total = conPaquete ? Math.floor((lista - base * 0.1) / paso()) * paso() : lista;
       return { sel, proyecto, plan, lista, total, desc: lista - total, mes: plan ? precio(plan) : 0 };
     };
     const nombre = i => $(".cot-n", i.closest("label")).textContent;
@@ -106,18 +110,28 @@ const CONFIG = {
     };
     const estado = () => ["pagina", "agente", "extra", "plan"].map(g => g + "=" + opciones.filter(i => i.name === g && i.checked && i.value).map(i => i.value).join(",")).join(";");
     const paquetes = $$('[name="paquete"]', cot);
-    paquetes.forEach(p => {
+    const tarjetas = () => paquetes.forEach(p => {
       if (p.dataset.set) {   // precio de cada paquete en su tarjeta
         const antes = estado(); aplica(p.dataset.set); const r = calcula();
         $(`[data-pk="${p.value}"]`, cot).textContent = fmt(r.total) + " + " + fmt(r.mes) + C.mes; aplica(antes);
       }
-      p.addEventListener("change", () => { if (p.dataset.set) aplica(p.dataset.set); pinta(); });
     });
+    paquetes.forEach(p => p.addEventListener("change", () => { if (p.dataset.set) aplica(p.dataset.set); pinta(); }));
     opciones.forEach(i => i.addEventListener("change", () => {
       const e = estado(); const igual = paquetes.find(p => p.dataset.set === e);
       (igual || paquetes.find(p => p.value === "medida")).checked = true; pinta();
     }));
-    pinta();
+    const botones = $$("[data-mon]", cot);
+    const moneda = () => {
+      botones.forEach(b => b.setAttribute("aria-pressed", String((b.dataset.mon === "USD") === USD)));
+      precios(); tarjetas(); pinta();
+    };
+    botones.forEach(b => b.addEventListener("click", () => {
+      USD = b.dataset.mon === "USD";
+      try { localStorage.setItem("tetl-moneda", mon()); } catch (e) {}
+      moneda();
+    }));
+    moneda();
 
     cot.addEventListener("submit", ev => {
       ev.preventDefault();
@@ -131,8 +145,8 @@ const CONFIG = {
         (i.dataset.fl.includes("q") ? C.cotiza : fmt(precio(i)) + (i.name === "plan" ? C.mes : "")));
       const msg = [C.hola, "", `${C.paquete}: ${pk.value === "medida" ? C.medida : $("b", pk.closest("label")).textContent}`, ...lineas, "",
         ...(r.desc ? [`${C.desc}: −${fmt(r.desc)}`] : []),
-        `${C.proy}: ${fmt(r.total)} ${C.mon} · ${C.ant}: ${fmt(r.total / 2)}`,
-        `${C.mens}: ${fmt(r.mes)} ${C.mon}`, "",
+        `${C.proy}: ${fmt(r.total)} ${mon()} · ${C.ant}: ${fmt(r.total / 2)}`,
+        `${C.mens}: ${fmt(r.mes)} ${mon()}`, "",
         `${C.nom}: ${nom}`, `${C.neg}: ${neg}`, ...(notas ? [`${C.notas}: ${notas}`] : [])].join("\n");
       if (CONFIG.whatsapp) { $("#cot-note").textContent = ""; window.open(wa(msg), "_blank", "noopener"); }
       else if (CONFIG.correo) location.href = `mailto:${CONFIG.correo}?subject=${encodeURIComponent(T.asunto + neg)}&body=${encodeURIComponent(msg)}`;
