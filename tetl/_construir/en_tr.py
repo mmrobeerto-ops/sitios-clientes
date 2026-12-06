@@ -674,28 +674,6 @@ EN.update({
     "¿Algo más que debamos saber? (opcional)": "Anything else we should know? (optional)",
 })
 
-# Plan Socio
-EN.update({
-    "Cada mes vemos en el reporte qué clientes llegaron por el sistema; de esa ganancia, 20 % es nuestro.": "Each month the report shows which customers came through the system; 20% of that profit is ours.",
-    "Construimos tu sistema completo sin anticipo y crecemos contigo. Pagas la página cuando tu negocio ya esté vendiendo y nos compartes el 20 % de la ganancia que te traigan los clientes que lleguen por la página, el agente o la publicidad.": "We build your complete system with no deposit and grow with you. You pay for the website once your business is selling, and share 20% of the profit from customers who come through the website, the agent or the ads.",
-    "Crecemos juntos.": "We grow together.",
-    "Cupo limitado: aceptamos pocos proyectos a la vez. Todo queda por escrito en un contrato.": "Limited spots: we take on a few projects at a time. Everything is put in writing in a contract.",
-    "Ej. $30,000 o apenas empiezo": "E.g. $2,000 or just starting",
-    "Lo armamos todo.": "We build everything.",
-    "Lo evaluamos.": "We review it.",
-    "Los paquetes tienen 10 % menos en el proyecto con 6 meses mínimo del plan. ¿Sin capital para empezar? Mira el": "Packages take 10% off the project with a 6-month minimum on the plan. No capital to start? See the",
-    "Mandar mi proyecto por WhatsApp": "Send my project on WhatsApp",
-    "Nos mandas tu proyecto.": "You send us your project.",
-    "Plan Socio": "Partner Plan",
-    "Página, agente de IA, publicidad, alojamiento con TZANIX y reportes.": "Website, AI agent, ads, hosting with TZANIX and reports.",
-    "Qué vendes, a quién y cuánto vendes hoy.": "What you sell, to whom and how much you sell today.",
-    "Si vemos que el sistema te puede traer clientes, te proponemos el plan.": "If we see the system can bring you customers, we propose the plan.",
-    "Tu negocio o proyecto": "Your business or project",
-    "¿Cuánto vendes al mes hoy? (aproximado)": "How much do you sell per month today? (approx.)",
-    "¿Qué vendes y a quién?": "What do you sell and to whom?",
-    "¿Tienes un buen proyecto, pero no el capital?": "Have a good project but not the capital?",
-})
-
 EN.update({
     "Ver precios en": "Show prices in",
     "MXN · México": "MXN · Mexico",
