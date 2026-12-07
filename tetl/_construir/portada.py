@@ -448,7 +448,7 @@ body = f'''
   <div class="wrap ind-grid">
     <a class="ind rv" href="casos/aliado-zona-este.html"><span class="label">Movilidad</span><h2>Más conductores registrados, sin perseguir mensajes.</h2><span class="ind-go">Aliado Zona Este →</span><i class="orb"></i></a>
     <a class="ind rv" href="casos/bigs-lawn-service.html"><span class="label">Servicios a domicilio</span><h2>Un precio en cuatro preguntas, en dos idiomas.</h2><span class="ind-go">Big's Lawn Service →</span><i class="orb"></i></a>
-    <a class="ind rv" href="#contacto"><span class="label">Tu industria</span><h2>Talleres, restaurantes, jardinería: tu negocio sigue.</h2><span class="ind-go">Hablemos →</span><i class="orb"></i></a>
+    <a class="ind rv" href="#contacto"><span class="label">Tu industria</span><h2>Abogados, contadores, consultorios, talleres: tu negocio sigue.</h2><span class="ind-go">Hablemos →</span><i class="orb"></i></a>
   </div>
 </section>
 

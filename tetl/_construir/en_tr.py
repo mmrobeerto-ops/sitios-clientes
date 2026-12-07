@@ -314,7 +314,7 @@ EN = {
 'Sitio web': 'Website',
 'Sitios web': 'Websites',
 'Símbolo de Tetl tallado en piedra': 'Tetl symbol carved in stone',
-'Talleres, restaurantes, jardinería: tu negocio sigue.': 'Auto shops, restaurants, landscaping: your business is next.',
+'Abogados, contadores, consultorios, talleres: tu negocio sigue.': 'Law firms, accountants, clinics, auto shops: your business is next.',
 'Tetl Digital': 'Tetl Digital',
 'Tetl es un estudio de páginas web e IA.': 'Tetl is a web and AI studio.',
 'Toca un proyecto para ver el showreel': 'Tap a project to watch the showreel',
