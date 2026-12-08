@@ -16,7 +16,17 @@ Aliado Zona Este (DiDi).
 - Toda la información que el agente debe saber: servicios, precios, zonas, horarios, preguntas frecuentes,
   qué NO debe prometer, a quién pasar la plática y a qué número.
 
-## Paso a paso
+## Páginas de jardinería (motor `sitios-clientes`): ya viene incluido
+El motor trae su propio asistente de WhatsApp (`app/agente_wa.py`): contesta en inglés y español con los datos
+del panel (servicios, precios, zonas, días libres), aparta reservas **pendientes**, guarda cotizaciones y pasa la
+plática al dueño. Las pláticas se ven en `/admin` → 💬 WhatsApp (encender/apagar, reglas extra, "yo atiendo").
+1. Actualiza la página: `git pull` y `instalar-sitio.sh` (instala la librería de Claude).
+2. Conecta el número con 360dialog (Coexistence) o Meta, y saca la clave de Claude.
+3. `sudo bash deploy/servidor/configurar-whatsapp.sh SLUG DOMINIO` → pide las claves (WhatsApp, Claude y el Gmail para los avisos al dueño) y registra el webhook.
+   Cada cita, cotización o plática que necesita al dueño le llega por correo (y por WhatsApp a otro número, si tiene).
+4. Las reglas propias del cliente van en el repo del cliente (`agent_instructions` en su script de carga) o en el panel.
+
+## Paso a paso (otros negocios)
 1. Escribe en su carpeta privada el **guion del agente**: qué sabe, qué tono usa, qué nunca dice, cuándo pasa a persona.
 2. Configura WhatsApp Business API en Meta: número, **token permanente** (usuario del sistema, no el temporal de 24 h) y webhook.
 3. Instala el agente en el servidor (pídeselo a Claude con el guion; usa como base el de DiDi). Anota en la ficha:

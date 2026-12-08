@@ -179,7 +179,9 @@ DEFAULT_SETTINGS = {
     "about_values": "",         # tarjetas de "Sobre nosotros", separadas por |
     "content_es": "{}",        # traducciones al español del contenido del negocio {"texto en inglés": "texto en español"}
     "hero_src": "",            # foto de fondo de la portada
-    "hero_video_src": "",      # video corto (sin sonido, en bucle) de fondo de la portada; la foto queda de respaldo
+    "hero_video_src": "",
+    "agent_on": "1",           # agente de WhatsApp encendido (solo contesta si el servidor tiene sus claves)
+    "agent_instructions": "",  # reglas extra del dueño para el agente de WhatsApp (texto libre)      # video corto (sin sonido, en bucle) de fondo de la portada; la foto queda de respaldo
     "banner_src": "",          # foto de un trabajo para el encabezado del panel de administración
     "logo_src": "",            # archivo del logo en uploads/ (se sube desde el panel)
     "work_days": "012345",

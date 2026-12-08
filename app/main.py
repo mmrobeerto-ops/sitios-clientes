@@ -598,10 +598,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         d0 = date.fromisoformat(start) if start else today()
         return day_info(s, d0, max(1, min(days, 120)))
 
-    @app.post("/api/bookings")
-    def create_booking(body: BookingIn, request: Request):
-        rate_limit(request)
-        s = db.settings()
+    def save_booking(body: BookingIn, s: dict) -> tuple[str, dict | None, bool, str]:
+        """Guarda una reserva pendiente (página o agente de WhatsApp). Devuelve (id, estimado, zip_ok, photo_token)."""
         e = estimate(s, body) if body.package_id else None
         try:
             d = date.fromisoformat(body.date)
@@ -621,6 +619,13 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                  e["condition"] if e else "", e["frequency"] if e else "", ", ".join(e["addons"]) if e else "",
                  body.contact_pref, e["low"] if e else None, e["high"] if e else None, body.notes.strip(),
                  clean_source(body.source), photo_token, time.time()))
+        return bid, e, zip_ok, photo_token
+
+    @app.post("/api/bookings")
+    def create_booking(body: BookingIn, request: Request):
+        rate_limit(request)
+        s = db.settings()
+        bid, e, zip_ok, photo_token = save_booking(body, s)
         L = MSG[body.lang]
         lines = [L["book_hi"].format(biz=s["business_name"]),
                  f"• {L['booking']}: {bid}",
@@ -685,16 +690,20 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                        "ON CONFLICT(day,kind,path,source,device) DO UPDATE SET n=n+1", (day, kind, pth, s_, d_))
         return Response(status_code=204)
 
-    @app.post("/api/quotes")
-    def create_quote(body: QuoteIn, request: Request):
-        rate_limit(request)
-        s = db.settings()
+    def save_quote(body: QuoteIn) -> tuple[str, list[str]]:
         names = [x.strip()[:60] for x in body.services if x.strip()][:20]
         qid = "Q-" + secrets.token_hex(3).upper()
         db.execute("INSERT INTO quotes(id,name,phone,email,city,services,notes,contact_pref,page,source,created)"
                    " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                    (qid, body.name.strip(), body.phone, body.email, body.city.strip(), ", ".join(names), body.notes.strip(),
                     body.contact_pref, body.page.strip(), clean_source(body.source), time.time()))
+        return qid, names
+
+    @app.post("/api/quotes")
+    def create_quote(body: QuoteIn, request: Request):
+        rate_limit(request)
+        s = db.settings()
+        qid, names = save_quote(body)
         L = MSG[body.lang]
         lines = [L["quote_hi"].format(biz=s["business_name"]), f"• {L['request']}: {qid}", f"• {L['name']}: {body.name.strip()}"]
         if body.city.strip():
@@ -819,7 +828,7 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                     clean.append({"label": str(r.get("label", ""))[:80], "mult": m})
                 v = json.dumps(clean, ensure_ascii=False)
             else:
-                v = str(v).strip()[:2000]
+                v = str(v).strip()[:8000 if k == "agent_instructions" else 2000]
             if k == "work_days" and not re.fullmatch(r"[0-6]{0,7}", v):
                 raise HTTPException(400, "Invalid work days")
             if k in ("daily_capacity", "horizon_days", "min_notice_days", "est_range_pct") and not (v.isdigit() and int(v) <= 365):
@@ -828,6 +837,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                 raise HTTPException(400, "The Meta Pixel ID is only numbers (e.g. 123456789012345)")
             if k == "whatsapp":
                 v = digits(v)
+            if k == "agent_on":
+                v = "1" if v in ("1", "true", "True", "on") else "0"
             db.execute("INSERT INTO settings(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", (k, v))
         return db.settings()
 
@@ -1133,6 +1144,12 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         db.execute("DELETE FROM day_overrides WHERE date=?", (d,))
         return {"ok": True}
 
+    # agente de WhatsApp (solo contesta si el servidor tiene sus claves en el .env)
+    from types import SimpleNamespace
+    from . import agente_wa
+    agente_wa.setup(app, db, SimpleNamespace(
+        estimate=estimate, estimate_text=estimate_text, day_info=day_info, packages=packages, simple_rows=simple_rows,
+        save_booking=save_booking, save_quote=save_quote, admin=admin, today=today, zips=zips, fmt_date=fmt_date, BookingIn=BookingIn, QuoteIn=QuoteIn, EstimateIn=EstimateIn))
     return app
 
 
