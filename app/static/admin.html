@@ -25,6 +25,10 @@ main{max-width:1140px;margin:0 auto;padding:16px 16px 60px}
 button.kpi{display:block;text-align:left;font:inherit;width:100%}button.kpi:hover{border-color:var(--leaf)}
 .kpi.alert{border-color:var(--amber);border-width:2px}.kpi.alert b{color:var(--amber)}.kpi .go{font-size:12px;color:var(--leaf);font-weight:700}.muted{color:var(--muted);font-size:13px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.wa-thread{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;margin-top:10px}
+.wa-m{max-width:85%;padding:8px 12px;border-radius:12px;background:var(--bg,#f3f3f0);white-space:pre-wrap;font-size:14px}
+.wa-m small{display:block;opacity:.6;font-size:11px;margin-bottom:2px}
+.wa-m.user{align-self:flex-start}.wa-m.assistant{align-self:flex-end;background:#dcf8c6;color:#111}.wa-m.owner{align-self:flex-end;background:#fff3c4;color:#111}
 .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tab.on{background:var(--forest);border-color:var(--forest);color:#fff}
 button,.b{font:600 13px Inter;padding:8px 11px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
@@ -94,7 +98,7 @@ $("#lform").onsubmit = async e => {
   $("#lp").value = ""; start();
 };
 
-const TABS = {visits: "📈 Visitors", quotes: "📨 Quote requests", bookings: "📋 Bookings", days: "📅 Availability", packages: "💲 Services", addons: "➕ Add-ons", estimator: "🧮 Estimator",
+const TABS = {visits: "📈 Visitors", whatsapp: "💬 Chats", quotes: "📨 Quote requests", bookings: "📋 Bookings", days: "📅 Availability", packages: "💲 Services", addons: "➕ Add-ons", estimator: "🧮 Estimator",
   media: "🎬 Photos & videos", testimonials: "⭐ Reviews", faqs: "❓ FAQ", settings: "⚙️ Business info"};
 function renderTabs() {
   $("#tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="tab ${tab === k ? "on" : ""}" data-t="${k}">${v}</button>`).join("");
@@ -219,6 +223,55 @@ async function quotes(v) {
   $$("[data-qs]").forEach(b => b.onclick = async () => { await api(`/api/admin/quotes/${b.dataset.id}`, {method: "PATCH", body: JSON.stringify({status: b.dataset.qs})}); kpis(); show(); });
   $$("[data-qn]").forEach(b => b.onclick = async () => { const cur = list.find(x => x.id === b.dataset.qn); const n = prompt("Internal note", cur.admin_note); if (n === null) return;
     await api(`/api/admin/quotes/${b.dataset.qn}`, {method: "PATCH", body: JSON.stringify({admin_note: n})}); show(); });
+}
+
+// ---------------------------------------------------------------- WhatsApp (asistente)
+let waOpen = "";
+async function whatsapp(v) {
+  const [d, st, web] = await Promise.all([api("/api/admin/whatsapp"), api("/api/admin/settings"), api("/api/admin/chats")]);
+  const when = t => new Date(t * 1000).toLocaleString(LOC(), {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+  const phone = t => t.length === 11 && t[0] === "1" ? `(${t.slice(1, 4)}) ${t.slice(4, 7)}-${t.slice(7)}` : "+" + t;
+  let thread = "";
+  if (waOpen) {
+    const msgs = await api(`/api/admin/whatsapp/${waOpen}`);
+    thread = `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;align-items:center"><h2 class="sec" style="margin:0">${esc(phone(waOpen))}</h2>
+      <button data-waclose>Close</button></div><div class="wa-thread">${msgs.map(m => `<div class="wa-m ${m.role}"><small>${m.role === "user" ? "Customer" : m.role === "owner" ? "You" : "Assistant"} · ${when(m.created)}</small>${esc(m.content)}</div>`).join("")}</div></div>`;
+  }
+  v.innerHTML = `<div class="card" style="margin-bottom:10px"><h2 class="sec">WhatsApp assistant</h2>
+      ${d.configured ? "" : `<p style="background:#fff3c4;color:#5a4500;padding:8px 12px;border-radius:8px">Not connected yet: the server still needs the WhatsApp and Claude keys. Until then nothing is answered.</p>`}
+      <p class="muted">Answers your customers on WhatsApp in English or Spanish, gives price ranges, books visits as pending (you confirm them in Bookings) and saves quote requests.</p>
+      <p class="muted">When you reply from your phone, it stays quiet in that chat for 12 hours.</p>
+      <label class="inline"><input type="checkbox" id="waon" ${d.on ? "checked" : ""}> Assistant on</label>
+      <label style="margin-top:10px">Extra rules for the assistant (optional) — e.g. “We don't do tree removal”, “Winter: only leaf cleanups”<textarea id="wainst" style="min-height:90px">${esc(st.agent_instructions || "")}</textarea></label>
+      <button class="primary" id="wasave" type="button">Save</button> <span class="muted" id="wasaved"></span></div>
+    ${thread}
+    <div class="list">${d.chats.map(c => `<div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:16px">${esc(c.name || phone(c.tel))}
+        ${c.handoff ? `<span class="st pending">Needs you</span>` : c.paused ? `<span class="st confirmed">You're handling it</span>` : `<span class="st done">Assistant</span>`}</h3>
+        <span class="muted">${when(c.updated)}</span></div>
+      <div class="muted" style="margin:4px 0">${esc(phone(c.tel))} · ${c.n} messages${c.pause_reason ? ` · ${esc(c.pause_reason)}` : ""}</div>
+      ${c.last ? `<div>“${esc(c.last.slice(0, 160))}”</div>` : ""}
+      <div class="acts"><button data-waview="${c.tel}">View chat</button><a class="b wa" href="https://wa.me/${c.tel}" target="_blank" rel="noopener">Reply on WhatsApp</a>
+        ${c.paused ? `<button data-waresume="${c.tel}">▶ Let the assistant answer</button>` : `<button data-wapause="${c.tel}">⏸ I'll handle this chat</button>`}</div></div>`).join("")
+      || `<div class="card muted">No WhatsApp conversations yet.</div>`}</div>
+    <div class="card" style="margin:18px 0 10px"><h2 class="sec">Website chat</h2>
+      ${web.enabled ? `<p class="muted">The “Chat with us” bubble on your website. Same assistant and same extra rules; the switch above turns both off. Bookings and requests from the chat show up with source “AI chat”.</p>`
+        : `<p class="muted">Not turned on for this website yet.</p>`}</div>
+    <div class="list">${web.chats.map(c => `<div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:16px">${c.outcome ? esc(c.outcome) : esc(tr("Conversation"))}
+        <span class="st ${c.outcome ? "confirmed" : "done"}">${c.lang === "es" ? "ES" : "EN"}</span></h3><span class="muted">${when(c.updated)}</span></div>
+      <details style="margin-top:6px"><summary class="muted">${c.turns} ${esc(tr("customer messages"))}${c.transcript[0] ? ` · “${esc(c.transcript[0].text.slice(0, 120))}”` : ""}</summary>
+        <div class="wa-thread">${c.transcript.map(m => `<div class="wa-m ${m.role}"><small>${m.role === "user" ? tr("Customer") : tr("Assistant")}</small>${esc(m.text)}</div>`).join("")}</div></details>
+    </div>`).join("") || `<div class="card muted">No website chats yet.</div>`}</div>`;
+  $("#wasave").onclick = async () => {
+    await api("/api/admin/settings", {method: "PUT", body: JSON.stringify({agent_on: $("#waon").checked ? "1" : "0", agent_instructions: $("#wainst").value})});
+    $("#wasaved").textContent = tr("✓ Saved");
+  };
+  $("#waon").onchange = () => $("#wasave").click();
+  $$("[data-waview]").forEach(b => b.onclick = () => { waOpen = b.dataset.waview; show(); });
+  if ($("[data-waclose]")) $("[data-waclose]").onclick = () => { waOpen = ""; show(); };
+  $$("[data-wapause]").forEach(b => b.onclick = async () => { await api(`/api/admin/whatsapp/${b.dataset.wapause}/pause`, {method: "POST"}); show(); });
+  $$("[data-waresume]").forEach(b => b.onclick = async () => { await api(`/api/admin/whatsapp/${b.dataset.waresume}/resume`, {method: "POST"}); show(); });
 }
 
 // ---------------------------------------------------------------- availability
@@ -435,7 +488,7 @@ async function settingsView(v) {
 }
 
 const VIEWS = {
-  visits, quotes, bookings, days, packages, estimator, media, settings: settingsView,
+  visits, whatsapp, quotes, bookings, days, packages, estimator, media, settings: settingsView,
   addons: simpleView("addons", "add-on", [{k: "name", label: "Name"}, {k: "price_cents", label: "Price ($)", type: "money"}, {k: "unit_note", label: "Unit (optional)"}, {k: "sort", label: "Order", type: "number"}]),
   testimonials: simpleView("testimonials", "review", [{k: "name", label: "Customer name"}, {k: "location", label: "City / neighborhood"}, {k: "rating", label: "Stars", type: "rating"}, {k: "sort", label: "Order", type: "number"}, {k: "text", label: "Review", type: "textarea"}],
     "Only post real reviews from real customers, with their permission. Tip: copy your best Google reviews here."),
@@ -554,6 +607,19 @@ const ES = {
   "Spanish translations of your content — JSON {\"English text\": \"texto en español\"}": "Traducciones al español de tu contenido — JSON {\"English text\": \"texto en español\"}",
   "Days you work": "Días que trabajas", "Only add a “Licensed & insured” badge if it's true for your business.": "Agrega el sello “Licensed & insured” solo si es cierto para tu negocio.",
   "✓ Saved": "✓ Guardado", "Choose an image first": "Primero elige una imagen", "Choose a photo first": "Primero elige una foto",
+  "💬 WhatsApp": "💬 WhatsApp", "WhatsApp assistant": "Asistente de WhatsApp", "💬 Chats": "💬 Pláticas",
+  "Website chat": "Chat de la página", "Conversation": "Plática", "customer messages": "mensajes del cliente",
+  "No website chats yet.": "Todavía no hay pláticas en la página.", "Not turned on for this website yet.": "Todavía no está prendido en esta página.",
+  "The “Chat with us” bubble on your website. Same assistant and same extra rules; the switch above turns both off. Bookings and requests from the chat show up with source “AI chat”.":
+    "La burbuja “Chat with us” de tu página. Es el mismo asistente con las mismas reglas extra; el interruptor de arriba apaga los dos. Las citas y solicitudes del chat aparecen con origen “AI chat”.",
+  "Not connected yet: the server still needs the WhatsApp and Claude keys. Until then nothing is answered.": "Todavía no está conectado: faltan las claves de WhatsApp y de Claude en el servidor. Mientras tanto no contesta nada.",
+  "Assistant on": "Asistente encendido", "Needs you": "Te necesita", "You're handling it": "Lo atiendes tú", "Assistant": "Asistente",
+  "View chat": "Ver plática", "Reply on WhatsApp": "Contestar en WhatsApp", "▶ Let the assistant answer": "▶ Que conteste el asistente",
+  "⏸ I'll handle this chat": "⏸ Yo atiendo esta plática", "No WhatsApp conversations yet.": "Todavía no hay pláticas de WhatsApp.",
+  "Close": "Cerrar", "Customer": "Cliente", "You": "Tú",
+  "Answers your customers on WhatsApp in English or Spanish, gives price ranges, books visits as pending (you confirm them in Bookings) and saves quote requests.": "Contesta a tus clientes por WhatsApp en inglés o español, da rangos de precio, aparta visitas como pendientes (tú las confirmas en Reservas) y guarda solicitudes de cotización.",
+  "When you reply from your phone, it stays quiet in that chat for 12 hours.": "Cuando tú contestas desde tu celular, se queda callado en esa plática por 12 horas.",
+  "Extra rules for the assistant (optional) — e.g. “We don't do tree removal”, “Winter: only leaf cleanups”": "Reglas extra para el asistente (opcional) — ej. “No quitamos árboles”, “En invierno solo limpieza de hojas”",
   "Homepage background video": "Video de fondo de la portada", "No video yet — the homepage uses the background photo.": "Todavía no hay video — la portada usa la foto de fondo.",
   "A short clip (5–15 s) of your crew working. No sound needed · MP4, max 20 MB": "Un clip corto (5–15 s) de tu equipo trabajando. Sin sonido · MP4, máx. 20 MB",
   "Upload video": "Subir video", "Choose a video first": "Primero elige un video", "Remove background video?": "¿Quitar el video de fondo?",

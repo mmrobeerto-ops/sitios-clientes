@@ -35,7 +35,7 @@ def test_chat_disabled_by_default(client):
 
 def test_chat_books_and_notifies_owner(client, monkeypatch):
     sent = []
-    monkeypatch.setattr(avisos, "avisar", lambda titulo, cuerpo, click="", esperar=False: sent.append((titulo, cuerpo)))
+    monkeypatch.setattr(avisos, "avisar", lambda titulo, cuerpo, *a, **k: sent.append((titulo, cuerpo)))
     day = next(d for d in client.get("/api/availability").json() if d["open"])["date"]
     pkg = client.get("/api/site").json()["packages"][0]["id"]
     fake = FakeClient([
@@ -75,7 +75,7 @@ def test_chat_books_and_notifies_owner(client, monkeypatch):
 
 def test_chat_handoff_errors_and_limits(client, monkeypatch):
     sent = []
-    monkeypatch.setattr(avisos, "avisar", lambda titulo, cuerpo, click="", esperar=False: sent.append(titulo))
+    monkeypatch.setattr(avisos, "avisar", lambda titulo, cuerpo, *a, **k: sent.append(titulo))
     fake = FakeClient([
         # pide un precio sin servicio: la herramienta responde con error y el modelo sigue
         resp(Block(type="tool_use", id="a", name="get_price_estimate",
@@ -105,3 +105,8 @@ def test_chat_handoff_errors_and_limits(client, monkeypatch):
     assert client.post("/api/chat", json={"message": "x", "website": "spam"}).status_code == 422
     client.db.execute("UPDATE agent_usage SET n=100000")
     assert "call or text" in client.post("/api/chat", json={"message": "hola"}).json()["reply"]
+
+    # el interruptor del panel apaga también el chat de la página
+    client.put("/api/admin/settings", json={"agent_on": "0"}, headers=ADMIN)
+    assert client.get("/api/site").json()["settings"]["agent"] is False
+    assert client.post("/api/chat", json={"message": "hola"}).status_code == 404

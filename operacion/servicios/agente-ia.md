@@ -16,7 +16,30 @@ Aliado Zona Este (DiDi).
 - Toda la información que el agente debe saber: servicios, precios, zonas, horarios, preguntas frecuentes,
   qué NO debe prometer, a quién pasar la plática y a qué número.
 
-## Paso a paso
+## Páginas de jardinería (motor `sitios-clientes`): ya viene incluido
+El motor trae su propio asistente de WhatsApp (`app/agente_wa.py`): contesta en inglés y español con los datos
+del panel (servicios, precios, zonas, días libres), aparta reservas **pendientes**, guarda cotizaciones y pasa la
+plática al dueño. Las pláticas se ven en `/admin` → 💬 WhatsApp (encender/apagar, reglas extra, "yo atiendo").
+1. Actualiza la página: `git pull` y `instalar-sitio.sh` (instala la librería de Claude).
+2. Conecta el número con 360dialog (Coexistence) o Meta, y saca la clave de Claude.
+3. `sudo bash deploy/servidor/configurar-whatsapp.sh SLUG DOMINIO` → pide las claves (WhatsApp, Claude y el Gmail para los avisos al dueño) y registra el webhook.
+   Cada cita, cotización o plática que necesita al dueño le llega por correo (y por WhatsApp a otro número, si tiene).
+4. Las reglas propias del cliente van en el repo del cliente (`agent_instructions` en su script de carga) o en el panel.
+
+**Chat en la página** (`app/agente.py`): la misma IA en una burbuja "Chat with us" de la página. Contesta en el idioma
+en que le escriban, da el precio con el estimador, busca días libres, aparta la cita (pendiente) y pasa con el dueño.
+Usa la misma clave de Claude y las mismas reglas extra del panel. Se prende con `AGENT_WEB_CHAT=1` (el script lo pregunta;
+sirve aunque WhatsApp todavía no esté conectado). Pláticas: `/api/admin/chats`; citas y solicitudes llegan al panel
+con origen "AI chat". Tope de gasto: `AGENT_WEB_MAX_DAY` mensajes al día (300) y, sobre todo, el **límite de gasto del
+espacio de trabajo** en platform.claude.com (uno por cliente).
+
+**Avisos al dueño** (`app/avisos.py`), de TODA cita o solicitud (formulario, chat o WhatsApp):
+correo (SMTP), WhatsApp a otro número (`AGENT_OWNER_TEL`) y/o la app gratis **ntfy** en su celular: el script crea un
+tema secreto (`AGENT_OWNER_NTFY`) y al final dice cuál; el dueño instala ntfy → "+" → se suscribe a ese tema.
+Prueba antes de entregar: precio, cita en inglés, cita en español, "quiero hablar con el dueño"; revisa que lleguen los avisos
+y cancela las citas de prueba en el panel.
+
+## Paso a paso (otros negocios)
 1. Escribe en su carpeta privada el **guion del agente**: qué sabe, qué tono usa, qué nunca dice, cuándo pasa a persona.
 2. Configura WhatsApp Business API en Meta: número, **token permanente** (usuario del sistema, no el temporal de 24 h) y webhook.
 3. Instala el agente en el servidor (pídeselo a Claude con el guion; usa como base el de DiDi). Anota en la ficha:
@@ -34,41 +57,3 @@ Aliado Zona Este (DiDi).
 - Lee 10–20 conversaciones al azar y mejora el guion.
 - Revisa el gasto de WhatsApp y de la IA contra lo que se cobra.
 - Cuenta: conversaciones, citas, pasadas a persona → al [reporte](reporte.md).
-
----
-
-# Agente de IA en una página con motor (chat en la página)
-
-Las páginas con motor (`app/`) ya traen el chat. Está apagado hasta que se activa en el servidor de ese cliente.
-Qué hace: contesta en inglés o español (según escriba el cliente), da el precio con el estimador de la página,
-busca días libres en el calendario, agenda la cita (queda **pendiente** para que el dueño la confirme) y le avisa al dueño
-al celular. Si el cliente pide algo que no está en la lista, una queja o hablar con una persona, deja la solicitud y avisa.
-El dueño ve las pláticas en `/api/admin/chats` (y las citas y solicitudes en su panel, con origen "AI chat").
-
-## Activarlo (en el servidor, como root)
-
-1. En platform.claude.com: un **espacio de trabajo por cliente**, con **límite de gasto** al mes, y una llave de ese espacio.
-2. Edita `/etc/sitios/<slug>.env` (nunca en el repositorio) y agrega:
-
-   ```
-   JARDIN_AGENTE=1
-   ANTHROPIC_API_KEY=<la llave del paso 1>
-   JARDIN_NTFY_TOPIC=<slug>-avisos-<algo-largo-al-azar>
-   ```
-
-   Opcionales: `JARDIN_AGENTE_MODELO` (por omisión `claude-opus-5-5`), `JARDIN_AGENTE_ESFUERZO` (`low`),
-   `JARDIN_AGENTE_MAX_DIA` (tope de mensajes de clientes al día, 300), `JARDIN_AVISOS_IDIOMA` (`es` o `en`).
-   Aviso por correo además del celular: `JARDIN_AVISOS_EMAIL`, `JARDIN_SMTP_HOST=smtp.gmail.com`, `JARDIN_SMTP_PORT=465`,
-   `JARDIN_SMTP_USER`, `JARDIN_SMTP_PASSWORD` (contraseña de aplicación de Gmail, no la normal).
-3. Actualiza e instala dependencias, y reinicia: `bash /root/sitios-clientes/deploy/servidor/instalar-sitio.sh ...` como siempre
-   (instala `anthropic` de `requirements.txt`) y `systemctl restart sitio-<slug>`.
-4. En el celular del dueño: app **ntfy** (gratis, Android y iPhone) → suscribirse al tema que pusiste en `JARDIN_NTFY_TOPIC`.
-   Los avisos llegan con cada cita o solicitud, también las que llegan por el formulario normal de la página.
-5. Prueba: pide precio, agenda una cita en inglés y otra en español, pide "hablar con el dueño". Revisa que llegue el aviso,
-   y borra o cancela las citas de prueba en el panel.
-
-## Cuidado
-
-- El tema de ntfy es como una contraseña: largo y al azar. Quien lo sepa puede leer los avisos.
-- La política de privacidad de la página ya menciona el chat cuando está activo.
-- Revisa el gasto del espacio de trabajo la primera semana y ajusta el límite. El costo por plática está en la Oficina → Costos.
