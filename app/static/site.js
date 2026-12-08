@@ -209,6 +209,99 @@ function renderChrome(site, opts = {}) {
   // desplegable "Services" en escritorio
   $$(".dd > button").forEach(b => b.onclick = () => { const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open); });
   document.addEventListener("click", e => { if (!e.target.closest(".dd")) $$(".dd > button").forEach(b => b.setAttribute("aria-expanded", "false")); });
+  if (s.agent) setupChat(s);
+}
+
+// ------------------------------------------------------------------ asistente de IA (solo si el sitio lo tiene activo)
+// La plática sigue al cambiar de página (sessionStorage); el historial completo vive en el servidor.
+function setupChat(s) {
+  if ($("#chat")) return;
+  const KEY = "chat_v1";
+  let st = {id: "", log: []};
+  try { st = JSON.parse(sessionStorage.getItem(KEY)) || st; } catch {}
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  // saludo y error con el nombre del negocio: se arman en el idioma de la página (no pasan por el diccionario)
+  const ES = LANG === "es", name = s.business_name.replace(/\.$/, "");
+  const first = (ES
+    ? `¡Hola! Soy el asistente en línea de ${name}. Le doy un precio, busco un día libre y agendo su visita.`
+    : `Hi! I'm the online assistant for ${name}. I can give you a price, find an open day and book your visit.`)
+    + (s.owner_name ? (ES ? ` ${s.owner_name} confirma cada cita.` : ` ${s.owner_name} confirms every booking.`) : "")
+    + (ES ? " También puede escribirme en inglés." : " Puede escribirme en español.");
+  const offline = ES ? `Disculpe, no pude conectarme. Llámenos o escríbanos al ${s.phone_display}.`
+    : `Sorry, I couldn't connect. Please call or text us at ${s.phone_display}.`;
+  const chips = ["How much for my yard?", "Book a visit", "Do you serve my area?"];
+  const box = document.createElement("div");
+  box.id = "chat";
+  box.innerHTML = `
+    <button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Chat with us</span></button>
+    <div class="chat-panel" id="chat-panel" role="dialog" hidden aria-label="Chat">
+      <div class="chat-head"><div><b></b><small>AI assistant · English or Spanish</small></div>
+        <button type="button" class="chat-x" aria-label="Close">×</button></div>
+      <div class="chat-log" data-notr aria-live="polite"></div>
+      <div class="chat-chips"></div>
+      <form class="chat-form" autocomplete="off">
+        <input name="m" maxlength="1000" placeholder="Type your message…" aria-label="Type your message…" required>
+        <input name="website" class="chat-hp" tabindex="-1" aria-hidden="true">
+        <button class="btn dark" type="submit" aria-label="Send">➤</button>
+      </form>
+      <p class="chat-note">Answers come from an AI assistant and may contain mistakes. Prices are estimates. <a href="/privacy">Privacy</a></p>
+    </div>`;
+  document.body.append(box);
+  $("#chat .chat-head b").textContent = s.business_name;
+  const fab = $("#chat .chat-fab"), panel = $("#chat-panel"), log = $("#chat .chat-log"), form = $("#chat .chat-form");
+  const input = form.elements.m, chipBox = $("#chat .chat-chips");
+  const add = (who, text, keep = true) => {
+    const p = document.createElement("p");
+    p.className = "chat-m " + who;
+    p.textContent = text;
+    log.append(p);
+    log.scrollTop = log.scrollHeight;
+    if (keep) { st.log.push([who, text]); st.log = st.log.slice(-60); save(); }
+    return p;
+  };
+  const render = () => {
+    log.textContent = "";
+    add("bot", first, false);
+    st.log.forEach(([w, t]) => add(w, t, false));
+    chipBox.innerHTML = st.log.length ? "" : chips.map(c => `<button type="button">${esc(tr(c))}</button>`).join("");
+  };
+  const open = v => {
+    panel.hidden = !v; fab.setAttribute("aria-expanded", String(v)); box.classList.toggle("open", v);
+    if (v) { render(); setTimeout(() => input.focus(), 50); }
+  };
+  fab.onclick = () => open(panel.hidden);
+  $("#chat .chat-x").onclick = () => open(false);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) open(false); });
+  chipBox.onclick = e => { const b = e.target.closest("button"); if (b) { input.value = b.textContent; form.requestSubmit(); } };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const msg = input.value.trim();
+    if (!msg || form.classList.contains("busy")) return;
+    chipBox.innerHTML = "";
+    add("me", msg);
+    input.value = "";
+    form.classList.add("busy");
+    const dots = add("bot typing", "…", false);
+    let reply;
+    try {
+      const r = await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({chat_id: st.id, message: msg, lang: LANG, source: SOURCE, website: form.elements.website.value})});
+      if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json();
+      st.id = d.chat_id || st.id;
+      reply = d.reply;
+      if (d.booking && window.fbq) window.fbq("track", "Schedule");
+    } catch {
+      reply = null;
+    }
+    log.removeChild(dots);
+    if (reply) add("bot", reply);
+    else add("bot", offline, false);
+    form.classList.remove("busy");
+    input.focus();
+  };
 }
 
 // Reseñas: calificación grande + botón a Google + carrusel con flechas

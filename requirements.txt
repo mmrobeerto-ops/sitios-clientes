@@ -5,3 +5,4 @@ python-multipart>=0.0.6
 httpx>=0.24.0
 pytest>=7.0
 tzdata
+anthropic>=2.18,<3

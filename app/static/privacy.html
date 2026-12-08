@@ -26,6 +26,8 @@
   <p>If you choose text, call or WhatsApp as your preferred contact, we'll use that number to reach you about your request. Reply STOP to any text message and we won't text you again.</p>
   <div id="pixel-note" hidden><h2 class="cond" style="font-size:30px;text-transform:uppercase;margin-top:28px">Advertising measurement</h2>
   <p>This site uses the Meta Pixel to measure how well our Facebook and Instagram ads work (for example, whether someone who saw an ad later asked for a quote). Meta may use cookies for this. You can control ad preferences in your Facebook or Instagram settings.</p></div>
+  <div id="ai-note" hidden><h2 class="cond" style="font-size:30px;text-transform:uppercase;margin-top:28px">Chat assistant</h2>
+  <p>The chat on this website is answered by an AI assistant. What you type in the chat is sent to our AI provider (Anthropic) only to write the replies, and we keep the conversation so we can follow up on your request. Please don't share payment card numbers or passwords in the chat.</p></div>
   <h2 class="cond" style="font-size:30px;text-transform:uppercase;margin-top:28px">Your choices</h2>
   <p>You can ask us to update or delete your information at any time. Contact us at <span id="pcontact"></span>.</p>
   <p class="muted" style="margin-top:28px">Last updated: <span id="pdate"></span></p>
@@ -40,6 +42,7 @@
   $("#pcontact").innerHTML = [s.phone_display && `<a href="${esc(s.tel_link)}">${esc(s.phone_display)}</a>`, s.email && `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`].filter(Boolean).join(" or ") || "the phone number on this site";
   $("#pdate").textContent = "November 2026";
   if (s.meta_pixel_id) $("#pixel-note").hidden = false;
+  if (s.agent) $("#ai-note").hidden = false;
 })();
 </script>
 </body>

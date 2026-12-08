@@ -34,3 +34,41 @@ Aliado Zona Este (DiDi).
 - Lee 10–20 conversaciones al azar y mejora el guion.
 - Revisa el gasto de WhatsApp y de la IA contra lo que se cobra.
 - Cuenta: conversaciones, citas, pasadas a persona → al [reporte](reporte.md).
+
+---
+
+# Agente de IA en una página con motor (chat en la página)
+
+Las páginas con motor (`app/`) ya traen el chat. Está apagado hasta que se activa en el servidor de ese cliente.
+Qué hace: contesta en inglés o español (según escriba el cliente), da el precio con el estimador de la página,
+busca días libres en el calendario, agenda la cita (queda **pendiente** para que el dueño la confirme) y le avisa al dueño
+al celular. Si el cliente pide algo que no está en la lista, una queja o hablar con una persona, deja la solicitud y avisa.
+El dueño ve las pláticas en `/api/admin/chats` (y las citas y solicitudes en su panel, con origen "AI chat").
+
+## Activarlo (en el servidor, como root)
+
+1. En platform.claude.com: un **espacio de trabajo por cliente**, con **límite de gasto** al mes, y una llave de ese espacio.
+2. Edita `/etc/sitios/<slug>.env` (nunca en el repositorio) y agrega:
+
+   ```
+   JARDIN_AGENTE=1
+   ANTHROPIC_API_KEY=<la llave del paso 1>
+   JARDIN_NTFY_TOPIC=<slug>-avisos-<algo-largo-al-azar>
+   ```
+
+   Opcionales: `JARDIN_AGENTE_MODELO` (por omisión `claude-opus-5-5`), `JARDIN_AGENTE_ESFUERZO` (`low`),
+   `JARDIN_AGENTE_MAX_DIA` (tope de mensajes de clientes al día, 300), `JARDIN_AVISOS_IDIOMA` (`es` o `en`).
+   Aviso por correo además del celular: `JARDIN_AVISOS_EMAIL`, `JARDIN_SMTP_HOST=smtp.gmail.com`, `JARDIN_SMTP_PORT=465`,
+   `JARDIN_SMTP_USER`, `JARDIN_SMTP_PASSWORD` (contraseña de aplicación de Gmail, no la normal).
+3. Actualiza e instala dependencias, y reinicia: `bash /root/sitios-clientes/deploy/servidor/instalar-sitio.sh ...` como siempre
+   (instala `anthropic` de `requirements.txt`) y `systemctl restart sitio-<slug>`.
+4. En el celular del dueño: app **ntfy** (gratis, Android y iPhone) → suscribirse al tema que pusiste en `JARDIN_NTFY_TOPIC`.
+   Los avisos llegan con cada cita o solicitud, también las que llegan por el formulario normal de la página.
+5. Prueba: pide precio, agenda una cita en inglés y otra en español, pide "hablar con el dueño". Revisa que llegue el aviso,
+   y borra o cancela las citas de prueba en el panel.
+
+## Cuidado
+
+- El tema de ntfy es como una contraseña: largo y al azar. Quien lo sepa puede leer los avisos.
+- La política de privacidad de la página ya menciona el chat cuando está activo.
+- Revisa el gasto del espacio de trabajo la primera semana y ajusta el límite. El costo por plática está en la Oficina → Costos.

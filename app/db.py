@@ -94,6 +94,19 @@ CREATE TABLE IF NOT EXISTS visits (
     n INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (day, kind, path, source, device)
 );
+-- Pláticas con el asistente de IA: historial completo (se manda tal cual a la API en cada turno)
+CREATE TABLE IF NOT EXISTS agent_chats (
+    id TEXT PRIMARY KEY,
+    lang TEXT NOT NULL DEFAULT 'en',
+    messages TEXT NOT NULL DEFAULT '[]',
+    turns INTEGER NOT NULL DEFAULT 0,
+    tokens_in INTEGER NOT NULL DEFAULT 0,
+    tokens_out INTEGER NOT NULL DEFAULT 0,
+    outcome TEXT NOT NULL DEFAULT '',          -- reserva o solicitud que salió de la plática
+    created REAL NOT NULL,
+    updated REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS agent_usage (day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS quotes (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,

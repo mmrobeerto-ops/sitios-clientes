@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import html
 import json
+import logging
 import math
 import os
 import re
@@ -21,11 +22,13 @@ from zoneinfo import ZoneInfo
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
+from . import agente, avisos
 from .db import DEFAULT_SETTINGS, Database
 
 STATIC = Path(__file__).parent / "static"
+log = logging.getLogger("sitio")
 DB_PATH = os.getenv("JARDIN_DB_PATH", "jardineria.db")
 UPLOAD_DIR = Path(os.getenv("JARDIN_UPLOAD_DIR", Path(__file__).parent.parent / "uploads"))
 NOINDEX = os.getenv("JARDIN_NOINDEX", "") == "1"   # vista previa: no aparecer en Google
@@ -318,6 +321,14 @@ class QuoteIn(BaseModel):
     _email = field_validator("email")(BookingIn.clean_email.__func__)
 
 
+class ChatIn(BaseModel):
+    chat_id: str = Field(default="", max_length=40)
+    message: str = Field(min_length=1, max_length=1000)
+    lang: Literal["en", "es"] = "en"
+    source: str = Field(default="", max_length=120)
+    website: str = Field(default="", max_length=0)   # trampa anti-spam
+
+
 class VisitIn(BaseModel):
     path: str = Field(default="/", max_length=120)
     source: str = Field(default="", max_length=120)
@@ -385,9 +396,9 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
     app.mount("/assets", StaticFiles(directory=STATIC), name="assets")
     hits: dict[str, deque] = defaultdict(deque)
 
-    def rate_limit(request: Request, limit=6, window=3600):
+    def rate_limit(request: Request, limit=6, window=3600, key=""):
         ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0].strip()
-        q, now = hits[ip], time.time()
+        q, now = hits[key + ip], time.time()
         while q and q[0] < now - window:
             q.popleft()
         if len(q) >= limit:
@@ -573,6 +584,7 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         public["whatsapp_link"] = wa_link(s["whatsapp"], f"Hi {s['business_name']}, I'd like a free estimate.")
         public["sms_link"] = sms_link(s["phone_display"], f"Hi {s['business_name']}, I'd like a free estimate.")
         public["tel_link"] = tel_link(s["phone_display"])
+        public["agent"] = agent_client() is not None
         public["logo_url"] = f"/media/{s['logo_src']}" if s.get("logo_src") else ""
         public["hero_url"] = f"/media/{s['hero_src']}" if s.get("hero_src") else ""
         public["hero_video_url"] = f"/media/{s['hero_video_src']}" if s.get("hero_video_src") else ""
@@ -598,10 +610,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         d0 = date.fromisoformat(start) if start else today()
         return day_info(s, d0, max(1, min(days, 120)))
 
-    @app.post("/api/bookings")
-    def create_booking(body: BookingIn, request: Request):
-        rate_limit(request)
-        s = db.settings()
+    def save_booking(s: dict, body: BookingIn, source: str):
+        """Guarda la reserva si el día sigue libre. Devuelve (id, estimado, token de fotos, zip_ok)."""
         e = estimate(s, body) if body.package_id else None
         try:
             d = date.fromisoformat(body.date)
@@ -620,7 +630,32 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                  body.package_id if e else None, e["package"] if e else "", e["size"] if e else "",
                  e["condition"] if e else "", e["frequency"] if e else "", ", ".join(e["addons"]) if e else "",
                  body.contact_pref, e["low"] if e else None, e["high"] if e else None, body.notes.strip(),
-                 clean_source(body.source), photo_token, time.time()))
+                 source, photo_token, time.time()))
+        return bid, e, photo_token, zip_ok
+
+    def notify_booking(s: dict, bid: str, body: BookingIn, e: dict | None, via: str, base: str):
+        lang = avisos.idioma()
+        L = MSG[lang]
+        lines = [f"• {L['service']}: {e['package'] if e else L['not_sure']}" + (f" ({e['frequency']})" if e and e["frequency"] else ""),
+                 f"• {L['day']}: {fmt_date(body.date, lang)}",
+                 f"• {L['name']}: {body.name.strip()} · {body.phone}",
+                 f"• {L['address']}: {body.address.strip()} {body.zip.strip()}".rstrip()]
+        if e:
+            lines.append(f"• {L['lot']}: {e['size']} · {e['condition']}")
+            if e["addons"]:
+                lines.append(f"• {L['addons']}: {', '.join(e['addons'])}")
+            lines.append(f"• {L['estimate']}: {estimate_text(e, s['currency_symbol'], lang)}")
+        if body.notes.strip():
+            lines.append(f"• {L['details']}: {body.notes.strip()}")
+        lines.append(f"({CONTACT.get(body.contact_pref, body.contact_pref)} · {via})")
+        avisos.avisar(f"{avisos.t('booking')} {bid} · {fmt_date(body.date, lang)}", "\n".join(lines), base + "admin")
+
+    @app.post("/api/bookings")
+    def create_booking(body: BookingIn, request: Request):
+        rate_limit(request)
+        s = db.settings()
+        bid, e, photo_token, zip_ok = save_booking(s, body, clean_source(body.source))
+        notify_booking(s, bid, body, e, avisos.t("via_web"), str(request.base_url))
         L = MSG[body.lang]
         lines = [L["book_hi"].format(biz=s["business_name"]),
                  f"• {L['booking']}: {bid}",
@@ -704,8 +739,120 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         if body.notes.strip():
             lines.append(f"• {L['about_yard']}: {body.notes.strip()}")
         msg = "\n".join(lines)
+        avisos.avisar(f"{avisos.t('quote')} {qid} · {body.name.strip()}",
+                      "\n".join([f"{body.name.strip()} · {body.phone}", body.city.strip(), ", ".join(names), body.notes.strip(),
+                                 f"({CONTACT.get(body.contact_pref, body.contact_pref)} · {avisos.t('via_web')})"]).replace("\n\n", "\n"),
+                      str(request.base_url) + "admin")
         return {"id": qid, "sms_url": sms_link(s["phone_display"], msg), "whatsapp_url": wa_link(s["whatsapp"], msg),
                 "tel_url": tel_link(s["phone_display"])}
+
+    # ---------------------------------------------------------- asistente de IA
+    app.state.agent_client = None    # las pruebas ponen aquí un cliente falso
+    api_client = {}
+
+    def agent_client():
+        if app.state.agent_client is not None:
+            return app.state.agent_client
+        if not agente.activo():
+            return None
+        if "c" not in api_client:
+            api_client["c"] = agente.cliente_api()
+        return api_client["c"]
+
+    def agent_tools(s: dict, body: ChatIn, cid: str, out: dict, base: str):
+        def lote(x):
+            return dict(package_id=x["package_id"] or None, size=x["size"], condition=x["condition"],
+                        frequency=x["frequency"], addon_ids=x["addon_ids"])
+
+        def run(name: str, x: dict) -> dict:
+            try:
+                if name == "get_price_estimate":
+                    if not x["package_id"]:
+                        raise ValueError("Choose a service from the list first.")
+                    e = estimate(s, EstimateIn(**lote(x)))
+                    return {**e, "text": estimate_text(e, s["currency_symbol"])}
+                if name == "check_availability":
+                    try:
+                        d0 = max(date.fromisoformat(x["from_date"]), today()) if x["from_date"] else today()
+                    except ValueError:
+                        d0 = today()
+                    days = [{"date": d["date"], "weekday": DAYS[date.fromisoformat(d["date"]).weekday()], "open_spots": d["remaining"]}
+                            for d in day_info(s, d0, 60) if d["open"]][:10]
+                    return {"open_days": days} if days else {"open_days": [], "note": "No open days in the next 60 days."}
+                if name == "check_zip":
+                    z = zips(s)
+                    return {"zip": x["zip"], "served": (not z) or x["zip"].strip() in z}
+                if name == "book_appointment":
+                    if out["bookings"] >= 2:
+                        raise ValueError("This chat already made two bookings. Ask the customer to call or text for more.")
+                    b = BookingIn(**lote(x), name=x["name"], phone=x["phone"], email=x["email"], address=x["address"],
+                                  zip=x["zip"], date=x["date"], contact_pref=x["contact_pref"], notes=x["notes"], lang=body.lang)
+                    bid, e, _, zip_ok = save_booking(s, b, clean_source("AI chat · " + (body.source or "Direct")))
+                    out["bookings"] += 1
+                    out["booking"] = {"id": bid, "date": b.date, "date_text": fmt_date(b.date, body.lang)}
+                    db.execute("UPDATE agent_chats SET outcome=TRIM(outcome || ' ' || ?) WHERE id=?", (bid, cid))
+                    notify_booking(s, bid, b, e, avisos.t("via_agent"), base)
+                    return {"booking_id": bid, "date": b.date, "status": "pending: the owner will text or call to confirm",
+                            "zip_in_area": zip_ok, "estimate": estimate_text(e, s["currency_symbol"]) if e else ""}
+                if name == "message_owner":
+                    q = QuoteIn(name=x["name"], phone=x["phone"], notes=f"{x['reason']}\n{x['summary']}"[:1000], lang=body.lang)
+                    qid = "Q-" + secrets.token_hex(3).upper()
+                    db.execute("INSERT INTO quotes(id,name,phone,email,city,services,notes,contact_pref,page,source,created)"
+                               " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                               (qid, q.name.strip(), q.phone, "", "", "", q.notes.strip(), "text", "AI chat",
+                                clean_source("AI chat · " + (body.source or "Direct")), time.time()))
+                    db.execute("UPDATE agent_chats SET outcome=TRIM(outcome || ' ' || ?) WHERE id=?", (qid, cid))
+                    avisos.avisar(f"{avisos.t('agent')} · {q.name.strip()}",
+                                  f"{q.name.strip()} · {q.phone}\n{x['reason']}\n\n{x['summary']}\n({avisos.t('via_agent')} · {qid})",
+                                  base + "admin")
+                    return {"ok": True, "request_id": qid}
+            except HTTPException as err:
+                raise ValueError(err.detail)
+            except ValidationError as err:
+                raise ValueError("; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in err.errors()))
+            raise ValueError(f"Unknown tool {name}")
+        return run
+
+    @app.post("/api/chat")
+    def chat(body: ChatIn, request: Request):
+        client = agent_client()
+        if client is None:
+            raise HTTPException(404, "Chat is not available")
+        rate_limit(request, limit=40, window=3600, key="chat:")
+        s = db.settings()
+        es = body.lang == "es"
+        busy = (f"Disculpe, ahora no puedo responder. Llámenos o escríbanos al {s['phone_display']}." if es else
+                f"Sorry, I can't answer right now. Please call or text us at {s['phone_display']}.")
+        day = today().isoformat()
+        with db.lock:
+            used = db.one("SELECT n FROM agent_usage WHERE day=?", (day,))
+            if used and used["n"] >= agente.MAX_DIA:
+                return {"chat_id": body.chat_id, "reply": busy, "booking": None}
+            db.execute("INSERT INTO agent_usage(day,n) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET n=n+1", (day,))
+        row = db.one("SELECT * FROM agent_chats WHERE id=?", (body.chat_id,)) if body.chat_id else None
+        if not row:
+            cid, hist, turns, now = "C-" + secrets.token_hex(8), [], 0, time.time()
+            db.execute("INSERT INTO agent_chats(id,lang,created,updated) VALUES(?,?,?,?)", (cid, body.lang, now, now))
+        else:
+            cid, hist, turns = row["id"], json.loads(row["messages"]), row["turns"]
+        if turns >= agente.MAX_TURNOS:
+            return {"chat_id": cid, "reply": busy, "booking": None}
+        system = agente.instrucciones(s, packages(), simple_rows("addons"), parse_est(s), simple_rows("faqs"),
+                                      f"{fmt_date(today().isoformat())}, {today().year} ({today().isoformat()})")
+        out = {"bookings": len([x for x in (row["outcome"] if row else "").split() if x.startswith("R-")]), "booking": None}
+        try:
+            text, new, use = agente.responder(client, system, hist + [{"role": "user", "content": body.message.strip()}],
+                                              agent_tools(s, body, cid, out, str(request.base_url)))
+        except Exception as err:   # la API falló o tardó: el cliente recibe el teléfono, la plática no se pierde
+            log.warning("asistente: %s: %s", type(err).__name__, err)
+            text, new, use = "", hist, {"in": 0, "out": 0}
+        if text:
+            db.execute("UPDATE agent_chats SET messages=?, turns=turns+1, tokens_in=tokens_in+?, tokens_out=tokens_out+?, updated=? "
+                       "WHERE id=?", (json.dumps(new, ensure_ascii=False), use["in"], use["out"], time.time(), cid))
+        else:
+            db.execute("UPDATE agent_chats SET tokens_in=tokens_in+?, tokens_out=tokens_out+?, updated=? WHERE id=?",
+                       (use["in"], use["out"], time.time(), cid))
+        return {"chat_id": cid, "reply": text or busy, "booking": out["booking"]}
 
     @app.get("/privacy", include_in_schema=False)
     def privacy():
@@ -1099,6 +1246,22 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         msg = f"Hi {r['name']}, this is {s['business_name']} about your free quote request {r['id']}."
         r["sms_client"], r["wa_client"], r["tel_client"] = sms_link(r["phone"], msg), wa_link(r["phone"], msg), tel_link(r["phone"])
         return r
+
+    @app.get("/api/admin/chats", dependencies=admin)
+    def admin_chats(limit: int = 50):
+        rows = db.all("SELECT * FROM agent_chats WHERE turns>0 ORDER BY updated DESC LIMIT ?", (max(1, min(limit, 200)),))
+        for r in rows:
+            lines = []
+            for m in json.loads(r.pop("messages")):
+                c = m["content"]
+                if isinstance(c, str):
+                    lines.append({"role": m["role"], "text": c})
+                else:
+                    t = "\n".join(b.get("text", "") for b in c if b.get("type") == "text").strip()
+                    if t:
+                        lines.append({"role": m["role"], "text": t})
+            r["transcript"] = lines
+        return {"enabled": agent_client() is not None, "notify": avisos.canales(), "chats": rows}
 
     @app.get("/api/admin/quotes", dependencies=admin)
     def list_quotes(status: str = ""):
