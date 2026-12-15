@@ -725,3 +725,8 @@ EN.update({
     "Ding, nuestro optimizador, aplicado a tu negocio: rutas, turnos, inventario o presupuesto, con la mejor combinación demostrada.":
         "Ding, our optimizer, applied to your business: routes, shifts, inventory or budget, with the best combination proven.",
 })
+
+EN.update({
+    "Optimizador que demuestra sus respuestas": "Optimizer that proves its answers",
+    "Aether Core": "Aether Core",
+})
