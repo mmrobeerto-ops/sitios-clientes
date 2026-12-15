@@ -682,3 +682,12 @@ EN.update({
     "Precios sin IVA. Los anuncios se pagan directo a Meta o Google. El consumo del agente (IA y mensajes de WhatsApp) va incluido en los planes Pro y Sistema completo hasta un límite de uso; sin esos planes se cobra según uso.":
         "Prices before tax. Ad spend is paid directly to Meta or Google. The agent's usage (AI and WhatsApp messages) is included in the Pro and Full System plans up to a usage limit; without those plans it's billed by usage.",
 })
+
+EN.update({
+    "Para negocios con equipo en la calle o presupuesto que repartir: acomoda a tus conductores, cuadrillas o técnicos por zona y horario, o reparte tu dinero entre campañas, y te dice cuál es la mejor combinación. Funciona con Ding, nuestro optimizador propio: además de darte la respuesta, demuestra cuándo es la mejor posible.":
+        "For businesses with a team on the road or a budget to split: assigns your drivers, crews or technicians by area and time slot, or splits your money across campaigns, and tells you the best combination. It runs on Ding, our own optimizer: besides giving you the answer, it proves when it's the best possible one.",
+    "Presupuesto por campaña": "Budget per campaign",
+    "Óptimo demostrado con Ding": "Proven optimal with Ding",
+    "Una herramienta propia para tu negocio (rutas, inventario, presupuesto), hecha con Ding, nuestro optimizador que demuestra sus respuestas.":
+        "A tool built for your business (routes, inventory, budget), made with Ding, our optimizer that proves its answers.",
+})

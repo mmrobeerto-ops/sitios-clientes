@@ -20,7 +20,7 @@ GRUPOS = [
         ("tab", "Tablero de seguimiento", "Cada prospecto de la página, WhatsApp o anuncios, con su estado.", 7000, 450, "p"),
         ("idioma", "Segundo idioma", "Toda la página en inglés y español.", 2500, 150, ""),
         ("marca", "Identidad de marca", "Logotipo, colores y tipografía.", 6000, 390, ""),
-        ("opt", "Optimizador a la medida", "Una herramienta propia para tu negocio: rutas, inventario o cálculos.", 0, 0, "q"),
+        ("opt", "Optimizador a la medida", "Una herramienta propia para tu negocio (rutas, inventario, presupuesto), hecha con Ding, nuestro optimizador que demuestra sus respuestas.", 0, 0, "q"),
     ]),
     ("plan", "radio", "Plan mensual", [
         ("", "Sin plan", "Solo el proyecto.", 0, 0, ""),
