@@ -90,6 +90,32 @@ css = '''<style>
 .pending b{display:block;font-size:clamp(32px,5vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1}
 .pending small{display:block;margin-top:14px;font-size:14px;opacity:.7}
 
+/* Ding */
+.ding .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.ding h2{margin-top:16px;max-width:15ch}
+.ding .lead{color:var(--ink-2);margin-top:24px;max-width:46ch;font-size:clamp(17px,1.4vw,19px)}
+.ding-ej{margin-top:32px;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,28px)}
+.ding-ej h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.ding-ej ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:15px}
+.ding-ej li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.ding-ej li span{color:var(--ink-2);white-space:nowrap}
+.ding-res{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:16px}
+.ding-res b{font-size:clamp(30px,3vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.ding-res small{color:var(--ink-2);font-size:14px}
+.ding-ok{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);border:1px solid currentColor;border-radius:99px;padding:3px 10px}
+.ding-vs{margin-top:10px;color:var(--ink-2);font-size:14px}
+.ding-chart h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:12px}
+.ding-chart>p{color:var(--ink-2);font-size:14px;margin-top:6px;max-width:48ch}
+.ding-bars{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.ding-bars li{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:12px;font-size:15px}
+.ding-bars .bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.ding-bars .bar i{display:block;height:100%;border-radius:inherit;background:var(--ink-3)}
+.ding-bars li.me{font-weight:600}
+.ding-bars li.me .bar i{background:var(--accent)}
+.ding-bars b{text-align:right;font-weight:600}
+.ding-nota{margin-top:24px;color:var(--ink-2);font-size:14px;max-width:52ch;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:900px){.ding .wrap{grid-template-columns:1fr}}
+
 /* Banda TZANIX */
 .band{background:var(--surface);color:var(--ink)}
 .band .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
@@ -566,6 +592,41 @@ body = f'''
         <div><b id="m-ttfb">–</b><span>Respuesta del servidor</span></div>
         <div><b id="m-kb">–</b><span>Datos transferidos</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ding" id="ding">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">Nuestro optimizador</span>
+      <h2>Ding: la mejor combinación, demostrada.</h2>
+      <p class="lead">Ding es el motor de nuestro Optimizador. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.</p>
+      <div class="ding-ej">
+        <h3>Ejemplo: repartir $18,000 MXN entre 10 campañas</h3>
+        <ul>
+          <li>Google: "jardinero Tijuana"<span>$6,000</span></li>
+          <li>Instagram: reels de corte de pasto<span>$4,200</span></li>
+          <li>Facebook: Zona Este<span>$3,500</span></li>
+          <li>Facebook: Otay<span>$2,800</span></li>
+          <li>WhatsApp: lista de clientes<span>$900</span></li>
+          <li>Marketplace<span>$500</span></li>
+        </ul>
+        <div class="ding-res"><b>207</b><small>clientes estimados con $17,900</small><span class="ding-ok">Óptimo demostrado</span></div>
+        <p class="ding-vs">Si solo escoges las campañas más grandes: 175 clientes.</p>
+      </div>
+    </div>
+    <div class="ding-chart rv">
+      <span class="label">Prueba con 84 problemas difíciles</span>
+      <h3>Óptimos demostrados, de 84</h3>
+      <p>Problemas de referencia (Pisinger, 2005), con 10 segundos de límite para cada uno.</p>
+      <ul class="ding-bars">
+        <li class="me">Ding<span class="bar"><i style="width:96.4%"></i></span><b>81</b></li>
+        <li>CP-SAT<span class="bar"><i style="width:75%"></i></span><b>63</b></li>
+        <li>HiGHS<span class="bar"><i style="width:69%"></i></span><b>58</b></li>
+        <li>OR-Tools<span class="bar"><i style="width:59.5%"></i></span><b>50</b></li>
+      </ul>
+      <p class="ding-nota">CP-SAT, HiGHS y OR-Tools son herramientas generales que resuelven muchos tipos de problemas. Ding está hecho para este tipo en particular, y por eso gana aquí. Ding resolvió las 84 pruebas en 102 segundos en total; los demás tardaron más de 300.</p>
     </div>
   </div>
 </section>

@@ -691,3 +691,26 @@ EN.update({
     "Una herramienta propia para tu negocio (rutas, inventario, presupuesto), hecha con Ding, nuestro optimizador que demuestra sus respuestas.":
         "A tool built for your business (routes, inventory, budget), made with Ding, our optimizer that proves its answers.",
 })
+
+EN.update({
+    "Nuestro optimizador": "Our optimizer",
+    "Ding: la mejor combinación, demostrada.": "Ding: the best combination, proven.",
+    "Ding es el motor de nuestro Optimizador. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.":
+        "Ding is the engine behind our Optimizer. It picks the best combination when there's a limit: campaigns within a budget, jobs in a day, products in an order. Besides giving you the answer, it proves there isn't a better one. If it can't prove it, it tells you the most that could be missing.",
+    "Ejemplo: repartir $18,000 MXN entre 10 campañas": "Example: splitting $18,000 MXN across 10 campaigns",
+    'Google: "jardinero Tijuana"': 'Google: "jardinero Tijuana" (gardener Tijuana)',
+    "Instagram: reels de corte de pasto": "Instagram: lawn mowing reels",
+    "Facebook: Zona Este": "Facebook: Zona Este",
+    "Facebook: Otay": "Facebook: Otay",
+    "WhatsApp: lista de clientes": "WhatsApp: customer list",
+    "Marketplace": "Marketplace",
+    "clientes estimados con $17,900": "estimated customers for $17,900",
+    "Óptimo demostrado": "Proven optimal",
+    "Si solo escoges las campañas más grandes: 175 clientes.": "If you just pick the biggest campaigns: 175 customers.",
+    "Prueba con 84 problemas difíciles": "Tested on 84 hard problems",
+    "Óptimos demostrados, de 84": "Proven optimal, out of 84",
+    "Problemas de referencia (Pisinger, 2005), con 10 segundos de límite para cada uno.": "Standard benchmark problems (Pisinger, 2005), with a 10-second limit for each one.",
+    "Ding": "Ding", "CP-SAT": "CP-SAT", "HiGHS": "HiGHS", "OR-Tools": "OR-Tools",
+    "CP-SAT, HiGHS y OR-Tools son herramientas generales que resuelven muchos tipos de problemas. Ding está hecho para este tipo en particular, y por eso gana aquí. Ding resolvió las 84 pruebas en 102 segundos en total; los demás tardaron más de 300.":
+        "CP-SAT, HiGHS and OR-Tools are general-purpose tools that solve many kinds of problems. Ding is built for this kind in particular, which is why it wins here. Ding worked through all 84 tests in 102 seconds total; the others took over 300.",
+})
