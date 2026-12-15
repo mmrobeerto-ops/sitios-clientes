@@ -599,9 +599,9 @@ body = f'''
 <section class="sec ding" id="ding">
   <div class="wrap">
     <div class="rv">
-      <span class="label">Nuestro optimizador</span>
+      <span class="label">Hecho por Tetl</span>
       <h2>Ding: la mejor combinación, demostrada.</h2>
-      <p class="lead">Ding es el motor de nuestro Optimizador. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.</p>
+      <p class="lead">Ding es nuestro optimizador propio. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.</p>
       <div class="ding-ej">
         <h3>Ejemplo: repartir $18,000 MXN entre 10 campañas</h3>
         <ul>
@@ -648,7 +648,7 @@ body = f'''
     <div class="sec-head rv"><h2>Elige cómo empezar</h2><span class="label">Tres caminos, un solo equipo</span></div>
     <div class="paths">
       <article class="path rv"><span class="chip">Punto de partida</span><h3>Diagnóstico gratis</h3><p>Revisamos tu página, tu ficha de Google, tus anuncios y cómo te contactan tus clientes. Te entregamos qué te está costando clientes y qué arreglar primero.</p><b>Ideal si no sabes por dónde empezar</b><a class="pill" href="#contacto" data-interes="Diagnóstico gratis">Pedir diagnóstico</a></article>
-      <article class="path rv"><span class="chip">Por proyecto</span><h3>Lo construimos</h3><p>Página web, agente de IA, tablero de seguimiento u optimizador, hecho a la medida. Cotización cerrada: 50% al iniciar y 50% al entregar.</p><b>Ideal si ya sabes lo que necesitas</b><a class="pill light" href="#contacto" data-interes="Página web nueva">Cotizar proyecto</a></article>
+      <article class="path rv"><span class="chip">Por proyecto</span><h3>Lo construimos</h3><p>Página web, agente de IA, tablero de seguimiento o Ding, hecho a la medida. Cotización cerrada: 50% al iniciar y 50% al entregar.</p><b>Ideal si ya sabes lo que necesitas</b><a class="pill light" href="#contacto" data-interes="Página web nueva">Cotizar proyecto</a></article>
       <article class="path hot rv"><span class="chip">Cada mes</span><h3>Nos quedamos contigo</h3><p>Alojamiento con TZANIX, cambios, publicidad, visibilidad en IA y tu reporte de resultados. Tu negocio crece mes con mes sin que te preocupes por la parte técnica.</p><b>Ideal para crecer sin contratar a nadie</b><a class="pill light" href="#contacto" data-interes="Plan mensual">Hablemos del plan</a></article>
     </div>
   </div>

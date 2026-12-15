@@ -555,7 +555,7 @@ EN = {
 'Publicidad': 'Advertising',
 'Puedes pedirnos en cualquier momento acceder a tus datos, corregirlos, borrarlos u oponerte a su uso. Escríbenos desde la': 'You can ask us at any time to access, correct or delete your data, or to stop using it. Write to us from the',
 'Punto de partida': 'Starting point',
-'Página web, agente de IA, tablero de seguimiento u optimizador, hecho a la medida. Cotización cerrada: 50% al iniciar y 50% al entregar.': 'Website, AI agent, follow-up dashboard or optimizer, custom-built. Fixed quote: 50% to start and 50% on delivery.',
+'Página web, agente de IA, tablero de seguimiento o Ding, hecho a la medida. Cotización cerrada: 50% al iniciar y 50% al entregar.': 'Website, AI agent, follow-up dashboard or Ding, custom-built. Fixed quote: 50% to start and 50% on delivery.',
 'Quién es responsable de tus datos': 'Who is responsible for your data',
 'Qué datos pedimos': 'What data we ask for',
 'Qué datos pide Tetl Digital, para qué los usa y cómo ejercer tus derechos ARCO.': "What data Tetl Digital asks for, what it's used for and how to exercise your ARCO rights.",
@@ -695,8 +695,8 @@ EN.update({
 EN.update({
     "Nuestro optimizador": "Our optimizer",
     "Ding: la mejor combinación, demostrada.": "Ding: the best combination, proven.",
-    "Ding es el motor de nuestro Optimizador. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.":
-        "Ding is the engine behind our Optimizer. It picks the best combination when there's a limit: campaigns within a budget, jobs in a day, products in an order. Besides giving you the answer, it proves there isn't a better one. If it can't prove it, it tells you the most that could be missing.",
+    "Ding es nuestro optimizador propio. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.":
+        "Ding is our own optimizer. It picks the best combination when there's a limit: campaigns within a budget, jobs in a day, products in an order. Besides giving you the answer, it proves there isn't a better one. If it can't prove it, it tells you the most that could be missing.",
     "Ejemplo: repartir $18,000 MXN entre 10 campañas": "Example: splitting $18,000 MXN across 10 campaigns",
     'Google: "jardinero Tijuana"': 'Google: "jardinero Tijuana" (gardener Tijuana)',
     "Instagram: reels de corte de pasto": "Instagram: lawn mowing reels",
@@ -713,4 +713,15 @@ EN.update({
     "Ding": "Ding", "CP-SAT": "CP-SAT", "HiGHS": "HiGHS", "OR-Tools": "OR-Tools",
     "CP-SAT, HiGHS y OR-Tools son herramientas generales que resuelven muchos tipos de problemas. Ding está hecho para este tipo en particular, y por eso gana aquí. Ding resolvió las 84 pruebas en 102 segundos en total; los demás tardaron más de 300.":
         "CP-SAT, HiGHS and OR-Tools are general-purpose tools that solve many kinds of problems. Ding is built for this kind in particular, which is why it wins here. Ding worked through all 84 tests in 102 seconds total; the others took over 300.",
+})
+
+EN.update({
+    "Ding": "Ding", "Ver detalles: Ding": "See details: Ding", "Hecho por Tetl": "Made by Tetl",
+    "Rutas, turnos y presupuesto, con la mejor combinación": "Routes, shifts and budget, in the best combination",
+    "Nuestro optimizador propio, para negocios con equipo en la calle o presupuesto que repartir: acomoda a tus conductores, cuadrillas o técnicos por zona y horario, o reparte tu dinero entre campañas, y te da la mejor combinación. Además de darte la respuesta, demuestra cuándo es la mejor posible.":
+        "Our own optimizer, for businesses with a team on the road or a budget to split: it assigns your drivers, crews or technicians by area and time slot, or splits your money across campaigns, and gives you the best combination. Besides giving you the answer, it proves when it's the best possible one.",
+    "Óptimo demostrado": "Proven optimal",
+    "Ding a la medida": "Ding, custom-built",
+    "Ding, nuestro optimizador, aplicado a tu negocio: rutas, turnos, inventario o presupuesto, con la mejor combinación demostrada.":
+        "Ding, our optimizer, applied to your business: routes, shifts, inventory or budget, with the best combination proven.",
 })
