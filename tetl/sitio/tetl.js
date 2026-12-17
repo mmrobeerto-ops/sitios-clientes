@@ -63,12 +63,12 @@ const CONFIG = {
     const C = EN ? {
       mes: "/mo", nada: "Choose what you need to see the price.", cotiza: "quoted separately",
       plan: "Plan", paquete: "Package", medida: "Custom", desc: "Package price (−10%)", proy: "Project", ant: "Deposit to start (50%)", mens: "Monthly",
-      hola: "Hi, I built this quote on aureasystems.mx:", nom: "Name", neg: "Business", notas: "Notes",
+      hola: "Hi, I built this quote on tetldigital.com:", nom: "Name", neg: "Business", notas: "Notes",
       falta: "Add your name and business so we know who's asking."
     } : {
       mes: "/mes", nada: "Elige lo que necesitas para ver el precio.", cotiza: "se cotiza aparte",
       plan: "Plan", paquete: "Paquete", medida: "A mi medida", desc: "Precio de paquete (−10 %)", proy: "Proyecto", ant: "Anticipo para empezar (50 %)", mens: "Mensualidad",
-      hola: "Hola, armé esta cotización en aureasystems.mx:", nom: "Nombre", neg: "Negocio", notas: "Notas",
+      hola: "Hola, armé esta cotización en tetldigital.com:", nom: "Nombre", neg: "Negocio", notas: "Notas",
       falta: "Escribe tu nombre y tu negocio para saber quién nos escribe."
     };
     const precio = el => +(USD ? el.dataset.usd : el.dataset.mxn) || 0;

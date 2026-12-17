@@ -9,7 +9,8 @@ no aquí: este repositorio es público. Aquí va el "dónde se paga y cómo se c
 |---|---|---|
 | Servidor `sitios-sfo` | DigitalOcean → Billing | Ahí viven todas las páginas, la Oficina, los agentes y TZANIX. Un solo servidor para todos. |
 | Respaldo del servidor fuera de la máquina | DigitalOcean → Droplet → Backups | El servidor ya guarda una copia diaria (14 días) **dentro** de sí mismo. Si se pierde la máquina, se pierde también esa copia. El respaldo de DigitalOcean cuesta un porcentaje del droplet y lo cubre. |
-| Dominio del estudio (aureasystems.mx) | Su registrador | Anota en la Oficina cuándo vence. |
+| Dominio del estudio (tetldigital.com) | Su registrador | Anota en la Oficina cuándo vence. |
+| Dominio anterior (aureasystems.mx) | Su registrador | Hay que renovarlo: redirige a tetldigital.com y ahí vive oficina.aureasystems.mx. |
 | Claude (plan para trabajar) | claude.ai → Configuración → Facturación | Es la herramienta con la que se hacen las páginas y los agentes. |
 
 **Gratis:** GitHub (repos), Let's Encrypt (HTTPS), Bitwarden (contraseñas), Meta Business Suite, Google Business

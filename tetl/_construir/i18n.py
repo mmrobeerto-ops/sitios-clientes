@@ -4,7 +4,7 @@ import os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from en_tr import EN
 
-SITE = 'https://aureasystems.mx'   # dominio público: vistas previas, canonical y hreflang
+SITE = 'https://tetldigital.com'   # dominio público: vistas previas, canonical y hreflang
 B = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sitio', '')
 S = os.path.dirname(os.path.abspath(__file__))
 PAGES = ['index.html', 'aviso-de-privacidad.html', 'casos/aliado-zona-este.html', 'casos/bigs-lawn-service.html']

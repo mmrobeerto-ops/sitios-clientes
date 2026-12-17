@@ -1,4 +1,4 @@
-# Tetl Digital · sitio del estudio (aureasystems.mx)
+# Tetl Digital · sitio del estudio (tetldigital.com)
 
 Página propia del estudio: portada, estudios de caso (Aliado Zona Este y Big's Lawn Service) y versión en inglés.
 No usa el motor de `app/`: es HTML estático.
@@ -16,19 +16,23 @@ bash tetl/_construir/construir.sh
 
 Datos de contacto, redes, GitHub de TZANIX/aether-core y el sitio de Big's Lawn se configuran sin regenerar en `tetl/sitio/tetl.js` (bloque `CONFIG`).
 
-## Publicar en aureasystems.mx (servidor `sitios-sfo`)
+## Publicar en tetldigital.com (servidor `sitios-sfo`)
 
-1. En el DNS de `aureasystems.mx` (donde lo compraste), dos registros **A**:
+1. En el DNS de `tetldigital.com` (donde lo compraste), dos registros **A**:
    ```
-   A   aureasystems.mx       →  167.99.160.90
-   A   www.aureasystems.mx   →  167.99.160.90
+   A   @     →  167.99.160.90
+   A   www   →  167.99.160.90
    ```
 2. En el servidor, como root, desde la copia de este repo:
    ```bash
-   bash deploy/servidor/instalar-estatico.sh  tetl  aureasystems.mx  https://github.com/mmrobeerto-ops/sitios-clientes.git  tetl/sitio
+   bash deploy/servidor/instalar-estatico.sh  tetl  tetldigital.com  https://github.com/mmrobeerto-ops/sitios-clientes.git  tetl/sitio
    bash deploy/servidor/activar-reto.sh      # mete la página al reto silencioso de TZANIX
    ```
    Si el DNS todavía no apuntaba, vuelve a correr el primer comando cuando ya apunte y se activa el HTTPS.
+
+   **Mudanza desde aureasystems.mx (diciembre 2026):** como la página ya estaba instalada con el dominio viejo, se usa
+   `bash deploy/servidor/mudar-dominio.sh tetl tetldigital.com aureasystems.mx`. Deja la página en el dominio nuevo
+   y `aureasystems.mx` redirigiendo (301) a `tetldigital.com`. `oficina.aureasystems.mx` sigue igual.
 3. Actualizar después de un cambio: `git -C /opt/sitios/tetl pull`.
 4. Visitas: `python3 /root/sitios-clientes/deploy/servidor/visitas.py tetl`.
 
