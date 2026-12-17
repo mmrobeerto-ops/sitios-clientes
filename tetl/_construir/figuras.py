@@ -144,23 +144,60 @@ def ia():
 
 def ruta():
     p = 'fo'
+    f = lambda u, v: (200 + .76 * (u - v), 168 + .44 * (u + v))
+    def pts(lst): return ' '.join(f'{x:.1f},{y:.1f}' for x, y in (f(u, v) for u, v in lst))
+    board = pts([(-100, -100), (100, -100), (100, 100), (-100, 100)])
+    streets = ''.join(f'<polyline points="{pts([(s, -100), (s, 100)])}"/><polyline points="{pts([(-100, s), (100, s)])}"/>' for s in (-50, 0, 50))
     blocks = ''
-    for (x, y, h) in [(130, 196, 30), (176, 172, 52), (232, 198, 22), (270, 220, 40), (160, 248, 18), (226, 262, 34), (300, 180, 26), (110, 236, 44)]:
-        blocks += _box(x, y, 18, h, '#3B3532', '#221E1C', '#2D2826')
-    route = 'M96 250 L168 214 L222 241 L292 206'
-    pins = ''.join(f'<g transform="translate({x} {y})"><g class="bob b{k+1}"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#{p}orb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g>'
-                   for k, (x, y) in enumerate([(96, 228), (222, 219), (292, 184)]))
+    for (u, v, h) in [(-75, -75, 26), (-25, -75, 44), (25, -75, 18), (75, -25, 34), (-75, -25, 16), (-75, 25, 38), (25, 25, 50), (75, 25, 22), (-25, 75, 30), (25, 75, 14), (75, 75, 40), (-25, 25, 20)]:
+        x, y = f(u, v)
+        blocks += _box(round(x, 1), round(y - 8 - h, 1), 16, h, '#4A413C', '#221E1C', '#302A27')
+    rt = [(-50, 100), (-50, 0), (0, 0), (0, -50), (50, -50), (50, -100)]
+    route = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in (f(u, v) for u, v in rt))
+    pin = lambda x, y, k: (f'<g transform="translate({x:.1f} {y:.1f})"><g class="bob b{k}"><ellipse cx="0" cy="1" rx="7" ry="2.6" fill="#000" opacity=".45"/>'
+                           f'<path d="M0 0 C-6 -9 -11 -15 -11 -23 a11 11 0 1 1 22 0 c0 8 -5 14 -11 23z" fill="url(#{p}cu)"/><circle cy="-23" r="4.2" fill="#2A1C15"/></g></g>')
+    pins = pin(*f(-50, 100), 1) + pin(*f(0, 0), 2) + pin(*f(50, -100), 3)
     return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="200" cy="320" rx="150" ry="34" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><g transform="{ISO.format(x=200,y=150)}"><rect x="-120" y="-60" width="240" height="240" rx="16" fill="#1C1917" stroke="#3E3632"/>
-  <g stroke="#2E2926" stroke-width="10">{''.join(f'<line x1="-120" y1="{v}" x2="120" y2="{v}"/><line x1="{v}" y1="-60" x2="{v}" y2="180"/>' for v in (-60, 0, 60, 120))}</g></g>
+<ellipse cx="200" cy="268" rx="120" ry="14" fill="#000" opacity=".4" filter="url(#{p}sh)"/>
+<g class="d1"><polygon points="{pts([(-100, 100), (100, 100)])} {f(100, 100)[0]:.1f},{f(100, 100)[1] + 10:.1f} {f(-100, 100)[0]:.1f},{f(-100, 100)[1] + 10:.1f}" fill="#141110"/>
+  <polygon points="{pts([(100, -100), (100, 100)])} {f(100, 100)[0]:.1f},{f(100, 100)[1] + 10:.1f} {f(100, -100)[0]:.1f},{f(100, -100)[1] + 10:.1f}" fill="#1E1A18"/>
+  <polygon points="{board}" fill="#1F1B19" stroke="#4A3F39" stroke-width="1"/>
+  <g stroke="#2F2A27" stroke-width="7" stroke-linecap="round" fill="none">{streets}</g>
   {blocks}</g>
-<g class="d2"><path d="{route}" fill="none" stroke="#C98F72" stroke-width="10" stroke-linejoin="round" opacity=".18"/>
-  <path class="route" d="{route}" fill="none" stroke="url(#{p}cu2)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
-  <circle r="6" fill="#FBF1EA"><animateMotion dur="4s" repeatCount="indefinite" path="{route}"/></circle>
-  <circle r="12" fill="url(#{p}glow)"><animateMotion dur="4s" repeatCount="indefinite" path="{route}"/></circle></g>
-<g class="d3">{pins}</g>
+<g class="d2"><path d="{route}" fill="none" stroke="#C98F72" stroke-width="9" stroke-linejoin="round" opacity=".16"/>
+  <path class="route" d="{route}" fill="none" stroke="url(#{p}cu2)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
+  <circle r="5" fill="#FBF1EA"><animateMotion dur="4s" repeatCount="indefinite" path="{route}"/></circle>
+  {pins}</g>
+<g class="d3"><g class="bob b2"><g transform="translate(206 300)"><rect width="164" height="62" rx="14" fill="url(#{p}gl)" stroke="#6E5D53"/>
+  <circle cx="24" cy="31" r="12" fill="url(#{p}cu)"/><path d="M18 31 l4.5 4.5 l8 -9" fill="none" stroke="#2A1C15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="27" font-size="13" font-weight="600" fill="#F4EDE4" font-family="Inter Tight,system-ui,sans-serif">Óptimo demostrado</text>
+  <text x="44" y="45" font-size="11.5" fill="#C8957A" font-family="Inter Tight,system-ui,sans-serif">207 clientes · $17,900</text></g></g></g>
 </svg>'''
+
+
+def web_real():
+    return '''<div class="fig fx fxw" aria-hidden="true">
+<div class="d1 fx-glow"></div>
+<div class="d2 fx-lap"><div class="fx-bar"><i></i><i></i><i></i><span>bigslawn.com</span></div><img src="img/bigs/escritorio.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="d3 fx-phone fx-pw"><div class="fx-scr"><img class="fx-scroll" src="img/bigs/movil-largo.webp" alt="" loading="lazy" decoding="async"></div></div>
+<div class="d3 fx-chip fx-cw"><b></b>Cliente real · BIG'S Lawn</div>
+</div>'''
+
+
+def ia_real():
+    return '''<div class="fig fx fxi" aria-hidden="true">
+<div class="d1 fx-glow"></div>
+<div class="d2 fx-phone fx-pi"><div class="fx-scr fx-chat">
+  <div class="fx-hd"><span class="fx-av">B</span><span><b>BIG'S Lawn</b><small>Asistente · en línea</small></span></div>
+  <div class="fx-msgs">
+    <p class="fx-m in m1">¿Cuánto cuesta cortar mi pasto?</p>
+    <p class="fx-m out m2">Un jardín estándar sale en $40–$55 por visita. ¿Te aparto el martes a las 10?</p>
+    <p class="fx-m in m3">Sí, por favor</p>
+    <p class="fx-m out m4">Listo ✓ Cita confirmada: martes 10:00</p>
+    <p class="fx-typing"><i></i><i></i><i></i></p>
+  </div></div></div>
+<div class="d3 fx-chip fx-ci"><b></b>Cita agendada sola</div>
+</div>'''
 
 
 def crm():
@@ -316,6 +353,42 @@ CSS = '''
 .sys-steps b{display:block;font-size:17px;color:var(--ink)}
 .sys-steps span{display:block;margin-top:6px;color:var(--ink-2);font-size:15px;line-height:1.45}
 @media (max-width:700px){.sys-steps{grid-template-columns:1fr}.sys-steps::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--copper),transparent)}.sys-steps li{padding:0 0 0 46px}}
+/* figuras con capturas reales (HTML) */
+.fx{container-type:size;overflow:hidden}
+.fx>*{position:absolute}
+.fx-glow{inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(200,149,122,.22),transparent 70%)}
+.fx img{display:block;width:100%}
+.fx-lap{left:7%;top:17%;width:70%;border-radius:8px;overflow:hidden;background:#141110;box-shadow:0 0 0 1px rgba(214,164,135,.35),0 24px 40px -18px rgba(0,0,0,.9)}
+.fx-lap img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.fx-bar{display:flex;align-items:center;gap:1.2cqw;height:6cqw;padding:0 2.4cqw;background:#2A2522}
+.fx-bar i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#5A4E47}.fx-bar i:first-child{background:#C8957A}
+.fx-bar span{margin-left:1.6cqw;flex:1;height:3.6cqw;border-radius:2cqw;background:#1A1716;color:#B9AA9E;font-size:2.3cqw;line-height:3.6cqw;padding-left:2cqw}
+.fx-phone{border-radius:6cqw;padding:1.6cqw;background:linear-gradient(150deg,#F1CDB4,#B57A5E 45%,#6E4130);box-shadow:0 26px 40px -16px rgba(0,0,0,.95)}
+.fx-scr{position:relative;width:100%;height:100%;border-radius:4.6cqw;overflow:hidden;background:#fff}
+.fx-pw{right:8%;top:34%;width:27%;height:57%}
+.fx-scroll{animation:fxscroll 14s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes fxscroll{0%,10%{transform:none}45%,58%{transform:translateY(-42%)}92%,100%{transform:none}}
+.fx-chip{display:flex;align-items:center;gap:1.6cqw;padding:1.8cqw 3cqw;border-radius:99px;background:rgba(26,23,22,.88);box-shadow:inset 0 0 0 1px rgba(214,164,135,.45);color:#F4EDE4;font-size:3.2cqw;font-weight:500;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.fx-chip b{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#C8957A;box-shadow:0 0 0 1cqw rgba(200,149,122,.25)}
+.fx-cw{left:7%;top:76%}
+.fx-pi{left:22%;top:9%;width:50%;height:84%}
+.fx-chat{display:flex;flex-direction:column;background:#ECE5DD}
+.fx-hd{display:flex;align-items:center;gap:2.2cqw;padding:2.6cqw 3cqw;background:#2A2522;color:#F4EDE4}
+.fx-hd b{display:block;font-size:3.3cqw;font-weight:600;line-height:1.2}.fx-hd small{display:block;font-size:2.4cqw;color:#C8957A}
+.fx-av{display:grid;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;background:linear-gradient(150deg,#F1CDB4,#B57A5E);color:#2A1C15;font-weight:700;font-size:3.2cqw}
+.fx-msgs{position:relative;flex:1;padding:3cqw 2.6cqw;display:flex;flex-direction:column;gap:2cqw}
+.fx-m{max-width:82%;padding:1.8cqw 2.6cqw;border-radius:3cqw;font-size:2.9cqw;line-height:1.3;color:#1F1B19;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.12);opacity:0;animation:fxmsg 12s ease infinite}
+.fx-m.in{align-self:flex-start;background:#fff;border-top-left-radius:.8cqw}
+.fx-m.out{align-self:flex-end;background:#F6DCC8;border-top-right-radius:.8cqw}
+.fx-m.m2{animation-name:fxmsg2}.fx-m.m3{animation-name:fxmsg3}.fx-m.m4{animation-name:fxmsg4}
+@keyframes fxmsg{0%,3%{opacity:0;transform:translateY(2cqw)}7%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxmsg2{0%,22%{opacity:0;transform:translateY(2cqw)}26%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxmsg3{0%,42%{opacity:0;transform:translateY(2cqw)}46%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxmsg4{0%,62%{opacity:0;transform:translateY(2cqw)}66%,92%{opacity:1;transform:none}100%{opacity:0}}
+.fx-typing{position:absolute;right:2.6cqw;bottom:3cqw;display:flex;gap:1cqw;padding:2cqw 2.6cqw;border-radius:3cqw;background:#F6DCC8;opacity:0;animation:fxtype 12s ease infinite}
+.fx-typing i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#8A5A44;animation:typing 1.2s ease-in-out infinite}.fx-typing i:nth-child(2){animation-delay:.15s}.fx-typing i:nth-child(3){animation-delay:.3s}
+@keyframes fxtype{0%,9%{opacity:0}11%,21%{opacity:1}23%,48%{opacity:0}50%,61%{opacity:1}63%,100%{opacity:0}}
+.fx-ci{right:5%;top:70%;animation-delay:-2s}
 .svc-grid.quieto .fig *{animation-play-state:paused!important}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.svc-card.open{grid-column:1/-1}.svc-card.open .svc-stage{aspect-ratio:16/10}}
 @media (max-width:560px){.svc-grid{gap:10px}.svc-txt{padding:14px 14px 16px}.svc-txt .sub{font-size:13.5px}.svc-plus{width:26px;height:26px;top:10px;right:10px;font-size:16px}}
@@ -351,7 +424,7 @@ SERVICIOS = [
      'Nuestro optimizador propio, para negocios con equipo en la calle o presupuesto que repartir: acomoda a tus conductores, cuadrillas o técnicos por zona y horario, o reparte tu dinero entre campañas, y te da la mejor combinación. Además de darte la respuesta, demuestra cuándo es la mejor posible.',
      ['Conductores y cuadrillas', 'Zonas y horarios', 'Presupuesto por campaña', 'Óptimo demostrado', 'Plan diario por WhatsApp']),
 ]
-FIG = {'web': web, 'admin': admin, 'tzanix': tzanix, 'ads': ads, 'ia': ia, 'ruta': ruta, 'crm': crm, 'aeo': aeo, 'reporte': reporte}
+FIG = {'web': web_real, 'admin': admin, 'tzanix': tzanix, 'ads': ads, 'ia': ia_real, 'ruta': ruta, 'crm': crm, 'aeo': aeo, 'reporte': reporte}
 
 SISTEMA = [('Atraer', 'Página web, anuncios y visibilidad en IA para que te encuentren.'),
            ('Atender', 'El agente de IA contesta en segundos y cada cliente queda en tu tablero de seguimiento.'),

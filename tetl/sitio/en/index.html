@@ -563,6 +563,42 @@
 .sys-steps b{display:block;font-size:17px;color:var(--ink)}
 .sys-steps span{display:block;margin-top:6px;color:var(--ink-2);font-size:15px;line-height:1.45}
 @media (max-width:700px){.sys-steps{grid-template-columns:1fr}.sys-steps::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--copper),transparent)}.sys-steps li{padding:0 0 0 46px}}
+/* figuras con capturas reales (HTML) */
+.fx{container-type:size;overflow:hidden}
+.fx>*{position:absolute}
+.fx-glow{inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(200,149,122,.22),transparent 70%)}
+.fx img{display:block;width:100%}
+.fx-lap{left:7%;top:17%;width:70%;border-radius:8px;overflow:hidden;background:#141110;box-shadow:0 0 0 1px rgba(214,164,135,.35),0 24px 40px -18px rgba(0,0,0,.9)}
+.fx-lap img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.fx-bar{display:flex;align-items:center;gap:1.2cqw;height:6cqw;padding:0 2.4cqw;background:#2A2522}
+.fx-bar i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#5A4E47}.fx-bar i:first-child{background:#C8957A}
+.fx-bar span{margin-left:1.6cqw;flex:1;height:3.6cqw;border-radius:2cqw;background:#1A1716;color:#B9AA9E;font-size:2.3cqw;line-height:3.6cqw;padding-left:2cqw}
+.fx-phone{border-radius:6cqw;padding:1.6cqw;background:linear-gradient(150deg,#F1CDB4,#B57A5E 45%,#6E4130);box-shadow:0 26px 40px -16px rgba(0,0,0,.95)}
+.fx-scr{position:relative;width:100%;height:100%;border-radius:4.6cqw;overflow:hidden;background:#fff}
+.fx-pw{right:8%;top:34%;width:27%;height:57%}
+.fx-scroll{animation:fxscroll 14s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes fxscroll{0%,10%{transform:none}45%,58%{transform:translateY(-42%)}92%,100%{transform:none}}
+.fx-chip{display:flex;align-items:center;gap:1.6cqw;padding:1.8cqw 3cqw;border-radius:99px;background:rgba(26,23,22,.88);box-shadow:inset 0 0 0 1px rgba(214,164,135,.45);color:#F4EDE4;font-size:3.2cqw;font-weight:500;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.fx-chip b{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#C8957A;box-shadow:0 0 0 1cqw rgba(200,149,122,.25)}
+.fx-cw{left:7%;top:76%}
+.fx-pi{left:22%;top:9%;width:50%;height:84%}
+.fx-chat{display:flex;flex-direction:column;background:#ECE5DD}
+.fx-hd{display:flex;align-items:center;gap:2.2cqw;padding:2.6cqw 3cqw;background:#2A2522;color:#F4EDE4}
+.fx-hd b{display:block;font-size:3.3cqw;font-weight:600;line-height:1.2}.fx-hd small{display:block;font-size:2.4cqw;color:#C8957A}
+.fx-av{display:grid;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;background:linear-gradient(150deg,#F1CDB4,#B57A5E);color:#2A1C15;font-weight:700;font-size:3.2cqw}
+.fx-msgs{position:relative;flex:1;padding:3cqw 2.6cqw;display:flex;flex-direction:column;gap:2cqw}
+.fx-m{max-width:82%;padding:1.8cqw 2.6cqw;border-radius:3cqw;font-size:2.9cqw;line-height:1.3;color:#1F1B19;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.12);opacity:0;animation:fxmsg 12s ease infinite}
+.fx-m.in{align-self:flex-start;background:#fff;border-top-left-radius:.8cqw}
+.fx-m.out{align-self:flex-end;background:#F6DCC8;border-top-right-radius:.8cqw}
+.fx-m.m2{animation-name:fxmsg2}.fx-m.m3{animation-name:fxmsg3}.fx-m.m4{animation-name:fxmsg4}
+@keyframes fxmsg{0%,3%{opacity:0;transform:translateY(2cqw)}7%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxmsg2{0%,22%{opacity:0;transform:translateY(2cqw)}26%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxmsg3{0%,42%{opacity:0;transform:translateY(2cqw)}46%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxmsg4{0%,62%{opacity:0;transform:translateY(2cqw)}66%,92%{opacity:1;transform:none}100%{opacity:0}}
+.fx-typing{position:absolute;right:2.6cqw;bottom:3cqw;display:flex;gap:1cqw;padding:2cqw 2.6cqw;border-radius:3cqw;background:#F6DCC8;opacity:0;animation:fxtype 12s ease infinite}
+.fx-typing i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#8A5A44;animation:typing 1.2s ease-in-out infinite}.fx-typing i:nth-child(2){animation-delay:.15s}.fx-typing i:nth-child(3){animation-delay:.3s}
+@keyframes fxtype{0%,9%{opacity:0}11%,21%{opacity:1}23%,48%{opacity:0}50%,61%{opacity:1}63%,100%{opacity:0}}
+.fx-ci{right:5%;top:70%;animation-delay:-2s}
 .svc-grid.quieto .fig *{animation-play-state:paused!important}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.svc-card.open{grid-column:1/-1}.svc-card.open .svc-stage{aspect-ratio:16/10}}
 @media (max-width:560px){.svc-grid{gap:10px}.svc-txt{padding:14px 14px 16px}.svc-txt .sub{font-size:13.5px}.svc-plus{width:26px;height:26px;top:10px;right:10px;font-size:16px}}
@@ -607,36 +643,12 @@
   <div class="wrap">
     <div class="sec-head rv"><h2>What we do</h2><span class="label">Tap a card to see more</span></div>
     <div class="svc-grid" id="svc-grid">
-<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
-<linearGradient id="fwcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
-<linearGradient id="fwcu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
-<linearGradient id="fwiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
-<linearGradient id="fwivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
-<linearGradient id="fwdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
-<linearGradient id="fwgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
-<radialGradient id="fworb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
-<radialGradient id="fwglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
-<filter id="fwsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<ellipse cx="200" cy="318" rx="120" ry="34" fill="#000" opacity=".45" filter="url(#fwsh)"/>
-<g class="d1"><g transform="matrix(.866 .5 -.866 .5 200 170)">
-  <rect x="-70" y="-120" width="140" height="240" rx="22" fill="url(#fwdk)" stroke="#5A504A" stroke-width="3"/>
-  <rect x="-60" y="-110" width="120" height="220" rx="16" fill="#141210"/>
-</g></g>
-<g class="d2"><g class="bob b1"><g transform="matrix(.866 .5 -.866 .5 206 132)">
-  <rect x="-56" y="-100" width="112" height="190" rx="14" fill="url(#fwgl)" stroke="#6B5F57" stroke-width="1.5"/>
-  <g transform="translate(-56 -100)"><rect x="18" y="60" width="84" height="7" rx="3.5" fill="#8E847C" opacity=".55"/><rect x="18" y="82" width="64" height="7" rx="3.5" fill="#8E847C" opacity=".55"/><rect x="18" y="104" width="76" height="7" rx="3.5" fill="#8E847C" opacity=".55"/><rect x="18" y="140" width="76" height="24" rx="12" fill="url(#fwcu)" class="pulse"/></g>
-</g></g></g>
-<g class="d3"><g class="bob b2"><g transform="matrix(.866 .5 -.866 .5 214 86)">
-  <rect x="-50" y="-96" width="100" height="40" rx="12" fill="url(#fwcu)"/>
-  <circle cx="-30" cy="-76" r="10" fill="#FBF1EA"/><rect x="-14" y="-80" width="48" height="8" rx="4" fill="#FBF1EA" opacity=".8"/>
-</g></g></g>
-<g class="d3"><g class="bob b3"><g transform="translate(270 238)">
-  <rect x="-44" y="-15" width="88" height="30" rx="15" fill="url(#fwcu)"/>
-  <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="600" fill="#2A1C15" font-family="Inter Tight,system-ui,sans-serif">WhatsApp</text>
-  <circle class="ripple" cx="0" cy="0" r="18" fill="none" stroke="#F1CDB4" stroke-width="2"/>
-</g></g></g>
-</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="See details: Website">+</button><div class="svc-txt"><h3>Website</h3><p class="sub">Mobile-first design that opens instantly</p><div class="svc-more"><div><p>Your business online, built mobile-first: it loads instantly and leads customers straight to messaging or calling you.</p><ul><li>Mobile-first design</li><li>WhatsApp button</li><li>Quote request form</li><li>Bilingual</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><div class="fig fx fxw" aria-hidden="true">
+<div class="d1 fx-glow"></div>
+<div class="d2 fx-lap"><div class="fx-bar"><i></i><i></i><i></i><span>bigslawn.com</span></div><img src="../img/bigs/escritorio.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="d3 fx-phone fx-pw"><div class="fx-scr"><img class="fx-scroll" src="../img/bigs/movil-largo.webp" alt="" loading="lazy" decoding="async"></div></div>
+<div class="d3 fx-chip fx-cw"><b></b>Real client · BIG'S Lawn</div>
+</div></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="See details: Website">+</button><div class="svc-txt"><h3>Website</h3><p class="sub">Mobile-first design that opens instantly</p><div class="svc-more"><div><p>Your business online, built mobile-first: it loads instantly and leads customers straight to messaging or calling you.</p><ul><li>Mobile-first design</li><li>WhatsApp button</li><li>Quote request form</li><li>Bilingual</li></ul></div></div></div></article>
 <article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
 <linearGradient id="fpcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
 <linearGradient id="fpcu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
@@ -683,34 +695,19 @@
   <g transform="translate(340 168)"><path d="M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z" fill="#F1CDB4" class="spark s2" transform="scale(.7)"/></g>
   <g transform="translate(58 230)"><path d="M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z" fill="#D19C7E" class="spark s3" transform="scale(.55)"/></g></g>
 </svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="See details: AI visibility">+</button><div class="svc-txt"><h3>AI visibility</h3><p class="sub">Get found on Google, ChatGPT and Gemini</p><div class="svc-more"><div><p>More and more people ask AI who to hire. We prepare your site and your Google Business Profile so search engines and AI assistants understand your business and can recommend it.</p><ul><li>SEO</li><li>Google Business Profile</li><li>Structured data</li><li>ChatGPT and Gemini</li></ul></div></div></div></article>
-<article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
-<linearGradient id="ficu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
-<linearGradient id="ficu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
-<linearGradient id="fiiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6F1"/><stop offset="1" stop-color="#D9CEC4"/></linearGradient>
-<linearGradient id="fiivs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDB2"/><stop offset="1" stop-color="#EFE6DE"/></linearGradient>
-<linearGradient id="fidk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3431"/><stop offset="1" stop-color="#1B1816"/></linearGradient>
-<linearGradient id="figl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A423E" stop-opacity=".9"/><stop offset="1" stop-color="#211D1B" stop-opacity=".95"/></linearGradient>
-<radialGradient id="fiorb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDE4DC"/><stop offset="1" stop-color="#A89A8F"/></radialGradient>
-<radialGradient id="figlow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
-<filter id="fish" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<ellipse cx="200" cy="330" rx="100" ry="22" fill="#000" opacity=".5" filter="url(#fish)"/>
-<g class="d1"><circle cx="200" cy="205" r="120" fill="url(#figlow)" class="breathe"/>
-  <ellipse cx="200" cy="215" rx="150" ry="58" fill="none" stroke="#8E7A6E" stroke-width="1.4" opacity=".7"/>
-  <ellipse cx="200" cy="215" rx="116" ry="92" fill="none" stroke="#C98F72" stroke-width="1.4" opacity=".5" transform="rotate(-18 200 215)"/>
-  <circle r="5" fill="#F1CDB4"><animateMotion dur="6s" repeatCount="indefinite" path="M50 215 a150 58 0 1 0 300 0 a150 58 0 1 0 -300 0"/></circle>
-  <circle r="4" fill="#E7AE8D"><animateMotion dur="9s" repeatCount="indefinite" begin="-3s" path="M350 215 a150 58 0 1 0 -300 0 a150 58 0 1 0 300 0"/></circle>
-</g>
-<g class="d2"><g class="bob b1"><circle cx="200" cy="205" r="72" fill="url(#fiorb)"/>
-  <circle cx="200" cy="205" r="40" fill="none" stroke="url(#ficu)" stroke-width="5" opacity=".9"/>
-  <circle cx="200" cy="205" r="22" fill="url(#ficu)" class="core"/></g></g>
-<g class="d3">
-  <g class="bob b2"><g transform="translate(92 92)"><path d="M0 0 h86 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-58 l-16 14 v-14 h-12 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14z" fill="url(#figl)" stroke="#7A6C63" stroke-width="1.5"/>
-    <circle class="dot d0" cx="30" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d1x" cx="50" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d2x" cx="70" cy="31" r="6" fill="#D9CEC4"/></g></g>
-  <g class="bob b3"><g transform="translate(240 78)"><g class="pop"><path d="M14 0 h70 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-10 v14 l-16 -14 h-44 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14z" fill="url(#ficu)"/>
-    <rect x="14" y="17" width="56" height="7" rx="3.5" fill="#FBF1EA" opacity=".85"/><rect x="14" y="31" width="38" height="7" rx="3.5" fill="#FBF1EA" opacity=".6"/></g></g></g>
-</g>
-</svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="See details: AI agent">+</button><div class="svc-txt"><h3>AI agent</h3><p class="sub">Answers on WhatsApp and hands off to a person</p><div class="svc-more"><div><p>Serves your customers on WhatsApp day and night: answers questions, books appointments, captures leads and hands the chat to you when a person is needed.</p><ul><li>24/7 service</li><li>WhatsApp</li><li>Lead tracking</li><li>Hands off to a person</li></ul></div></div></div></article>
+<article class="svc-card rv"><div class="svc-stage"><div class="fig fx fxi" aria-hidden="true">
+<div class="d1 fx-glow"></div>
+<div class="d2 fx-phone fx-pi"><div class="fx-scr fx-chat">
+  <div class="fx-hd"><span class="fx-av">B</span><span><b>BIG'S Lawn</b><small>Assistant · online</small></span></div>
+  <div class="fx-msgs">
+    <p class="fx-m in m1">How much to mow my lawn?</p>
+    <p class="fx-m out m2">A standard yard is $40–$55 per visit. Want me to book Tuesday at 10?</p>
+    <p class="fx-m in m3">Yes, please</p>
+    <p class="fx-m out m4">Done ✓ Booked: Tuesday 10:00</p>
+    <p class="fx-typing"><i></i><i></i><i></i></p>
+  </div></div></div>
+<div class="d3 fx-chip fx-ci"><b></b>Booked on its own</div>
+</div></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="See details: AI agent">+</button><div class="svc-txt"><h3>AI agent</h3><p class="sub">Answers on WhatsApp and hands off to a person</p><div class="svc-more"><div><p>Serves your customers on WhatsApp day and night: answers questions, books appointments, captures leads and hands the chat to you when a person is needed.</p><ul><li>24/7 service</li><li>WhatsApp</li><li>Lead tracking</li><li>Hands off to a person</li></ul></div></div></div></article>
 <article class="svc-card rv"><div class="svc-stage"><svg viewBox="0 0 400 400" class="fig" aria-hidden="true"><defs>
 <linearGradient id="fccu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DCC8"/><stop offset=".45" stop-color="#D19C7E"/><stop offset="1" stop-color="#7A4A35"/></linearGradient>
 <linearGradient id="fccu2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B57A5E"/><stop offset="1" stop-color="#F1CDB4"/></linearGradient>
@@ -817,15 +814,20 @@
 <radialGradient id="foglow"><stop offset="0" stop-color="#E7AE8D" stop-opacity=".55"/><stop offset="1" stop-color="#E7AE8D" stop-opacity="0"/></radialGradient>
 <filter id="fosh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<ellipse cx="200" cy="320" rx="150" ry="34" fill="#000" opacity=".45" filter="url(#fosh)"/>
-<g class="d1"><g transform="matrix(.866 .5 -.866 .5 200 150)"><rect x="-120" y="-60" width="240" height="240" rx="16" fill="#1C1917" stroke="#3E3632"/>
-  <g stroke="#2E2926" stroke-width="10"><line x1="-120" y1="-60" x2="120" y2="-60"/><line x1="-60" y1="-60" x2="-60" y2="180"/><line x1="-120" y1="0" x2="120" y2="0"/><line x1="0" y1="-60" x2="0" y2="180"/><line x1="-120" y1="60" x2="120" y2="60"/><line x1="60" y1="-60" x2="60" y2="180"/><line x1="-120" y1="120" x2="120" y2="120"/><line x1="120" y1="-60" x2="120" y2="180"/></g></g>
-  <g><polygon points="112,205.0 130,214 130,244 112,235.0" fill="#221E1C"/><polygon points="148,205.0 130,214 130,244 148,235.0" fill="#2D2826"/><polygon points="130,196 148,205.0 130,214 112,205.0" fill="#3B3532"/></g><g><polygon points="158,181.0 176,190 176,242 158,233.0" fill="#221E1C"/><polygon points="194,181.0 176,190 176,242 194,233.0" fill="#2D2826"/><polygon points="176,172 194,181.0 176,190 158,181.0" fill="#3B3532"/></g><g><polygon points="214,207.0 232,216 232,238 214,229.0" fill="#221E1C"/><polygon points="250,207.0 232,216 232,238 250,229.0" fill="#2D2826"/><polygon points="232,198 250,207.0 232,216 214,207.0" fill="#3B3532"/></g><g><polygon points="252,229.0 270,238 270,278 252,269.0" fill="#221E1C"/><polygon points="288,229.0 270,238 270,278 288,269.0" fill="#2D2826"/><polygon points="270,220 288,229.0 270,238 252,229.0" fill="#3B3532"/></g><g><polygon points="142,257.0 160,266 160,284 142,275.0" fill="#221E1C"/><polygon points="178,257.0 160,266 160,284 178,275.0" fill="#2D2826"/><polygon points="160,248 178,257.0 160,266 142,257.0" fill="#3B3532"/></g><g><polygon points="208,271.0 226,280 226,314 208,305.0" fill="#221E1C"/><polygon points="244,271.0 226,280 226,314 244,305.0" fill="#2D2826"/><polygon points="226,262 244,271.0 226,280 208,271.0" fill="#3B3532"/></g><g><polygon points="282,189.0 300,198 300,224 282,215.0" fill="#221E1C"/><polygon points="318,189.0 300,198 300,224 318,215.0" fill="#2D2826"/><polygon points="300,180 318,189.0 300,198 282,189.0" fill="#3B3532"/></g><g><polygon points="92,245.0 110,254 110,298 92,289.0" fill="#221E1C"/><polygon points="128,245.0 110,254 110,298 128,289.0" fill="#2D2826"/><polygon points="110,236 128,245.0 110,254 92,245.0" fill="#3B3532"/></g></g>
-<g class="d2"><path d="M96 250 L168 214 L222 241 L292 206" fill="none" stroke="#C98F72" stroke-width="10" stroke-linejoin="round" opacity=".18"/>
-  <path class="route" d="M96 250 L168 214 L222 241 L292 206" fill="none" stroke="url(#focu2)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
-  <circle r="6" fill="#FBF1EA"><animateMotion dur="4s" repeatCount="indefinite" path="M96 250 L168 214 L222 241 L292 206"/></circle>
-  <circle r="12" fill="url(#foglow)"><animateMotion dur="4s" repeatCount="indefinite" path="M96 250 L168 214 L222 241 L292 206"/></circle></g>
-<g class="d3"><g transform="translate(96 228)"><g class="bob b1"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#foorb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g><g transform="translate(222 219)"><g class="bob b2"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#foorb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g><g transform="translate(292 184)"><g class="bob b3"><ellipse cx="0" cy="22" rx="12" ry="4" fill="#000" opacity=".5"/><circle cy="-4" r="17" fill="url(#foorb)"/><circle cx="7" cy="-14" r="5" fill="#E07B4F"/></g></g></g>
+<ellipse cx="200" cy="268" rx="120" ry="14" fill="#000" opacity=".4" filter="url(#fosh)"/>
+<g class="d1"><polygon points="48.0,168.0 200.0,256.0 200.0,266.0 48.0,178.0" fill="#141110"/>
+  <polygon points="352.0,168.0 200.0,256.0 200.0,266.0 352.0,178.0" fill="#1E1A18"/>
+  <polygon points="200.0,80.0 352.0,168.0 200.0,256.0 48.0,168.0" fill="#1F1B19" stroke="#4A3F39" stroke-width="1"/>
+  <g stroke="#2F2A27" stroke-width="7" stroke-linecap="round" fill="none"><polyline points="238.0,102.0 86.0,190.0"/><polyline points="162.0,102.0 314.0,190.0"/><polyline points="276.0,124.0 124.0,212.0"/><polyline points="124.0,124.0 276.0,212.0"/><polyline points="314.0,146.0 162.0,234.0"/><polyline points="86.0,146.0 238.0,234.0"/></g>
+  <g><polygon points="184.0,76.0 200.0,84.0 200.0,110.0 184.0,102.0" fill="#221E1C"/><polygon points="216.0,76.0 200.0,84.0 200.0,110.0 216.0,102.0" fill="#302A27"/><polygon points="200.0,68.0 216.0,76.0 200.0,84.0 184.0,76.0" fill="#4A413C"/></g><g><polygon points="222.0,80.0 238.0,88.0 238.0,132.0 222.0,124.0" fill="#221E1C"/><polygon points="254.0,80.0 238.0,88.0 238.0,132.0 254.0,124.0" fill="#302A27"/><polygon points="238.0,72.0 254.0,80.0 238.0,88.0 222.0,80.0" fill="#4A413C"/></g><g><polygon points="260.0,128.0 276.0,136.0 276.0,154.0 260.0,146.0" fill="#221E1C"/><polygon points="292.0,128.0 276.0,136.0 276.0,154.0 292.0,146.0" fill="#302A27"/><polygon points="276.0,120.0 292.0,128.0 276.0,136.0 260.0,128.0" fill="#4A413C"/></g><g><polygon points="260.0,156.0 276.0,164.0 276.0,198.0 260.0,190.0" fill="#221E1C"/><polygon points="292.0,156.0 276.0,164.0 276.0,198.0 292.0,190.0" fill="#302A27"/><polygon points="276.0,148.0 292.0,156.0 276.0,164.0 260.0,156.0" fill="#4A413C"/></g><g><polygon points="146.0,108.0 162.0,116.0 162.0,132.0 146.0,124.0" fill="#221E1C"/><polygon points="178.0,108.0 162.0,116.0 162.0,132.0 178.0,124.0" fill="#302A27"/><polygon points="162.0,100.0 178.0,108.0 162.0,116.0 146.0,108.0" fill="#4A413C"/></g><g><polygon points="108.0,108.0 124.0,116.0 124.0,154.0 108.0,146.0" fill="#221E1C"/><polygon points="140.0,108.0 124.0,116.0 124.0,154.0 140.0,146.0" fill="#302A27"/><polygon points="124.0,100.0 140.0,108.0 124.0,116.0 108.0,108.0" fill="#4A413C"/></g><g><polygon points="184.0,140.0 200.0,148.0 200.0,198.0 184.0,190.0" fill="#221E1C"/><polygon points="216.0,140.0 200.0,148.0 200.0,198.0 216.0,190.0" fill="#302A27"/><polygon points="200.0,132.0 216.0,140.0 200.0,148.0 184.0,140.0" fill="#4A413C"/></g><g><polygon points="222.0,190.0 238.0,198.0 238.0,220.0 222.0,212.0" fill="#221E1C"/><polygon points="254.0,190.0 238.0,198.0 238.0,220.0 254.0,212.0" fill="#302A27"/><polygon points="238.0,182.0 254.0,190.0 238.0,198.0 222.0,190.0" fill="#4A413C"/></g><g><polygon points="108.0,160.0 124.0,168.0 124.0,198.0 108.0,190.0" fill="#221E1C"/><polygon points="140.0,160.0 124.0,168.0 124.0,198.0 140.0,190.0" fill="#302A27"/><polygon points="124.0,152.0 140.0,160.0 124.0,168.0 108.0,160.0" fill="#4A413C"/></g><g><polygon points="146.0,198.0 162.0,206.0 162.0,220.0 146.0,212.0" fill="#221E1C"/><polygon points="178.0,198.0 162.0,206.0 162.0,220.0 178.0,212.0" fill="#302A27"/><polygon points="162.0,190.0 178.0,198.0 162.0,206.0 146.0,198.0" fill="#4A413C"/></g><g><polygon points="184.0,194.0 200.0,202.0 200.0,242.0 184.0,234.0" fill="#221E1C"/><polygon points="216.0,194.0 200.0,202.0 200.0,242.0 216.0,234.0" fill="#302A27"/><polygon points="200.0,186.0 216.0,194.0 200.0,202.0 184.0,194.0" fill="#4A413C"/></g><g><polygon points="146.0,148.0 162.0,156.0 162.0,176.0 146.0,168.0" fill="#221E1C"/><polygon points="178.0,148.0 162.0,156.0 162.0,176.0 178.0,168.0" fill="#302A27"/><polygon points="162.0,140.0 178.0,148.0 162.0,156.0 146.0,148.0" fill="#4A413C"/></g></g>
+<g class="d2"><path d="M86.0 190.0 L162.0 146.0 L200.0 168.0 L238.0 146.0 L276.0 168.0 L314.0 146.0" fill="none" stroke="#C98F72" stroke-width="9" stroke-linejoin="round" opacity=".16"/>
+  <path class="route" d="M86.0 190.0 L162.0 146.0 L200.0 168.0 L238.0 146.0 L276.0 168.0 L314.0 146.0" fill="none" stroke="url(#focu2)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
+  <circle r="5" fill="#FBF1EA"><animateMotion dur="4s" repeatCount="indefinite" path="M86.0 190.0 L162.0 146.0 L200.0 168.0 L238.0 146.0 L276.0 168.0 L314.0 146.0"/></circle>
+  <g transform="translate(86.0 190.0)"><g class="bob b1"><ellipse cx="0" cy="1" rx="7" ry="2.6" fill="#000" opacity=".45"/><path d="M0 0 C-6 -9 -11 -15 -11 -23 a11 11 0 1 1 22 0 c0 8 -5 14 -11 23z" fill="url(#focu)"/><circle cy="-23" r="4.2" fill="#2A1C15"/></g></g><g transform="translate(200.0 168.0)"><g class="bob b2"><ellipse cx="0" cy="1" rx="7" ry="2.6" fill="#000" opacity=".45"/><path d="M0 0 C-6 -9 -11 -15 -11 -23 a11 11 0 1 1 22 0 c0 8 -5 14 -11 23z" fill="url(#focu)"/><circle cy="-23" r="4.2" fill="#2A1C15"/></g></g><g transform="translate(314.0 146.0)"><g class="bob b3"><ellipse cx="0" cy="1" rx="7" ry="2.6" fill="#000" opacity=".45"/><path d="M0 0 C-6 -9 -11 -15 -11 -23 a11 11 0 1 1 22 0 c0 8 -5 14 -11 23z" fill="url(#focu)"/><circle cy="-23" r="4.2" fill="#2A1C15"/></g></g></g>
+<g class="d3"><g class="bob b2"><g transform="translate(206 300)"><rect width="164" height="62" rx="14" fill="url(#fogl)" stroke="#6E5D53"/>
+  <circle cx="24" cy="31" r="12" fill="url(#focu)"/><path d="M18 31 l4.5 4.5 l8 -9" fill="none" stroke="#2A1C15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="27" font-size="13" font-weight="600" fill="#F4EDE4" font-family="Inter Tight,system-ui,sans-serif">Proven optimal</text>
+  <text x="44" y="45" font-size="11.5" fill="#C8957A" font-family="Inter Tight,system-ui,sans-serif">207 customers · $17,900</text></g></g></g>
 </svg></div><button class="svc-plus" type="button" aria-expanded="false" aria-label="See details: Ding">+</button><div class="svc-txt"><h3>Ding</h3><p class="sub">Routes, shifts and budget, in the best combination</p><div class="svc-more"><div><p>Our own optimizer, for businesses with a team on the road or a budget to split: it assigns your drivers, crews or technicians by area and time slot, or splits your money across campaigns, and gives you the best combination. Besides giving you the answer, it proves when it's the best possible one.</p><ul><li>Drivers and crews</li><li>Areas and time slots</li><li>Budget per campaign</li><li>Proven optimal</li><li>Daily plan on WhatsApp</li></ul></div></div></div></article>
 </div>
 <div class="sys rv"><div class="sys-h"><h3>Everything connected in one system</h3><span class="label">Attract · Respond · Measure</span></div><ol class="sys-steps"><li data-n="1"><b>Attract</b><span>Website, ads and AI visibility so people find you.</span></li><li data-n="2"><b>Respond</b><span>The AI agent replies in seconds and every customer lands on your follow-up board.</span></li><li data-n="3"><b>Measure</b><span>A monthly report on what worked, so you invest where the results are.</span></li></ol></div>

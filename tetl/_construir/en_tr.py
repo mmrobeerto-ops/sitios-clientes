@@ -730,3 +730,16 @@ EN.update({
     "Optimizador que demuestra sus respuestas": "Optimizer that proves its answers",
     "Aether Core": "Aether Core",
 })
+
+# Figuras con capturas reales (servicios)
+EN.update({
+    "Cliente real · BIG'S Lawn": "Real client · BIG'S Lawn",
+    "Asistente · en línea": "Assistant · online",
+    "¿Cuánto cuesta cortar mi pasto?": "How much to mow my lawn?",
+    "Un jardín estándar sale en $40–$55 por visita. ¿Te aparto el martes a las 10?": "A standard yard is $40–$55 per visit. Want me to book Tuesday at 10?",
+    "Sí, por favor": "Yes, please",
+    "Listo ✓ Cita confirmada: martes 10:00": "Done ✓ Booked: Tuesday 10:00",
+    "Cita agendada sola": "Booked on its own",
+    "207 clientes · $17,900": "207 customers · $17,900",
+})
+EN.update({"B": "B", "BIG'S Lawn": "BIG'S Lawn", "bigslawn.com": "bigslawn.com"})
