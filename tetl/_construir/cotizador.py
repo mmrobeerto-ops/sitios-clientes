@@ -6,29 +6,29 @@ Precios de lista (los mismos del documento interno de precios). La lógica vive 
 GRUPOS = [
     ("pagina", "radio", "Tu página", [
         ("", "Sin página", "Ya tengo página o no la necesito.", 0, 0, ""),
-        ("pag1", "Página de una sección", "Una página para celular con WhatsApp, llamada, mapa y tu ficha de Google.", 5500, 350, "p"),
-        ("sitio", "Sitio de 4 a 6 secciones", "Inicio, servicios, galería, opiniones, contacto y formulario de cotización.", 11000, 690, "p"),
-        ("motor", "Página con motor", "Cotizador de precios, reservas en línea y un panel para cambiar precios y fotos.", 19000, 1200, "p"),
+        ("pag1", "Página de una sección", "Una página para celular con WhatsApp, llamada, mapa y tu ficha de Google.", 4650, 295, "p"),
+        ("sitio", "Sitio de 4 a 6 secciones", "Inicio, servicios, galería, opiniones, contacto y formulario de cotización.", 9350, 585, "p"),
+        ("motor", "Página con motor", "Cotizador de precios, reservas en línea y un panel para cambiar precios y fotos.", 16150, 1020, "p"),
     ]),
     ("agente", "radio", "Agente de IA para WhatsApp", [
         ("", "Sin agente", "Contesto yo mis mensajes.", 0, 0, ""),
-        ("agb", "Agente básico", "Contesta 24/7 con la información de tu negocio y te pasa los casos que necesitan a una persona.", 5500, 350, "p"),
-        ("agh", "Agente con herramientas", "Además agenda citas, cotiza y guarda los datos de cada cliente en tu tablero.", 11000, 690, "p"),
+        ("agb", "Agente básico", "Contesta 24/7 con la información de tu negocio y te pasa los casos que necesitan a una persona.", 4650, 295, "p"),
+        ("agh", "Agente con herramientas", "Además agenda citas, cotiza y guarda los datos de cada cliente en tu tablero.", 9350, 585, "p"),
     ]),
     ("extra", "checkbox", "Extras", [
-        ("vis", "Visibilidad en IA", "Ficha de Google completa y datos para salir en Google, ChatGPT y Gemini.", 5500, 350, "p"),
-        ("tab", "Tablero de seguimiento", "Cada prospecto de la página, WhatsApp o anuncios, con su estado.", 7000, 450, "p"),
-        ("idioma", "Segundo idioma", "Toda la página en inglés y español.", 2500, 150, ""),
-        ("marca", "Identidad de marca", "Logotipo, colores y tipografía.", 6000, 390, ""),
+        ("vis", "Visibilidad en IA", "Ficha de Google completa y datos para salir en Google, ChatGPT y Gemini.", 4650, 295, "p"),
+        ("tab", "Tablero de seguimiento", "Cada prospecto de la página, WhatsApp o anuncios, con su estado.", 5950, 380, "p"),
+        ("idioma", "Segundo idioma", "Toda la página en inglés y español.", 2100, 125, ""),
+        ("marca", "Identidad de marca", "Logotipo, colores y tipografía.", 5100, 330, ""),
         ("opt", "Ding a la medida", "Ding, nuestro optimizador, aplicado a tu negocio: rutas, turnos, inventario o presupuesto, con la mejor combinación demostrada.", 0, 0, "q"),
     ]),
     ("plan", "radio", "Plan mensual", [
         ("", "Sin plan", "Solo el proyecto.", 0, 0, ""),
-        ("presencia", "Presencia", "Alojamiento con TZANIX, dominio, HTTPS, respaldos, 2 cambios al mes y reporte básico.", 700, 59, "m"),
-        ("crecimiento", "Crecimiento", "Presencia + redes y anuncios en Meta o Google, 8 imágenes al mes y reporte de publicidad.", 3900, 249, "m"),
-        ("pro", "Pro", "Crecimiento + operación del agente de IA y reporte completo.", 6500, 399, "m"),
-        ("sistema", "Sistema completo", "Pro + visibilidad en IA, tablero al día y junta mensual.", 9900, 599, "m"),
-        ("tzx", "Protección TZANIX", "Para una página que ya tienes en otro servidor: vigilancia 24/7 y reporte mensual.", 900, 59, ""),
+        ("presencia", "Presencia", "Alojamiento con TZANIX, dominio, HTTPS, respaldos, 2 cambios al mes y reporte básico.", 595, 49, "m"),
+        ("crecimiento", "Crecimiento", "Presencia + redes y anuncios en Meta o Google, 8 imágenes al mes y reporte de publicidad.", 3300, 209, "m"),
+        ("pro", "Pro", "Crecimiento + operación del agente de IA y reporte completo.", 5500, 339, "m"),
+        ("sistema", "Sistema completo", "Pro + visibilidad en IA, tablero al día y junta mensual.", 8400, 509, "m"),
+        ("tzx", "Protección TZANIX", "Para una página que ya tienes en otro servidor: vigilancia 24/7 y reporte mensual.", 765, 49, ""),
     ]),
 ]
 
