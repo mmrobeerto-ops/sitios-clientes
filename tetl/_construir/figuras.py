@@ -25,121 +25,14 @@ def _box(cx, y, w, h, top, left, right, cls=''):
 ISO = 'matrix(.866 .5 -.866 .5 {x} {y})'  # plano acostado
 
 
-def web():
-    p = 'fw'
-    iso = lambda x, y: ISO.format(x=x, y=y)
-    lines = ''.join(f'<rect x="18" y="{60+i*22}" width="{[84,64,76][i]}" height="7" rx="3.5" fill="#8E847C" opacity=".55"/>' for i in range(3))
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="200" cy="318" rx="120" ry="34" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><g transform="{iso(200,170)}">
-  <rect x="-70" y="-120" width="140" height="240" rx="22" fill="url(#{p}dk)" stroke="#5A504A" stroke-width="3"/>
-  <rect x="-60" y="-110" width="120" height="220" rx="16" fill="#141210"/>
-</g></g>
-<g class="d2"><g class="bob b1"><g transform="{iso(206,132)}">
-  <rect x="-56" y="-100" width="112" height="190" rx="14" fill="url(#{p}gl)" stroke="#6B5F57" stroke-width="1.5"/>
-  <g transform="translate(-56 -100)">{lines}<rect x="18" y="140" width="76" height="24" rx="12" fill="url(#{p}cu)" class="pulse"/></g>
-</g></g></g>
-<g class="d3"><g class="bob b2"><g transform="{iso(214,86)}">
-  <rect x="-50" y="-96" width="100" height="40" rx="12" fill="url(#{p}cu)"/>
-  <circle cx="-30" cy="-76" r="10" fill="#FBF1EA"/><rect x="-14" y="-80" width="48" height="8" rx="4" fill="#FBF1EA" opacity=".8"/>
-</g></g></g>
-<g class="d3"><g class="bob b3"><g transform="translate(270 238)">
-  <rect x="-44" y="-15" width="88" height="30" rx="15" fill="url(#{p}cu)"/>
-  <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="600" fill="#2A1C15" font-family="Inter Tight,system-ui,sans-serif">WhatsApp</text>
-  <circle class="ripple" cx="0" cy="0" r="18" fill="none" stroke="#F1CDB4" stroke-width="2"/>
-</g></g></g>
-</svg>'''
 
 
-def admin():
-    p = 'fa'
-    vp = 'matrix(.94 .26 0 1 {x} {y})'
-    rows = ''
-    for i in range(3):
-        y = 70 + i * 46
-        rows += (f'<rect x="22" y="{y}" width="22" height="22" rx="6" fill="#2B2623" stroke="#6E625A"/>'
-                 f'<path class="tick t{i}" d="M27 {y+11} l5 5 l9 -10" fill="none" stroke="#E8B898" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
-                 f'<rect x="56" y="{y+4}" width="{[120,96,132][i]}" height="7" rx="3.5" fill="#8E847C" opacity=".6"/>'
-                 f'<rect x="56" y="{y+15}" width="{[70,88,52][i]}" height="5" rx="2.5" fill="#8E847C" opacity=".3"/>')
-    teeth = ''.join(f'<rect x="-7" y="-46" width="14" height="16" rx="3" transform="rotate({a})" fill="url(#{p}cu)"/>' for a in range(0, 360, 45))
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="190" cy="330" rx="130" ry="30" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><g class="bob b1"><g transform="{vp.format(x=70,y=78)}">
-  <rect x="0" y="0" width="230" height="230" rx="16" fill="url(#{p}gl)" stroke="#6B5F57" stroke-width="1.5"/>
-  <rect x="0" y="0" width="230" height="40" rx="16" fill="#2F2A27"/><rect x="0" y="24" width="230" height="16" fill="#2F2A27"/>
-  <circle cx="22" cy="20" r="5" fill="#D19C7E"/><circle cx="38" cy="20" r="5" fill="#6E625A"/><circle cx="54" cy="20" r="5" fill="#6E625A"/>
-  {rows}
-  <rect x="22" y="206" width="186" height="6" rx="3" fill="#2B2623"/><rect class="bar" x="22" y="206" width="186" height="6" rx="3" fill="url(#{p}cu2)"/>
-</g></g></g>
-<g class="d3"><g class="bob b2"><g transform="translate(300 104)">
-  <circle r="58" fill="url(#{p}glow)"/>
-  <g class="spin">{teeth}<circle r="34" fill="url(#{p}cu)"/><circle r="13" fill="#1E1A18"/></g>
-</g></g></g>
-<g class="d2"><g class="bob b3"><g transform="translate(318 262)">
-  <circle r="30" fill="url(#{p}orb)"/>
-  <g class="spin rev"><path d="M-14 -4 a15 15 0 0 1 27 -4" fill="none" stroke="#B57A5E" stroke-width="4" stroke-linecap="round"/><path d="M14 4 a15 15 0 0 1 -27 4" fill="none" stroke="#B57A5E" stroke-width="4" stroke-linecap="round"/></g>
-</g></g></g>
-</svg>'''
 
 
-def tzanix():
-    p = 'ft'
-    boxes = ''
-    for i in range(3):
-        y = 168 - i * 52
-        boxes += _box(200, y, 62, 44, f'url(#{p}iv)', '#CFC4BA', '#E9E0D8')
-        for k in range(3):
-            boxes += f'<circle class="led l{(i+k)%3}" cx="{214+k*12}" cy="{y+62+12+k*6+10}" r="3.2" fill="#E07B4F"/>'
-    shield = 'M200 52 L300 92 L300 196 C300 262 254 300 200 324 C146 300 100 262 100 196 L100 92 Z'
-    atk = ''.join(f'<circle class="atk a{i}" r="5" fill="#E0663C"/>' for i in range(4))
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="200" cy="340" rx="110" ry="24" fill="#000" opacity=".5" filter="url(#{p}sh)"/>
-<g class="d1"><path d="{shield}" fill="#C98F72" opacity=".08"/><path class="shield" d="{shield}" fill="none" stroke="url(#{p}cu)" stroke-width="3"/></g>
-<g class="d2"><g class="bob b1">{boxes}</g></g>
-<g class="d3">{atk}<circle class="hit" cx="200" cy="52" r="10" fill="none" stroke="#F1CDB4" stroke-width="2"/></g>
-</svg>'''
 
 
-def ads():
-    p = 'fp'
-    cols = ''
-    for i, (h, x) in enumerate([(50, 150), (86, 200), (130, 250)]):
-        base = 290 - (x - 150) * .42
-        cols += f'<g class="col c{i}">' + _box(x, base - h, 22, h, f'url(#{p}cu)', '#8E5A42', '#C98F72') + '</g>'
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="205" cy="318" rx="130" ry="30" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><g transform="{ISO.format(x=205,y=240)}"><rect x="-90" y="-90" width="180" height="180" rx="18" fill="url(#{p}dk)" stroke="#5A504A" stroke-width="2"/>
-  <g stroke="#3E3632" stroke-width="1">{''.join(f'<line x1="-90" y1="{v}" x2="90" y2="{v}"/><line x1="{v}" y1="-90" x2="{v}" y2="90"/>' for v in (-45, 0, 45))}</g></g></g>
-<g class="d2">{cols}<path class="trend" d="M118 236 C160 214 196 196 226 168 S282 120 304 96" fill="none" stroke="#F1CDB4" stroke-width="3" stroke-linecap="round" stroke-dasharray="320" />
-  <path d="M292 92 l14 2 -4 14" fill="none" stroke="#F1CDB4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="arrow"/></g>
-<g class="d3">
-  <g class="rise r0"><circle r="17" fill="url(#{p}cu)"/><path d="M0 7 C-9 0 -10 -6 -5 -8 C-2 -9 0 -7 0 -5 C0 -7 2 -9 5 -8 C10 -6 9 0 0 7Z" fill="#FBF1EA"/></g>
-  <g class="rise r1"><circle r="15" fill="url(#{p}orb)"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#8E5A42" font-family="Inter Tight,system-ui,sans-serif">G</text></g>
-  <g class="rise r2"><circle r="13" fill="url(#{p}cu)"/><path d="M-5 0 l3 4 l7 -8" fill="none" stroke="#FBF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-</g>
-</svg>'''
 
 
-def ia():
-    p = 'fi'
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="200" cy="330" rx="100" ry="22" fill="#000" opacity=".5" filter="url(#{p}sh)"/>
-<g class="d1"><circle cx="200" cy="205" r="120" fill="url(#{p}glow)" class="breathe"/>
-  <ellipse cx="200" cy="215" rx="150" ry="58" fill="none" stroke="#8E7A6E" stroke-width="1.4" opacity=".7"/>
-  <ellipse cx="200" cy="215" rx="116" ry="92" fill="none" stroke="#C98F72" stroke-width="1.4" opacity=".5" transform="rotate(-18 200 215)"/>
-  <circle r="5" fill="#F1CDB4"><animateMotion dur="6s" repeatCount="indefinite" path="M50 215 a150 58 0 1 0 300 0 a150 58 0 1 0 -300 0"/></circle>
-  <circle r="4" fill="#E7AE8D"><animateMotion dur="9s" repeatCount="indefinite" begin="-3s" path="M350 215 a150 58 0 1 0 -300 0 a150 58 0 1 0 300 0"/></circle>
-</g>
-<g class="d2"><g class="bob b1"><circle cx="200" cy="205" r="72" fill="url(#{p}orb)"/>
-  <circle cx="200" cy="205" r="40" fill="none" stroke="url(#{p}cu)" stroke-width="5" opacity=".9"/>
-  <circle cx="200" cy="205" r="22" fill="url(#{p}cu)" class="core"/></g></g>
-<g class="d3">
-  <g class="bob b2"><g transform="translate(92 92)"><path d="M0 0 h86 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-58 l-16 14 v-14 h-12 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14z" fill="url(#{p}gl)" stroke="#7A6C63" stroke-width="1.5"/>
-    <circle class="dot d0" cx="30" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d1x" cx="50" cy="31" r="6" fill="#D9CEC4"/><circle class="dot d2x" cx="70" cy="31" r="6" fill="#D9CEC4"/></g></g>
-  <g class="bob b3"><g transform="translate(240 78)"><g class="pop"><path d="M14 0 h70 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-10 v14 l-16 -14 h-44 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14z" fill="url(#{p}cu)"/>
-    <rect x="14" y="17" width="56" height="7" rx="3.5" fill="#FBF1EA" opacity=".85"/><rect x="14" y="31" width="38" height="7" rx="3.5" fill="#FBF1EA" opacity=".6"/></g></g></g>
-</g>
-</svg>'''
 
 
 def ruta():
@@ -168,11 +61,67 @@ def ruta():
   <path class="route" d="{route}" fill="none" stroke="url(#{p}cu2)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
   <circle r="5" fill="#FBF1EA"><animateMotion dur="4s" repeatCount="indefinite" path="{route}"/></circle>
   {pins}</g>
-<g class="d3"><g class="bob b2"><g transform="translate(206 300)"><rect width="164" height="62" rx="14" fill="url(#{p}gl)" stroke="#6E5D53"/>
+<g class="d3"><g class="bob b2"><g transform="translate(190 300)"><rect width="184" height="62" rx="14" fill="url(#{p}gl)" stroke="#6E5D53"/>
   <circle cx="24" cy="31" r="12" fill="url(#{p}cu)"/><path d="M18 31 l4.5 4.5 l8 -9" fill="none" stroke="#2A1C15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="44" y="27" font-size="13" font-weight="600" fill="#F4EDE4" font-family="Inter Tight,system-ui,sans-serif">Óptimo demostrado</text>
   <text x="44" y="45" font-size="11.5" fill="#C8957A" font-family="Inter Tight,system-ui,sans-serif">207 clientes · $17,900</text></g></g></g>
 </svg>'''
+
+
+def crm_real():
+    col = lambda t, n, cards: (f'<div class="fx-col"><h6>{t} <em>{n}</em></h6>' + ''.join(cards) + '</div>')
+    c = lambda nom, det, cls='': f'<div class="fx-lead {cls}"><b>{nom}</b><span>{det}</span></div>'
+    return ('<div class="fig fx fxc" aria-hidden="true"><div class="d1 fx-glow"></div>'
+            '<div class="d2 fx-panel fx-pc"><div class="fx-ph"><b>Prospectos</b><span class="fx-tag">Ejemplo</span></div><div class="fx-cols">'
+            + col('Nuevos', 2, [c('Ana R.', 'WhatsApp · Corte de pasto'), c('Luis M.', 'Facebook · Limpieza', 'fx-move')])
+            + col('En plática', 1, [c('Carla P.', 'Página · Cotización')])
+            + col('Cita', 1, [c('Jorge S.', 'Jueves 9:00 ✓', 'fx-ok')])
+            + '</div></div><div class="d3 fx-chip fx-cc"><b class="fx-live"></b>Luis espera respuesta · 2 h</div></div>')
+
+
+def reporte_real():
+    bars = ''.join(f'<i style="--h:{h}%;animation-delay:{k*.12:.2f}s"><span>{m}</span></i>' for k, (m, h) in enumerate(
+        [('Jun', 38), ('Jul', 46), ('Ago', 44), ('Sep', 58), ('Oct', 66), ('Nov', 88)]))
+    return ('<div class="fig fx fxr" aria-hidden="true"><div class="d1 fx-glow"></div>'
+            '<div class="d2 fx-panel fx-pr"><div class="fx-ph"><b>Reporte · Noviembre</b><span class="fx-tag">Ejemplo</span></div>'
+            '<div class="fx-kpis"><div><small>Mensajes</small><b>128</b><em>▲ 38 %</em></div><div><small>Citas</small><b>41</b><em>▲ 22 %</em></div></div>'
+            f'<div class="fx-bars">{bars}</div></div>'
+            '<div class="d3 fx-chip fx-cr"><b></b>Mejor anuncio: corte de pasto</div></div>')
+
+
+def ads_real():
+    return ('<div class="fig fx fxa" aria-hidden="true"><div class="d1 fx-glow"></div>'
+            '<div class="d2 fx-post"><div class="fx-pt"><img src="img/bigs/logo-color.webp" alt="" loading="lazy" decoding="async"><span><b>BIG\'S Lawn</b><small>Publicidad</small></span></div>'
+            '<div class="fx-pimg"><img src="img/bigs/escritorio.webp" alt="" loading="lazy" decoding="async"></div>'
+            '<p>Tu jardín listo esta semana. Cotiza en un minuto.</p><div class="fx-cta">Enviar mensaje por WhatsApp</div></div>'
+            '<div class="d3 fx-chip fx-ca1"><b></b>Facebook · Instagram</div><div class="d3 fx-chip fx-ca2"><b></b>Google</div>'
+            '<div class="d3 fx-note fx-na"><b>Nuevo mensaje</b><span>vino de tu anuncio</span></div></div>')
+
+
+def aeo_real():
+    return ('<div class="fig fx fxe" aria-hidden="true"><div class="d1 fx-glow"></div>'
+            '<div class="d2 fx-panel fx-pe"><div class="fx-ask"><span class="fx-spk">✦</span><p class="fx-q">¿Quién corta el pasto cerca de Salem?</p></div>'
+            '<div class="fx-ans"><small><span class="fx-spk">✦</span> Asistente de IA</small>'
+            '<p>Una buena opción es <b>BIG\'S Lawn Service</b>: corte, limpieza y jardinería en Salem y Keizer, con precio en línea.</p>'
+            '<span class="fx-src">bigslawn.com</span></div></div>'
+            '<div class="d3 fx-chip fx-ce"><b></b>Google · ChatGPT · Gemini</div></div>')
+
+
+def admin_real():
+    ok = lambda t, k: f'<li style="animation-delay:{k*.5:.1f}s"><i>✓</i>{t}</li>'
+    return ('<div class="fig fx fxd" aria-hidden="true"><div class="d1 fx-glow"></div>'
+            '<div class="d2 fx-phone fx-pd"><div class="fx-scr fx-chat"><div class="fx-hd"><span class="fx-av">T</span><span><b>Tetl · Soporte</b><small>en línea</small></span></div>'
+            '<div class="fx-msgs"><p class="fx-m in m1">¿Me cambian el horario a 8 a 6?</p><p class="fx-m out m2">Listo ✓ Ya está en tu página</p>'
+            '<p class="fx-typing"><i></i><i></i><i></i></p></div></div></div>'
+            '<div class="d3 fx-panel fx-stat"><ul>' + ok('Página en línea', 0) + ok('Respaldo de hoy', 1) + ok('Actualizaciones al día', 2) + '</ul></div></div>')
+
+
+def tzanix_real():
+    return ('<div class="fig fx fxt" aria-hidden="true"><div class="d1 fx-glow"></div>'
+            '<div class="d2 fx-lap fx-lt"><div class="fx-bar"><i></i><i></i><i></i><span>tzanix.com</span></div><img src="img/tzanix/escritorio.webp" alt="" loading="lazy" decoding="async"><div class="fx-scan"></div></div>'
+            '<div class="d3 fx-shield"><svg viewBox="0 0 40 46"><path d="M20 2 L37 8 V22 C37 33 29 41 20 44 C11 41 3 33 3 22 V8z" fill="#2A2522" stroke="#E0B194" stroke-width="2.4"/><path d="M13 23 l5 5 l9 -10" fill="none" stroke="#E0B194" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+            '<div class="d3 fx-note fx-nt"><b>Intento bloqueado</b><span>antes de llegar a tu página</span></div>'
+            '<div class="d3 fx-chip fx-ct"><b class="fx-live"></b>Vigilado 24/7</div></div>')
 
 
 def web_real():
@@ -200,86 +149,10 @@ def ia_real():
 </div>'''
 
 
-def crm():
-    p = 'fc'
-    vp = 'matrix(.94 .26 0 1 {x} {y})'
-    cols = ''
-    for i, (name_w, n) in enumerate([(34, 3), (46, 2), (30, 1)]):
-        x = i * 82
-        cols += (f'<rect x="{x}" y="0" width="72" height="218" rx="12" fill="url(#{p}gl)" stroke="#6B5F57" stroke-width="1.2"/>'
-                 f'<rect x="{x+10}" y="14" width="{name_w}" height="6" rx="3" fill="{["#8E847C", "#8E847C", "#D19C7E"][i]}"/>')
-        for k in range(n):
-            y = 36 + k * 44
-            cols += (f'<rect x="{x+8}" y="{y}" width="56" height="36" rx="8" fill="#2B2623" stroke="#4A413C"/>'
-                     f'<circle cx="{x+20}" cy="{y+12}" r="5" fill="#6E625A"/>'
-                     f'<rect x="{x+30}" y="{y+9}" width="26" height="5" rx="2.5" fill="#8E847C" opacity=".6"/>'
-                     f'<rect x="{x+14}" y="{y+24}" width="40" height="4" rx="2" fill="#8E847C" opacity=".3"/>')
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="196" cy="334" rx="140" ry="28" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><g transform="{vp.format(x=78,y=72)}">{cols}
-  <g class="flow"><rect x="-28" y="-18" width="56" height="36" rx="8" fill="url(#{p}cu)"/><circle cx="-16" cy="-6" r="5" fill="#FBF1EA"/>
-    <rect x="-6" y="-9" width="26" height="5" rx="2.5" fill="#FBF1EA" opacity=".85"/><rect x="-22" y="6" width="40" height="4" rx="2" fill="#FBF1EA" opacity=".55"/></g>
-</g></g>
-<g class="d3"><g class="bob b2"><g transform="translate(302 126)">
-  <circle r="30" fill="url(#{p}orb)"/><circle class="ripple" r="30" fill="none" stroke="#F1CDB4" stroke-width="2"/>
-  <path d="M-9 6 h18 l-3 -4 v-7 a6 6 0 0 0 -12 0 v7z M-3 9 a3 3 0 0 0 6 0" fill="#8E5A42"/>
-  <circle cx="11" cy="-12" r="6" fill="#E07B4F" class="led"/></g></g></g>
-<g class="d2"><g class="bob b3"><g transform="translate(92 276)">
-  <rect x="-40" y="-17" width="80" height="34" rx="17" fill="url(#{p}gl)" stroke="#7A6C63"/>
-  <circle cx="-22" r="8" fill="url(#{p}cu)"/><path class="tick t0" d="M-26 0 l3 3 l6 -6" fill="none" stroke="#FBF1EA" stroke-width="2.2" stroke-linecap="round"/>
-  <rect x="-8" y="-3" width="36" height="6" rx="3" fill="#8E847C" opacity=".7"/></g></g></g>
-</svg>'''
 
 
-def aeo():
-    p = 'fe'
-    star = 'M0 -12 C2 -3 3 -2 12 0 C3 2 2 3 0 12 C-2 3 -3 2 -12 0 C-3 -2 -2 -3 0 -12Z'
-    res = ''
-    for i in range(3):
-        y = 150 + i * 56
-        res += (f'<g class="res q{i}"><rect x="96" y="{y}" width="208" height="44" rx="12" fill="url(#{p}gl)" stroke="#5A504A"/>'
-                f'<circle cx="120" cy="{y+22}" r="9" fill="#4A413C"/><rect x="138" y="{y+12}" width="{[110,90,120][i]}" height="6" rx="3" fill="#8E847C" opacity=".55"/>'
-                f'<rect x="138" y="{y+26}" width="{[70,96,60][i]}" height="5" rx="2.5" fill="#8E847C" opacity=".3"/></g>')
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="200" cy="340" rx="120" ry="24" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><circle cx="200" cy="200" r="150" fill="url(#{p}glow)" class="breathe" opacity=".6"/>{res}</g>
-<g class="d2"><g class="climb"><rect x="90" y="262" width="220" height="50" rx="13" fill="url(#{p}cu)"/>
-  <circle cx="117" cy="287" r="11" fill="#FBF1EA"/><path d="{star}" transform="translate(117 287) scale(.62)" fill="#B57A5E"/>
-  <rect x="138" y="276" width="104" height="7" rx="3.5" fill="#FBF1EA" opacity=".9"/><rect x="138" y="291" width="66" height="6" rx="3" fill="#FBF1EA" opacity=".6"/>
-  <g transform="translate(284 287)"><circle r="11" fill="#FBF1EA" opacity=".25"/><path d="M-4 0 l3 4 l6 -8" fill="none" stroke="#FBF1EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-<g class="d3"><g class="bob b1"><rect x="70" y="72" width="260" height="50" rx="25" fill="url(#{p}dk)" stroke="#7A6C63" stroke-width="1.5"/>
-  <g transform="translate(100 97)"><path d="{star}" fill="url(#{p}cu)" class="spark"/></g>
-  <rect x="124" y="93" width="120" height="8" rx="4" fill="#D9CEC4" opacity=".75" class="typing"/><rect x="252" y="88" width="2" height="18" fill="#F1CDB4" class="led"/>
-  <circle cx="306" cy="97" r="13" fill="url(#{p}cu)"/><path d="M301 97 h9 m-4 -4 l4 4 -4 4" fill="none" stroke="#FBF1EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(340 168)"><path d="{star}" fill="#F1CDB4" class="spark s2" transform="scale(.7)"/></g>
-  <g transform="translate(58 230)"><path d="{star}" fill="#D19C7E" class="spark s3" transform="scale(.55)"/></g></g>
-</svg>'''
 
 
-def reporte():
-    p = 'fr'
-    vp = 'matrix(.94 -.2 0 1 {x} {y})'
-    kpis = ''.join(f'<rect x="{18+i*76}" y="54" width="66" height="50" rx="9" fill="#2B2623" stroke="#4A413C"/>'
-                   f'<rect x="{28+i*76}" y="66" width="30" height="5" rx="2.5" fill="#8E847C" opacity=".55"/>'
-                   f'<rect class="kpi k{i}" x="{28+i*76}" y="80" width="{[40,34,44][i]}" height="12" rx="4" fill="{["url(#"+p+"cu)", "#D9CEC4", "#D9CEC4"][i]}"/>' for i in range(3))
-    bars = ''.join(f'<rect class="col c{i%3}" x="{30+i*22}" y="{196-h}" width="12" height="{h}" rx="3" fill="{"url(#"+p+"cu)" if i==6 else "#4A413C"}"/>'
-                   for i, h in enumerate([28, 40, 34, 52, 46, 62, 78]))
-    return f'''<svg viewBox="0 0 400 400" class="fig" aria-hidden="true">{_grad(p)}
-<ellipse cx="196" cy="334" rx="134" ry="28" fill="#000" opacity=".45" filter="url(#{p}sh)"/>
-<g class="d1"><g class="bob b1"><g transform="{vp.format(x=66,y=118)}">
-  <rect x="0" y="0" width="250" height="214" rx="16" fill="url(#{p}gl)" stroke="#6B5F57" stroke-width="1.5"/>
-  <rect x="18" y="20" width="90" height="9" rx="4.5" fill="#D9CEC4" opacity=".8"/><rect x="190" y="18" width="42" height="14" rx="7" fill="url(#{p}cu)" opacity=".9"/>
-  {kpis}{bars}
-  <path class="trend" d="M30 170 C70 160 90 150 120 146 S170 124 196 112" fill="none" stroke="#F1CDB4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="320"/>
-</g></g></g>
-<g class="d3"><g class="bob b2"><g transform="translate(304 132)">
-  <circle r="44" fill="url(#{p}glow)"/><circle r="30" fill="#1E1A18" stroke="#3E3632" stroke-width="10"/>
-  <circle class="donut" r="30" fill="none" stroke="url(#{p}cu2)" stroke-width="10" pathLength="100" stroke-dasharray="100" transform="rotate(-90)"/></g></g></g>
-<g class="d2"><g class="bob b3"><g transform="translate(96 92)"><g class="pop">
-  <rect x="-34" y="-18" width="80" height="36" rx="18" fill="url(#{p}cu)"/>
-  <path d="M-20 4 l6 -6 l5 4 l9 -9" fill="none" stroke="#FBF1EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="8" y="-3" width="26" height="6" rx="3" fill="#FBF1EA" opacity=".8"/></g></g></g></g>
-</svg>'''
 
 
 CSS = '''
@@ -389,6 +262,71 @@ CSS = '''
 .fx-typing i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#8A5A44;animation:typing 1.2s ease-in-out infinite}.fx-typing i:nth-child(2){animation-delay:.15s}.fx-typing i:nth-child(3){animation-delay:.3s}
 @keyframes fxtype{0%,9%{opacity:0}11%,21%{opacity:1}23%,48%{opacity:0}50%,61%{opacity:1}63%,100%{opacity:0}}
 .fx-ci{right:5%;top:70%;animation-delay:-2s}
+.fx-panel{border-radius:3.4cqw;background:linear-gradient(160deg,rgba(58,51,47,.96),rgba(30,26,24,.97));box-shadow:inset 0 0 0 1px rgba(214,164,135,.3),0 24px 40px -18px rgba(0,0,0,.9);color:#F4EDE4}
+.fx-ph{display:flex;align-items:center;gap:2.4cqw;padding:3cqw 3.6cqw 2cqw;font-size:3.4cqw}
+.fx-ph b{font-weight:600}
+.fx-tag{font-size:2.4cqw;padding:.6cqw 1.8cqw;border-radius:99px;color:#C8957A;box-shadow:inset 0 0 0 1px rgba(200,149,122,.5)}
+.fx-pc{left:6%;top:16%;width:88%;height:60%}
+.fx-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;padding:0 3cqw}
+.fx-col{position:relative;min-height:38cqw;padding:2cqw;border-radius:2.4cqw;background:rgba(0,0,0,.22)}
+.fx-col h6{font-size:2.6cqw;font-weight:500;color:#B9AA9E;margin-bottom:2cqw}.fx-col h6 em{font-style:normal;color:#C8957A}
+.fx-lead{padding:1.8cqw 2cqw;margin-bottom:1.6cqw;border-radius:1.8cqw;background:#3A332F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.fx-lead b{display:block;font-size:2.8cqw;font-weight:600}.fx-lead span{display:block;font-size:2.2cqw;color:#B9AA9E;line-height:1.3;margin-top:.4cqw}
+.fx-lead.fx-ok{box-shadow:inset 0 0 0 1px rgba(214,164,135,.6)}.fx-lead.fx-ok span{color:#E0B194}
+.fx-move{position:relative;z-index:2;animation:fxmove 9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes fxmove{0%,25%{transform:none}45%,88%{transform:translate(calc(100% + 6cqw),0)}100%{transform:none}}
+.fx-cc{left:8%;top:81%}
+.fx-live{animation:pulse 1.4s ease-in-out infinite}
+.fx-pr{left:7%;top:15%;width:86%;height:65%}
+.fx-kpis{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;padding:0 3.6cqw}
+.fx-kpis div{padding:2cqw 2.6cqw;border-radius:2cqw;background:rgba(0,0,0,.22)}
+.fx-kpis small{display:block;font-size:2.4cqw;color:#B9AA9E}.fx-kpis b{font-family:var(--serif);font-weight:500;font-size:7cqw;line-height:1.05}
+.fx-kpis em{font-style:normal;font-size:2.5cqw;color:#9FD3A6;margin-left:1.4cqw}
+.fx-bars{display:flex;align-items:flex-end;gap:2.4cqw;height:22cqw;margin:3cqw 3.6cqw 0;border-bottom:1px solid rgba(214,164,135,.25)}
+.fx-bars i{position:relative;flex:1;height:var(--h);border-radius:1.2cqw 1.2cqw 0 0;background:linear-gradient(180deg,#E0B194,#8A5A44);transform-origin:bottom;animation:grow 6s cubic-bezier(.3,.7,.3,1) infinite}
+.fx-bars i:last-child{background:linear-gradient(180deg,#F6DCC8,#C8957A)}
+.fx-bars span{position:absolute;left:50%;bottom:-4.2cqw;transform:translateX(-50%);font-size:2.2cqw;font-style:normal;color:#8E7F74}
+.fx-cr{right:6%;top:84%;animation-delay:-1.4s}
+.fx-post{left:21%;top:10%;width:54%;border-radius:3cqw;overflow:hidden;background:#fff;color:#1F1B19;box-shadow:0 0 0 1px rgba(214,164,135,.35),0 26px 40px -16px rgba(0,0,0,.95)}
+.fx-pt{display:flex;align-items:center;gap:1.8cqw;padding:2cqw 2.4cqw}
+.fx-pt img{width:6.4cqw;height:6.4cqw;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 1px #ddd}
+.fx-pt b{display:block;font-size:2.8cqw}.fx-pt small{display:block;font-size:2.2cqw;color:#777}
+.fx-pimg{height:24cqw;overflow:hidden}.fx-pimg img{height:100%;object-fit:cover;object-position:0 12%;animation:fxzoom 10s ease-in-out infinite alternate}
+@keyframes fxzoom{to{transform:scale(1.12)}}
+.fx-post p{font-size:2.6cqw;line-height:1.35;padding:2cqw 2.6cqw 1cqw}
+.fx-cta{margin:1cqw 2.6cqw 2.6cqw;padding:1.8cqw;border-radius:1.6cqw;text-align:center;font-size:2.6cqw;font-weight:600;background:linear-gradient(150deg,#E0B194,#B57A5E);color:#2A1C15}
+.fx-ca1{left:4%;top:70%;animation-delay:-1s}.fx-ca2{right:5%;top:24%;animation-delay:-2.6s}
+.fx-note{display:flex;flex-direction:column;padding:2cqw 3cqw;border-radius:2.4cqw;background:rgba(26,23,22,.94);box-shadow:inset 0 0 0 1px rgba(214,164,135,.5),0 16px 30px -14px #000;color:#F4EDE4;animation:fxnote 7s ease infinite}
+.fx-note b{font-size:3cqw;font-weight:600}.fx-note span{font-size:2.4cqw;color:#C8957A}
+@keyframes fxnote{0%,30%{opacity:0;transform:translateY(3cqw) scale(.95)}38%,90%{opacity:1;transform:none}100%{opacity:0}}
+.fx-na{right:5%;top:76%}
+.fx-pe{left:7%;top:12%;width:86%;padding:3.4cqw}
+.fx-ask{display:flex;align-items:center;gap:2cqw;padding:2.2cqw 3cqw;border-radius:99px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(214,164,135,.35)}
+.fx-q{font-size:3cqw;white-space:nowrap;overflow:hidden;border-right:2px solid #C8957A;animation:fxtyping 9s steps(36) infinite}
+@keyframes fxtyping{0%{max-width:0}30%,100%{max-width:100%}}
+.fx-spk{color:#E0B194;font-size:3.4cqw}
+.fx-ans{margin-top:3cqw;padding:3cqw;border-radius:2.6cqw;background:linear-gradient(160deg,rgba(200,149,122,.2),rgba(200,149,122,.06));box-shadow:inset 0 0 0 1px rgba(214,164,135,.4);opacity:0;animation:fxans 9s ease infinite}
+.fx-ans small{display:flex;align-items:center;gap:1.2cqw;font-size:2.5cqw;color:#C8957A}
+.fx-ans p{margin-top:1.6cqw;font-size:3cqw;line-height:1.45}.fx-ans p b{color:#F6DCC8}
+.fx-src{display:inline-block;margin-top:2cqw;font-size:2.3cqw;padding:.8cqw 2cqw;border-radius:99px;background:rgba(0,0,0,.3);color:#E0B194}
+@keyframes fxans{0%,32%{opacity:0;transform:translateY(3cqw)}40%,92%{opacity:1;transform:none}100%{opacity:0}}
+.fx-ce{left:50%;top:78%;translate:-50% 0}
+.fx-pd{left:9%;top:9%;width:44%;height:74%}
+.fx-pd .fx-m{animation-duration:8s}
+.fx-pd .fx-typing{animation:fxtype2 8s ease infinite}
+@keyframes fxtype2{0%,12%{opacity:0}15%,24%{opacity:1}26%,100%{opacity:0}}
+.fx-stat{right:5%;top:56%;width:50%;padding:2.6cqw 3cqw}
+.fx-stat ul{list-style:none;display:flex;flex-direction:column;gap:2cqw}
+.fx-stat li{display:flex;align-items:center;gap:1.8cqw;font-size:2.8cqw;animation:fxli 6s ease infinite}
+.fx-stat i{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:50%;font-style:normal;font-size:2.6cqw;font-weight:700;background:linear-gradient(150deg,#E0B194,#B57A5E);color:#2A1C15}
+@keyframes fxli{0%,10%{opacity:.25}20%,92%{opacity:1}100%{opacity:.25}}
+.fx-lt{left:6%;top:15%;width:76%}
+.fx-scan{position:absolute;left:0;right:0;top:6cqw;height:12cqw;background:linear-gradient(180deg,transparent,rgba(224,177,148,.35),transparent);animation:fxscan 4s linear infinite}
+@keyframes fxscan{0%{transform:translateY(-12cqw)}100%{transform:translateY(48cqw)}}
+.fx-shield{right:6%;top:32%;width:17%;filter:drop-shadow(0 0 3cqw rgba(224,177,148,.5));animation:bob 5s ease-in-out infinite}
+.fx-shield svg{display:block;width:100%}
+.fx-nt{right:6%;top:62%}
+.fx-ct{left:6%;top:80%}
 .svc-grid.quieto .fig *{animation-play-state:paused!important}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.svc-card.open{grid-column:1/-1}.svc-card.open .svc-stage{aspect-ratio:16/10}}
 @media (max-width:560px){.svc-grid{gap:10px}.svc-txt{padding:14px 14px 16px}.svc-txt .sub{font-size:13.5px}.svc-plus{width:26px;height:26px;top:10px;right:10px;font-size:16px}}
@@ -424,7 +362,7 @@ SERVICIOS = [
      'Nuestro optimizador propio, para negocios con equipo en la calle o presupuesto que repartir: acomoda a tus conductores, cuadrillas o técnicos por zona y horario, o reparte tu dinero entre campañas, y te da la mejor combinación. Además de darte la respuesta, demuestra cuándo es la mejor posible.',
      ['Conductores y cuadrillas', 'Zonas y horarios', 'Presupuesto por campaña', 'Óptimo demostrado', 'Plan diario por WhatsApp']),
 ]
-FIG = {'web': web_real, 'admin': admin, 'tzanix': tzanix, 'ads': ads, 'ia': ia_real, 'ruta': ruta, 'crm': crm, 'aeo': aeo, 'reporte': reporte}
+FIG = {'web': web_real, 'admin': admin_real, 'tzanix': tzanix_real, 'ads': ads_real, 'ia': ia_real, 'ruta': ruta, 'crm': crm_real, 'aeo': aeo_real, 'reporte': reporte_real}
 
 SISTEMA = [('Atraer', 'Página web, anuncios y visibilidad en IA para que te encuentren.'),
            ('Atender', 'El agente de IA contesta en segundos y cada cliente queda en tu tablero de seguimiento.'),
