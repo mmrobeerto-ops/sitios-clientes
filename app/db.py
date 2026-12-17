@@ -193,6 +193,9 @@ DEFAULT_SETTINGS = {
     "content_es": "{}",        # traducciones al español del contenido del negocio {"texto en inglés": "texto en español"}
     "hero_src": "",            # foto de fondo de la portada
     "hero_video_src": "",
+    "est_default_package": "",  # slug del servicio con que abre la calculadora (p. ej. leaf-cleanup en otoño). Vacío = el destacado
+    "work_first": "0",          # "1" = la galería de antes/después va antes de Servicios
+    "hero_text_cta": "1",       # "1" = debajo de los botones de la portada: "¿Prefiere escribir? Escríbanos al …"
     "agent_on": "1",           # agente de WhatsApp encendido (solo contesta si el servidor tiene sus claves)
     "agent_instructions": "",  # reglas extra del dueño para el agente de WhatsApp (texto libre)      # video corto (sin sonido, en bucle) de fondo de la portada; la foto queda de respaldo
     "banner_src": "",          # foto de un trabajo para el encabezado del panel de administración

@@ -263,5 +263,13 @@
  "Book a visit": "Agendar una visita",
  "Do you serve my area?": "¿Trabajan en mi zona?",
  "Chat assistant": "Asistente de chat",
- "The chat on this website is answered by an AI assistant. What you type in the chat is sent to our AI provider (Anthropic) only to write the replies, and we keep the conversation so we can follow up on your request. Please don't share payment card numbers or passwords in the chat.": "El chat de esta página lo contesta un asistente de inteligencia artificial. Lo que escribe en el chat se envía a nuestro proveedor de IA (Anthropic) solo para redactar las respuestas, y guardamos la conversación para dar seguimiento a su solicitud. Por favor no comparta números de tarjeta ni contraseñas en el chat."
+ "The chat on this website is answered by an AI assistant. What you type in the chat is sent to our AI provider (Anthropic) only to write the replies, and we keep the conversation so we can follow up on your request. Please don't share payment card numbers or passwords in the chat.": "El chat de esta página lo contesta un asistente de inteligencia artificial. Lo que escribe en el chat se envía a nuestro proveedor de IA (Anthropic) solo para redactar las respuestas, y guardamos la conversación para dar seguimiento a su solicitud. Por favor no comparta números de tarjeta ni contraseñas en el chat.",
+ "Prefer to text?": "¿Prefiere escribir?",
+ "Text us at": "Escríbanos al",
+ "How did you hear about us?": "¿Cómo nos conoció?",
+ "Choose one": "Elija una",
+ "Flyer or door hanger": "Volante o colgante en la puerta",
+ "Friend or neighbor": "Un amigo o vecino",
+ "Saw our work nearby": "Vi su trabajo cerca",
+ "Other": "Otro"
 }

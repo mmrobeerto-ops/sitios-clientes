@@ -31,6 +31,7 @@
       <a class="btn line" data-tel hidden><svg class="ico"><use href="#i-phone"/></svg>Call Now</a>
       <a class="btn line" data-hero-wa hidden target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
+    <p class="hero-text" id="hero-text" hidden>Prefer to text? <a data-hero-sms><svg class="ico"><use href="#i-msg"/></svg>Text us at <span data-s="phone_display"></span></a></p>
     <div class="trust" id="badges"></div>
   </div>
   <div class="quote" id="quick">
@@ -116,6 +117,8 @@
         <label class="photo-drop" for="f-photos"><svg class="ico"><use href="#i-camera"/></svg><span><b>Add up to 5 photos</b><small>Helps us give you an exact price faster.</small></span></label>
         <input id="f-photos" type="file" accept="image/*" multiple hidden>
         <div class="thumbs" id="thumbs"></div>
+        <label class="f" for="f-heard">How did you hear about us? <span class="opt">(optional)</span></label>
+        <select id="f-heard" name="heard"><option value="">Choose one</option><option>Google</option><option>Facebook</option><option>Nextdoor</option><option>Flyer or door hanger</option><option>Friend or neighbor</option><option>Saw our work nearby</option><option>Other</option></select>
         <label class="f" for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" placeholder="Gate code, dogs in the yard, debris to haul away…"></textarea>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn sun block" style="margin-top:16px" id="send">Request Booking</button>
@@ -178,10 +181,18 @@ function renderStatic() {
   $$("[data-tel]").forEach(a => { if (s.tel_link) { a.href = s.tel_link; a.hidden = false; } else a.style.display = "none"; });
   $$("[data-sms]").forEach(a => { const l = s.sms_link || s.whatsapp_link; if (l) { a.href = l; a.hidden = false; if (!s.sms_link) a.lastChild.textContent = "WhatsApp"; } else a.style.display = "none"; });
   const t = site.testimonials, rate = s.google_rating ? parseFloat(s.google_rating) : t.length ? t.reduce((a, r) => a + r.rating, 0) / t.length : 0;
-  $("#badges").innerHTML = (rate >= 4.5 ? `<a class="rate" href="#reviews"><span class="stars">★★★★★</span>${rate.toFixed(1)} on Google</a>` : "")
+  // calificación con cuántas reseñas son y enlace a Google (si hay perfil), para que se pueda comprobar
+  const nrev = parseInt(s.google_review_count, 10) || t.length;
+  const rateTxt = nrev ? `${rate.toFixed(1)} · ${nrev} Google review${nrev === 1 ? "" : "s"}` : `${rate.toFixed(1)} on Google`;
+  const rateHref = s.google_maps_url ? `href="${esc(s.google_maps_url)}" target="_blank" rel="noopener"` : `href="#reviews"`;
+  $("#badges").innerHTML = (rate >= 4.5 ? `<a class="rate" ${rateHref}><span class="stars">★★★★★</span>${rateTxt}</a>` : "")
     + s.trust_badges.map(b => `<span><svg class="ico"><use href="#i-check"/></svg>${esc(b)}</span>`).join("");
   // sin teléfono, el segundo botón de la portada es WhatsApp
   if (!s.tel_link && s.whatsapp_link) { const w = $("[data-hero-wa]"); w.href = s.whatsapp_link; w.hidden = false; }
+  // mucha gente prefiere escribir que llamar: enlace de texto debajo de los 2 botones (con teléfono)
+  if (s.hero_text_cta !== "0" && s.tel_link && s.sms_link) { $("[data-hero-sms]").href = s.sms_link; $("#hero-text").hidden = false; }
+  // galería de antes/después antes de los servicios
+  if (s.work_first === "1") $("#services").before($("#work"));
   const c = [];
   if (s.phone_display) c.push(`<a href="${esc(s.tel_link)}">${esc(s.phone_display)}</a>`);
   if (s.sms_link) c.push(`<a href="${esc(s.sms_link)}">Text us</a>`);
@@ -353,7 +364,7 @@ $("#bform").onsubmit = async e => {
   err.textContent = ""; $("#send").disabled = true; $("#send").textContent = "Sending…";
   try {
     const r = await fetch("/api/bookings", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({...est, ...f, date: selected, lang: LANG, source: SOURCE})});
+      body: JSON.stringify({...est, ...f, date: selected, lang: LANG, source: f.heard ? `${SOURCE} | heard: ${f.heard}` : SOURCE})});
     const j = await r.json();
     if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Please check the form and try again.");
     let photoNote = "";
@@ -411,7 +422,8 @@ async function loadDays() {
   site = await loadSite();
   renderChrome(site, {quoteHref: "#book"});
   renderStatic();
-  const hl = site.packages.find(p => p.highlight) || site.packages[0];
+  // la calculadora abre con el servicio de temporada si está configurado; si no, con el destacado
+  const hl = site.packages.find(p => p.slug === site.settings.est_default_package) || site.packages.find(p => p.highlight) || site.packages[0];
   if (hl) setEst({package_id: hl.id});
   await loadDays();
 })();

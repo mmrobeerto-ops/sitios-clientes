@@ -416,6 +416,7 @@ async function media(v) {
 // ---------------------------------------------------------------- settings
 async function settingsView(v) {
   settings = await api("/api/admin/settings");
+  const pkgs = await api("/api/admin/packages").catch(() => []);
   const F = [["business_name", "Business name"], ["tagline", "Headline (last 2 words are highlighted)"], ["phone_display", "Business phone — used for Call & Text buttons"],
     ["whatsapp", "WhatsApp number (optional)"], ["email", "Email"], ["seo_services", "Main services for Google (e.g. Lawn Care & Landscaping)"], ["city", "City (for Google & page title)"], ["region", "State (e.g. OR)"], ["zone", "Service area text"], ["zip_codes", "ZIP codes you serve (comma separated)"],
     ["hours_text", "Business hours"], ["top_bar_text", "Top bar text (e.g. Free estimates.)"],
@@ -449,6 +450,11 @@ async function settingsView(v) {
       <label>A job of yours with the landscape in the background<input type="file" id="bannerfile" accept="image/png,image/jpeg,image/webp"></label>
       <button class="primary" id="bannerup" type="button">Upload photo</button>${banner ? `<button class="danger" id="bannerdel" type="button">Remove</button>` : ""}</div></div>
     <form class="card" id="sf"><div class="grid">${F.map(([k, l]) => `<label>${l}<input name="${k}" value="${esc(settings[k])}"></label>`).join("")}</div>
+    <div class="grid" style="margin-top:10px">
+      <label>Service shown first in the price estimate (change it with the season)<select name="est_default_package"><option value="">Most popular service</option>${pkgs.map(p => `<option value="${esc(p.slug)}" ${p.slug === settings.est_default_package ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+      <label>Order of the homepage<select name="work_first"><option value="0">Services first, then Before &amp; After</option><option value="1" ${settings.work_first === "1" ? "selected" : ""}>Before &amp; After first, then Services</option></select></label>
+      <label>“Prefer to text?” link under the homepage buttons<select name="hero_text_cta"><option value="1">Show</option><option value="0" ${settings.hero_text_cta === "0" ? "selected" : ""}>Hide</option></select></label>
+    </div>
     <label style="margin-top:10px">Service area by region — one per line: Region: city, city (empty = city list)<textarea name="area_regions">${esc(settings.area_regions)}</textarea></label>
     <label style="margin-top:10px">About us (short)<textarea name="about">${esc(settings.about)}</textarea></label>
     <label style="margin-top:10px">About us (longer story, optional)<textarea name="about_long">${esc(settings.about_long)}</textarea></label>
@@ -602,6 +608,10 @@ const ES = {
   "About us cards (separate with |)": "Tarjetas de Nosotros (separa con |)", "Promo banner (leave empty to hide)": "Banner de promoción (vacío = oculto)",
   "Trust badges (separate with |)": "Sellos de confianza (separa con |)", "Payment methods": "Formas de pago", "Google review link": "Enlace para reseñas de Google",
   "Facebook link": "Enlace de Facebook", "Instagram link": "Enlace de Instagram", "Jobs per day": "Trabajos por día", "Minimum notice (days)": "Aviso mínimo (días)",
+  "Service shown first in the price estimate (change it with the season)": "Servicio con que abre la calculadora de precios (cámbielo según la temporada)",
+  "Most popular service": "El servicio más popular", "Order of the homepage": "Orden de la página principal",
+  "Services first, then Before & After": "Primero Servicios, luego Antes y Después", "Before & After first, then Services": "Primero Antes y Después, luego Servicios",
+  "“Prefer to text?” link under the homepage buttons": "Enlace “¿Prefiere escribir?” debajo de los botones de la portada", "Show": "Mostrar", "Hide": "Ocultar",
   "Book up to X days ahead": "Reservar hasta X días adelante", "Currency symbol": "Símbolo de moneda", "About us (short)": "Nosotros (corto)",
   "About us (longer story, optional)": "Nosotros (historia larga, opcional)",
   "Spanish translations of your content — JSON {\"English text\": \"texto en español\"}": "Traducciones al español de tu contenido — JSON {\"English text\": \"texto en español\"}",

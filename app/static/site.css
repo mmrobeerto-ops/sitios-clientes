@@ -66,6 +66,8 @@ header.top .wrap{display:flex;align-items:center;gap:18px;height:70px}
 /* garantías en una sola línea */
 .trust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:22px;font-size:14px;font-weight:600;color:#e4ece4}
 @media(max-width:900px){.trust{font-size:13px;gap:4px 12px;margin-top:18px}.trust a.rate{flex-basis:100%}}
+.hero-text{margin:14px 0 0;font-size:15px;color:#e4ece4}.hero-text a{color:var(--sun);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.hero-text a:hover{text-decoration:underline}.hero-text .ico{width:17px;height:17px}
+.trust a.rate{color:inherit;text-decoration:none}.trust a.rate:hover{text-decoration:underline}
 .trust>*{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .trust .ico{width:16px;height:16px;stroke:var(--sun);stroke-width:3}
 .trust a.rate{color:#fff;text-decoration:none}.trust .stars{color:var(--sun);letter-spacing:1px}

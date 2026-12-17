@@ -570,7 +570,8 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                                     "hours_text", "facebook", "instagram", "currency_symbol", "google_review_url", "city", "region",
                                     "promo_text", "payments_text", "top_bar_text", "rating_text", "owner_name", "about_long",
                                     "google_rating", "google_review_count", "google_maps_url", "meta_pixel_id",
-                                    "legal_name", "license_text")}
+                                    "legal_name", "license_text", "est_default_package", "work_first",
+                                    "hero_text_cta")}
         public["about_values"] = [v.strip() for v in s.get("about_values", "").split("|") if v.strip()]
         try:
             public["content_es"] = json.loads(s.get("content_es") or "{}")
