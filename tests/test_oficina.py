@@ -282,3 +282,42 @@ def test_costos_margen_y_calculadora(ofi):
     assert "Canva" in ofi.get("/costos").text and "$266 MXN" in ofi.get("/costos").text   # "para crecer" no suma a los fijos
     out = ofi.get("/exportar").json()
     assert len(out["costos"]) == 7 and float(out["ajustes"]["tipo_cambio"]) == 18
+
+
+def test_pagos_vencimientos_historial_y_respaldo(ofi):
+    from datetime import date, timedelta
+    entrar(ofi)
+    db = ofi.app_.state.db
+    ayer = (date.today() - timedelta(days=1)).isoformat()
+    en5 = (date.today() + timedelta(days=5)).isoformat()
+    ofi.post("/clientes", data={"nombre": "Big's", "slug": "bigs", "dominio": "bigslawn.com", "dominio_vence": en5, "registrador": "GoDaddy"}, headers=H)
+    cid = db.one("SELECT id FROM clientes WHERE slug='bigs'")["id"]
+    db.insert("servicios", {"servicio": "agente", "tipo": "proyecto", "estado": "en construcción"}, cliente_id=cid)
+    ofi.post("/pagos", data={"concepto": "Servidor sitios-sfo", "proveedor": "DigitalOcean", "monto": "24", "moneda": "USD",
+                             "frecuencia": "mensual", "proximo": ayer, "cuenta": "https://cloud.digitalocean.com/account/billing"}, headers=H)
+    r = ofi.get("/pagos")
+    assert r.status_code == 200 and "vencido hace 1 d" in r.text and "Pagar aquí" in r.text
+    assert "Servidores y dominios" in r.text
+    # Sugerencias: el dominio del cliente y los pagos de su agente de IA
+    assert "Dominios de clientes sin anotar" in r.text and "bigslawn.com" in r.text
+    assert "IA del agente de Big&#x27;s" in r.text and "WhatsApp del agente de Big&#x27;s" in r.text
+    assert "Servidor sitios-sfo" in ofi.get("/").text   # aviso en Inicio
+    # Ya lo pagué: historial + próxima fecha un mes después
+    pid = db.one("SELECT id FROM pagos")["id"]
+    ofi.post(f"/pagos/{pid}/pagado", headers=H)
+    pg = db.one("SELECT * FROM pagos WHERE id=?", (pid,))
+    assert pg["proximo"] > date.today().isoformat()
+    assert db.one("SELECT COUNT(*) n FROM pagos_hechos")["n"] == 1
+    # Dominio del cliente: al pagarlo se mueve también la fecha de su ficha
+    ofi.post("/pagos", data={"concepto": "Dominio bigslawn.com", "cliente": "bigs", "proveedor": "GoDaddy", "monto": "22",
+                             "frecuencia": "anual", "proximo": en5}, headers=H)
+    did = db.one("SELECT id FROM pagos WHERE cliente='bigs'")["id"]
+    ofi.post(f"/pagos/{did}/pagado", headers=H)
+    assert db.one("SELECT dominio_vence FROM clientes WHERE slug='bigs'")["dominio_vence"][:4] == str(date.fromisoformat(en5).year + 1)
+    r = ofi.get("/pagos")
+    assert "Dominios de clientes sin anotar" not in r.text and "Agentes de IA sin pago anotado" in r.text
+    # Respaldo: exporta e importa sin duplicar
+    out = ofi.get("/exportar").json()
+    assert len(out["pagos"]) == 2 and len(out["pagos"][0]["hechos"]) == 1
+    ofi.post("/importar", data={"datos": json.dumps(out)}, headers=H)
+    assert db.one("SELECT COUNT(*) n FROM pagos")["n"] == 2 and db.one("SELECT COUNT(*) n FROM pagos_hechos")["n"] == 2

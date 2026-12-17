@@ -54,6 +54,17 @@ CREATE TABLE IF NOT EXISTS costos (
   monto REAL DEFAULT 0, moneda TEXT DEFAULT 'USD', frecuencia TEXT DEFAULT 'mensual', unidad TEXT DEFAULT '',
   tarifas TEXT DEFAULT '', notas TEXT DEFAULT '', orden INTEGER DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS pagos (
+  id INTEGER PRIMARY KEY,
+  concepto TEXT NOT NULL, proveedor TEXT DEFAULT '', cliente TEXT DEFAULT '',
+  monto REAL DEFAULT 0, moneda TEXT DEFAULT 'USD', frecuencia TEXT DEFAULT 'mensual', proximo TEXT DEFAULT '',
+  cuenta TEXT DEFAULT '', forma TEXT DEFAULT '', automatico INTEGER DEFAULT 0, estado TEXT DEFAULT 'activo', notas TEXT DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS pagos_hechos (
+  id INTEGER PRIMARY KEY,
+  pago_id INTEGER NOT NULL REFERENCES pagos(id) ON DELETE CASCADE,
+  fecha TEXT NOT NULL, monto REAL DEFAULT 0, moneda TEXT DEFAULT 'USD', notas TEXT DEFAULT ''
+);
 CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT DEFAULT '');
 """
 
@@ -70,6 +81,10 @@ COLUMNAS = {
     # categoria: fijo (lo pagas aunque no haya clientes) · cliente (por cada cliente) · uso (por conversación, mensaje…)
     #            crecer (lo que tendrías que contratar para proyectos más grandes)
     # tarifas: conceptos de tarifas separados por ";" a los que se suma este costo (para el margen)
+    # pagos: lo que el estudio paga (servidor, dominios, IA…), con su próximo vencimiento.
+    #   cliente: slug del cliente si el pago es por él (ej. su dominio) · cuenta: dónde se paga (URL o "GoDaddy, cuenta de …")
+    "pagos": ["concepto", "proveedor", "cliente", "monto", "moneda", "frecuencia", "proximo", "cuenta", "forma", "automatico", "estado", "notas"],
+    "pagos_hechos": ["fecha", "monto", "moneda", "notas"],
     "costos": ["categoria", "concepto", "proveedor", "monto", "moneda", "frecuencia", "unidad", "tarifas", "notas", "orden"],
 }
 

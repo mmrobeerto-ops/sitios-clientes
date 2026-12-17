@@ -1,6 +1,6 @@
 """Oficina de Tetl: el panel privado del estudio.
 
-Clientes (ficha, accesos, servicios con su checklist, bitácora de trabajos, cobros), tarifas, costos,
+Clientes (ficha, accesos, servicios con su checklist, bitácora de trabajos, cobros), pagos del estudio, tarifas, costos,
 las guías de operacion/ y una revisión en vivo de las páginas de los clientes.
 
 Arranque (lo hace instalar-oficina.sh):
@@ -268,7 +268,7 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         return r
 
     def pagina(titulo, cuerpo, activo=""):
-        nav = [("/", "Inicio"), ("/clientes", "Clientes"), ("/cobros", "Cobros"), ("/tarifas", "Tarifas"), ("/costos", "Costos"),
+        nav = [("/", "Inicio"), ("/clientes", "Clientes"), ("/cobros", "Cobros"), ("/pagos", "Pagos"), ("/tarifas", "Tarifas"), ("/costos", "Costos"),
                ("/guias", "Guías"), ("/revisar", "Revisar páginas"), ("/respaldo", "Respaldo")]
         links = "".join(f'<a class="nav{" on" if activo == h else ""}" href="{h}">{t}</a>' for h, t in nav)
         return HTMLResponse(f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -411,6 +411,11 @@ def create_app(db_path: str | None = None, guias_dir: str | None = None) -> Fast
         vencen = [c for c in db.all("SELECT * FROM clientes WHERE dominio_vence!='' AND estado!='se fue'") if (dias_para(c["dominio_vence"]) or 999) <= 60]
         trabajos = db.all("SELECT t.*, c.nombre AS cliente, c.slug FROM trabajos t JOIN clientes c ON c.id=t.cliente_id ORDER BY t.fecha DESC, t.id DESC LIMIT 8")
         avisos = ""
+        for pg in pagos_por_vencer(7):
+            d = dias_para(pg["proximo"])
+            cuando = "HOY" if d == 0 else f"en {d} días" if d > 0 else f"hace {-d} días"
+            avisos += (f'<div class="aviso">Pago de <b>{e(pg["concepto"])}</b> ({e(pg["proveedor"])}, {dinero(pg["monto"], pg["moneda"])}) '
+                       f'{"venció" if d < 0 else "vence"} {cuando}{" · se cobra solo" if pg["automatico"] else ""}. <a href="/pagos">Ver pagos</a></div>')
         for c in vencen:
             d = dias_para(c["dominio_vence"])
             avisos += f'<div class="aviso">El dominio <b>{e(c["dominio"])}</b> de <a href="/clientes/{e(c["slug"])}">{e(c["nombre"])}</a> vence {"HOY" if d == 0 else f"en {d} días" if d > 0 else f"hace {-d} días"} ({e(c["dominio_vence"])}). Renuévalo.</div>'
@@ -1043,6 +1048,234 @@ Cómo se consigue cada cosa: <a href="/guias/costos">guía de costos</a>.</p>
         db.delete("costos", rid)
         return RedirectResponse("/costos", status_code=303)
 
+    # ------------------------------------------------------------------ pagos (lo que paga el estudio y cuándo vence)
+    FREC_PAGO = {"mensual": 1, "cada 3 meses": 3, "cada 6 meses": 6, "anual": 12, "cada 2 años": 24, "único": 0}
+    ESTADOS_PAGO = ["activo", "cancelado"]
+    PROVEEDORES = ["DigitalOcean", "GoDaddy", "Cloudflare", "Anthropic (Claude API)", "Claude (plan)", "Meta / WhatsApp",
+                   "360dialog", "Google", "GitHub", "Otro"]
+
+    def pago_al_mes_mxn(pg, tc):
+        meses = FREC_PAGO.get(pg["frecuencia"], 0)
+        return a_mxn(pg["monto"], pg["moneda"], tc) / meses if meses else 0
+
+    def pill_vence(fecha, automatico=0):
+        d = dias_para(fecha)
+        if d is None:
+            return '<span class="pill">sin fecha</span>'
+        auto = " · se cobra solo" if automatico else ""
+        if d < 0:
+            return f'<span class="pill bad">vencido hace {-d} d{auto}</span>'
+        if d == 0:
+            return f'<span class="pill bad">vence HOY{auto}</span>'
+        cls = "warn" if d <= 7 else "ok" if d > 30 else ""
+        return f'<span class="pill {cls}">en {d} días{auto}</span>'
+
+    def link_cuenta(v):
+        v = v or ""
+        if v.startswith(("https://", "http://")):
+            return f'<a href="{e(v)}" target="_blank" rel="noopener">Pagar aquí ↗</a>'
+        return e(v)
+
+    def form_pago(pg, accion, boton, clientes):
+        slugs = [""] + [c["slug"] for c in clientes]
+        nombres = {"": "— del estudio —", **{c["slug"]: c["nombre"] for c in clientes}}
+        prov = pg.get("proveedor", "")
+        return f"""<form class="f" method="post" action="{accion}" style="margin-top:8px;min-width:260px">
+<label class="full">Qué pagas<input name="concepto" value="{e(pg.get('concepto', ''))}" required placeholder="Ej. Servidor sitios-sfo, dominio tetldigital.com"></label>
+<label>Proveedor<input name="proveedor" list="provs" value="{e(prov)}" placeholder="GoDaddy, DigitalOcean…"></label>
+<label>Es por el cliente<select name="cliente">{opciones(slugs, pg.get('cliente', ''), nombres)}</select></label>
+<label>Monto<input name="monto" type="number" step="0.01" min="0" value="{e(pg.get('monto', ''))}"></label>
+<label>Moneda<select name="moneda">{opciones(MONEDAS, pg.get('moneda', 'USD'))}</select></label>
+<label>Cada cuándo<select name="frecuencia">{opciones(list(FREC_PAGO), pg.get('frecuencia', 'mensual'))}</select></label>
+<label>Próximo pago<input name="proximo" type="date" value="{e(pg.get('proximo', ''))}"></label>
+<label>Con qué se paga<input name="forma" value="{e(pg.get('forma', ''))}" placeholder="Tarjeta terminación 1234"></label>
+<label>¿Se cobra solo?<select name="automatico">{opciones(["0", "1"], str(pg.get('automatico', 0) or 0), {"0": "No, lo pago yo", "1": "Sí, cargo automático"})}</select></label>
+<label>Estado<select name="estado">{opciones(ESTADOS_PAGO, pg.get('estado', 'activo'))}</select></label>
+<label class="full">Dónde se paga (enlace o cuenta)<input name="cuenta" value="{e(pg.get('cuenta', ''))}" placeholder="https://cloud.digitalocean.com/account/billing"></label>
+<label class="full">Notas<input name="notas" value="{e(pg.get('notas', ''))}"></label>
+<div class="full"><button class="mini" type="submit">{boton}</button></div></form>"""
+
+    def leer_pago(form):
+        d = {k: (form.get(k) or "").strip() for k in COLUMNAS["pagos"]}
+        try:
+            d["monto"] = max(float(d["monto"] or 0), 0)
+        except ValueError:
+            d["monto"] = 0
+        d["automatico"] = 1 if d["automatico"] == "1" else 0
+        if d["frecuencia"] not in FREC_PAGO:
+            d["frecuencia"] = "mensual"
+        if d["moneda"] not in MONEDAS:
+            d["moneda"] = "USD"
+        if d["estado"] not in ESTADOS_PAGO:
+            d["estado"] = "activo"
+        if d["proximo"]:
+            try:
+                date.fromisoformat(d["proximo"])
+            except ValueError:
+                d["proximo"] = ""
+        if not d["concepto"]:
+            raise HTTPException(400, "Falta qué pagas")
+        return d
+
+    GRUPOS_PAGO = [
+        ("servidor", "Servidores y dominios", "Lo que mantiene las páginas en línea."),
+        ("ia", "Agentes de IA", "La IA de cada agente (Claude API, con saldo prepagado) y su WhatsApp (360dialog o Meta)."),
+        ("otro", "Herramientas y otros", "Lo demás que usa el estudio."),
+    ]
+
+    def grupo_pago(pg):
+        t = (pg["proveedor"] + " " + pg["concepto"]).lower()
+        if any(k in t for k in ("anthropic", "claude api", "360dialog", "whatsapp", "meta", "agente", "openai")):
+            return "ia"
+        if any(k in t for k in ("digitalocean", "godaddy", "cloudflare", "dominio", "servidor", "hosting", "droplet", "namecheap", "respaldo")):
+            return "servidor"
+        return "otro"
+
+    def pagos_por_vencer(dias):
+        return [pg for pg in db.all("SELECT * FROM pagos WHERE estado='activo' AND proximo!='' ORDER BY proximo")
+                if (dias_para(pg["proximo"]) if dias_para(pg["proximo"]) is not None else 999) <= dias]
+
+    @app.get("/pagos", response_class=HTMLResponse)
+    def pagos():
+        tc = ajuste("tipo_cambio")
+        clientes = db.all("SELECT slug, nombre, dominio, dominio_vence, registrador FROM clientes WHERE estado!='se fue' ORDER BY nombre")
+        nom = {c["slug"]: c["nombre"] for c in clientes}
+        act = db.all("SELECT * FROM pagos WHERE estado='activo' ORDER BY CASE WHEN proximo='' THEN 1 ELSE 0 END, proximo, id")
+        canc = db.all("SELECT * FROM pagos WHERE estado!='activo' ORDER BY concepto")
+        vencidos = [pg for pg in act if (dias_para(pg["proximo"]) if pg["proximo"] else 1) < 0]
+        prox30 = [pg for pg in act if pg["proximo"] and 0 <= dias_para(pg["proximo"]) <= 30]
+        al_mes = sum(pago_al_mes_mxn(pg, tc) for pg in act)
+        mes = hoy()[:7]
+        hechos_mes = db.all("SELECT * FROM pagos_hechos WHERE substr(fecha,1,7)=?", (mes,))
+
+        def fila(pg):
+            quien = (f'<br><span class="muted">por {e(nom.get(pg["cliente"], pg["cliente"]))}</span>' if pg["cliente"] else "")
+            frec = pg["frecuencia"] + (f' · {e(pg["forma"])}' if pg["forma"] else "")
+            boton = (f'<form class="inline" method="post" action="/pagos/{pg["id"]}/pagado"><button class="mini" type="submit" '
+                     f'title="Lo anota en el historial con la fecha de hoy y mueve el próximo pago">Ya lo pagué</button></form>')
+            return (f'<tr><td><b>{e(pg["concepto"])}</b><br><span class="muted">{e(pg["proveedor"])}</span>{quien}</td>'
+                    f'<td>{dinero(pg["monto"], pg["moneda"])}<br><span class="muted">{frec}</span></td>'
+                    f'<td>{e(pg["proximo"]) or "—"}<br>{pill_vence(pg["proximo"], pg["automatico"]) if pg["proximo"] else ""}</td>'
+                    f'<td>{link_cuenta(pg["cuenta"])}</td><td>{boton}<details><summary class="muted" style="cursor:pointer">Editar</summary>'
+                    f'{form_pago(pg, f"/pagos/{pg["id"]}", "Guardar", clientes)}<form method="post" action="/pagos/{pg["id"]}/borrar" style="margin-top:6px">'
+                    f'<button class="del" type="submit">Borrar</button></form></details></td></tr>')
+        cab = '<tr><th>Qué</th><th>Monto</th><th>Próximo pago</th><th>Dónde se paga</th><th></th></tr>'
+        tabla = ""
+        for grupo, titulo, ayuda in GRUPOS_PAGO:
+            g = [pg for pg in act if grupo_pago(pg) == grupo]
+            if g:
+                tabla += (f'<h3>{titulo} <span class="muted" style="font-weight:400">· {sumas(g)}</span></h3><p class="muted">{ayuda}</p>'
+                          f'<div class="tabla"><table>{cab}{"".join(fila(pg) for pg in g)}</table></div>')
+        tabla = tabla or '<p class="muted">Todavía no anotas ningún pago. Agrega el servidor, tus dominios y la IA con el botón de abajo.</p>'
+        # Agentes de IA de clientes sin su pago de IA o de WhatsApp anotado
+        sug = ""
+        for c in db.all("SELECT DISTINCT c.slug, c.nombre FROM servicios s JOIN clientes c ON c.id=s.cliente_id "
+                        "WHERE s.servicio='agente' AND s.estado NOT IN ('cotizado','terminado') AND c.estado!='se fue' ORDER BY c.nombre"):
+            suyos = [pg for pg in act + canc if pg["cliente"] == c["slug"]]
+            for prov, concepto, cuenta in (("Anthropic (Claude API)", f"IA del agente de {c['nombre']}", "https://platform.claude.com/settings/billing"),
+                                           ("360dialog", f"WhatsApp del agente de {c['nombre']}", "https://hub.360dialog.com")):
+                if any(pg["proveedor"] == prov for pg in suyos):
+                    continue
+                sug += (f'<tr><td><b>{e(concepto)}</b><br><span class="muted">{e(prov)}</span></td><td><form class="inline" method="post" action="/pagos">'
+                        f'<input type="hidden" name="concepto" value="{e(concepto)}"><input type="hidden" name="cliente" value="{e(c["slug"])}">'
+                        f'<input type="hidden" name="proveedor" value="{e(prov)}"><input type="hidden" name="frecuencia" value="mensual">'
+                        f'<input type="hidden" name="cuenta" value="{e(cuenta)}"><input type="hidden" name="moneda" value="USD">'
+                        f'<button class="sec mini" type="submit">Agregar a mis pagos</button></form></td></tr>')
+        sug = (f'<h2>Agentes de IA sin pago anotado</h2><p class="muted">Cada agente gasta en la IA (saldo en platform.claude.com, un espacio de trabajo por cliente) '
+               f'y en WhatsApp (360dialog o Meta). Agrégalos y pon en “Editar” lo que gastas al mes y la fecha en que recargas o te cobran. '
+               f'Si WhatsApp lo paga el cliente con su tarjeta, ignóralo.</p><div class="tabla"><table>{sug}</table></div>') if sug else ""
+        # Dominios de clientes que no tienen un pago anotado
+        faltan = ""
+        for c in clientes:
+            if not c["dominio"]:
+                continue
+            if any(pg["cliente"] == c["slug"] and c["dominio"].lower() in pg["concepto"].lower() for pg in act + canc):
+                continue
+            prov = next((pv for pv in PROVEEDORES if pv.split()[0].lower() in (c["registrador"] or "").lower()), "")
+            faltan += (f'<tr><td><b>{e(c["dominio"])}</b><br><span class="muted">{e(c["nombre"])} · {e(c["registrador"]) or "registrador sin anotar"}</span></td>'
+                       f'<td>{e(c["dominio_vence"]) or "—"}</td><td><form class="inline" method="post" action="/pagos">'
+                       f'<input type="hidden" name="concepto" value="Dominio {e(c["dominio"])}"><input type="hidden" name="cliente" value="{e(c["slug"])}">'
+                       f'<input type="hidden" name="proveedor" value="{e(prov)}"><input type="hidden" name="frecuencia" value="anual">'
+                       f'<input type="hidden" name="proximo" value="{e(c["dominio_vence"])}"><input type="hidden" name="moneda" value="USD">'
+                       f'<button class="sec mini" type="submit">Agregar a mis pagos</button></form></td></tr>')
+        faltan = (f'<h2>Dominios de clientes sin anotar</h2><p class="muted">Salen de la ficha de cada cliente. Si tú los pagas, agrégalos para que te avise antes de que venzan '
+                  f'(luego pon el monto en “Editar”). Si los paga el cliente, ignóralos.</p>'
+                  f'<div class="tabla"><table><tr><th>Dominio</th><th>Vence</th><th></th></tr>{faltan}</table></div>') if faltan else ""
+        hist = db.all("SELECT h.*, p.concepto, p.proveedor FROM pagos_hechos h JOIN pagos p ON p.id=h.pago_id ORDER BY h.fecha DESC, h.id DESC LIMIT 60")
+        fh = "".join(f'<tr><td>{e(h["fecha"])}</td><td>{e(h["concepto"])}<br><span class="muted">{e(h["proveedor"])}</span></td>'
+                     f'<td>{dinero(h["monto"], h["moneda"])}</td><td class="muted">{e(h["notas"])}</td>'
+                     f'<td><form class="inline" method="post" action="/pagos/hecho/{h["id"]}/borrar"><button class="del" type="submit" title="Quita este registro del historial">Quitar</button></form></td></tr>' for h in hist)
+        por_mes = defaultdict(list)
+        for h in db.all("SELECT * FROM pagos_hechos"):
+            por_mes[h["fecha"][:7]].append(h)
+        meses = "".join(f"<tr><td>{m}</td><td>{sumas(v)}</td></tr>" for m, v in sorted(por_mes.items(), reverse=True)[:12])
+        fc = "".join(f'<tr><td>{e(pg["concepto"])}<br><span class="muted">{e(pg["proveedor"])}</span></td><td>{dinero(pg["monto"], pg["moneda"])}</td>'
+                     f'<td><details><summary class="muted" style="cursor:pointer">Editar</summary>{form_pago(pg, f"/pagos/{pg["id"]}", "Guardar", clientes)}</details></td></tr>' for pg in canc)
+        avisos = "".join(f'<div class="aviso"><b>{e(pg["concepto"])}</b> ({e(pg["proveedor"])}) venció el {e(pg["proximo"])}. '
+                         f'{"Revisa que el cargo automático sí pasó." if pg["automatico"] else "Págalo para que no se caiga nada."}</div>' for pg in vencidos)
+        cuerpo = f"""<h1>Pagos</h1><p class="sub">Lo que tú pagas para que funcionen las páginas: servidor, dominios, IA, WhatsApp… Cuándo vence cada uno y dónde se paga.
+Privado (no sale en la página). Qué se paga en cada lugar: <a href="/guias/costos">guía de costos</a>.</p>{avisos}
+<datalist id="provs">{"".join(f'<option value="{e(pv)}">' for pv in PROVEEDORES)}</datalist>
+<div class="grid"><div class="card kpi"><span>Vencidos</span><b>{len(vencidos)} · {sumas(vencidos)}</b></div>
+<div class="card kpi"><span>Por pagar en los próximos 30 días</span><b>{sumas(prox30)}</b></div>
+<div class="card kpi"><span>Gasto fijo al mes (anuales ÷ 12)</span><b>{pesos(al_mes)}</b></div>
+<div class="card kpi"><span>Pagado este mes</span><b>{sumas(hechos_mes)}</b></div></div>
+<div class="row" style="margin-top:14px"><details class="card" style="flex:1"><summary>+ Agregar pago</summary>{form_pago({}, "/pagos", "Agregar", clientes)}</details></div>
+<h2>Próximos pagos</h2><p class="muted">“Ya lo pagué” lo anota en el historial con la fecha de hoy y mueve la fecha al siguiente mes o año.
+Te avisa en Inicio 7 días antes.</p>{tabla}
+{sug}
+{faltan}
+<h2>Pagado por mes</h2>{'<div class="tabla"><table><tr><th>Mes</th><th>Pagado</th></tr>' + meses + '</table></div>' if meses else '<p class="muted">Sin pagos registrados.</p>'}
+<h2>Historial</h2>{'<div class="tabla"><table><tr><th>Fecha</th><th>Qué</th><th>Monto</th><th>Notas</th><th></th></tr>' + fh + '</table></div>' if fh else '<p class="muted">Aquí aparece cada pago que marques.</p>'}
+{('<h2>Cancelados</h2><div class="tabla"><table>' + fc + '</table></div>') if fc else ''}"""
+        return pagina("Pagos", cuerpo, "/pagos")
+
+    @app.post("/pagos")
+    async def pago_alta(request: Request):
+        db.insert("pagos", leer_pago(await request.form()))
+        return RedirectResponse("/pagos", status_code=303)
+
+    @app.post("/pagos/hecho/{hid}/borrar")
+    def pago_hecho_borrar(hid: int):
+        db.delete("pagos_hechos", hid)
+        return RedirectResponse("/pagos", status_code=303)
+
+    @app.post("/pagos/{rid}")
+    async def pago_editar(rid: int, request: Request):
+        db.update("pagos", rid, leer_pago(await request.form()))
+        return RedirectResponse("/pagos", status_code=303)
+
+    @app.post("/pagos/{rid}/borrar")
+    def pago_borrar(rid: int):
+        db.delete("pagos", rid)
+        return RedirectResponse("/pagos", status_code=303)
+
+    @app.post("/pagos/{rid}/pagado")
+    def pago_pagado(rid: int):
+        pg = db.one("SELECT * FROM pagos WHERE id=?", (rid,))
+        if not pg:
+            raise HTTPException(404, "No existe ese pago")
+        db.run("INSERT INTO pagos_hechos (pago_id, fecha, monto, moneda, notas) VALUES (?, ?, ?, ?, ?)",
+               (rid, hoy(), pg["monto"], pg["moneda"], f'tocaba el {pg["proximo"]}' if pg["proximo"] else ""))
+        meses = FREC_PAGO.get(pg["frecuencia"], 0)
+        if not meses:
+            db.update("pagos", rid, {"estado": "cancelado"})   # pago único: ya quedó
+        elif pg["proximo"]:
+            try:
+                base = date.fromisoformat(pg["proximo"])
+            except ValueError:
+                base = date.today()
+            nuevo = sumar_meses(base, meses)
+            while nuevo < date.today():   # si se atrasó varios periodos, salta al siguiente que viene
+                nuevo = sumar_meses(nuevo, meses)
+            db.update("pagos", rid, {"proximo": nuevo.isoformat()})
+            # Si es el dominio de un cliente, también se actualiza su ficha
+            if pg["cliente"]:
+                c = db.one("SELECT id, dominio, dominio_vence FROM clientes WHERE slug=?", (pg["cliente"],))
+                if c and c["dominio"] and c["dominio"].lower() in pg["concepto"].lower():
+                    db.run("UPDATE clientes SET dominio_vence=? WHERE id=?", (nuevo.isoformat(), c["id"]))
+        return RedirectResponse("/pagos", status_code=303)
+
     # ------------------------------------------------------------------ guías
     @app.get("/guias", response_class=HTMLResponse)
     def guias():
@@ -1108,7 +1341,10 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
         out = {"version": 1, "exportado": datetime.now().isoformat(timespec="seconds"),
                "tarifas": [{k: t[k] for k in COLUMNAS["tarifas"]} for t in db.all("SELECT * FROM tarifas ORDER BY orden, id")],
                "costos": [{k: t[k] for k in COLUMNAS["costos"]} for t in db.all("SELECT * FROM costos ORDER BY orden, id")],
-               "ajustes": {r["clave"]: r["valor"] for r in db.all("SELECT * FROM ajustes")}, "clientes": []}
+               "ajustes": {r["clave"]: r["valor"] for r in db.all("SELECT * FROM ajustes")}, "clientes": [],
+               "pagos": [{**{k: p[k] for k in COLUMNAS["pagos"]},
+                          "hechos": [{k: h[k] for k in COLUMNAS["pagos_hechos"]} for h in db.all("SELECT * FROM pagos_hechos WHERE pago_id=? ORDER BY fecha, id", (p["id"],))]}
+                         for p in db.all("SELECT * FROM pagos ORDER BY id")]}
         for c in db.all("SELECT * FROM clientes ORDER BY id"):
             d = {k: c[k] for k in COLUMNAS["clientes"]}
             for tabla in ("accesos", "trabajos", "cobros"):
@@ -1134,6 +1370,21 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
                 if isinstance(t, dict) and t.get("concepto"):
                     db.insert("costos", {"orden": i, **{k: v for k, v in t.items() if k in COLUMNAS["costos"]}})
                     n["costos"] += 1
+        for pg in data.get("pagos") or []:
+            if not isinstance(pg, dict) or not pg.get("concepto"):
+                continue
+            d = {k: v for k, v in pg.items() if k in COLUMNAS["pagos"] and v is not None}
+            ya = db.one("SELECT id FROM pagos WHERE concepto=? AND proveedor=? AND cliente=?", (d["concepto"], d.get("proveedor", ""), d.get("cliente", "")))
+            if ya:
+                pid = ya["id"]
+                db.update("pagos", pid, d)
+            else:
+                pid = db.insert("pagos", d)
+                n["pagos"] += 1
+            for h in pg.get("hechos") or []:
+                h = {k: v for k, v in h.items() if k in COLUMNAS["pagos_hechos"]}
+                if h.get("fecha") and not db.one("SELECT id FROM pagos_hechos WHERE pago_id=? AND fecha=? AND monto=?", (pid, h["fecha"], h.get("monto", 0))):
+                    db.insert("pagos_hechos", h, pago_id=pid)
         if isinstance(data.get("ajustes"), dict):
             for k, v in data["ajustes"].items():
                 if k in ("tipo_cambio", "valor_hora"):
@@ -1195,7 +1446,7 @@ bash /root/sitios-clientes/deploy/servidor/diagnostico.sh</pre><p class="muted">
         if error:
             aviso += f'<div class="aviso">No se importó nada: {e(error)}</div>'
         cuerpo = f"""<h1>Respaldo</h1><p class="sub">El servidor guarda una copia diaria de este panel (14 días). Además, descarga una copia a tu computadora o celular de vez en cuando.</p>{aviso}
-<div class="card"><h3 style="margin-top:0">Descargar todo</h3><p class="muted">Un archivo con clientes, servicios, checklist, bitácora, cobros, accesos (sin contraseñas) y tarifas.</p>
+<div class="card"><h3 style="margin-top:0">Descargar todo</h3><p class="muted">Un archivo con clientes, servicios, checklist, bitácora, cobros, accesos (sin contraseñas), pagos, tarifas y costos.</p>
 <p style="margin-top:10px"><a class="btn" href="/exportar">Descargar respaldo (.json)</a></p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Importar</h3><p class="muted">Pega aquí un respaldo o el archivo que te preparó Claude. Los clientes se identifican por su slug: si ya existe se actualiza, si no se crea.
 Los trabajos y cobros repetidos (misma fecha y texto) no se duplican. Si el archivo trae tarifas o costos, <b>reemplaza</b> esa lista.</p>

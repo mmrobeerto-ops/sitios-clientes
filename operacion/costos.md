@@ -1,6 +1,6 @@
 # Costos del estudio: qué pagamos, dónde y cómo se consigue
 
-Los **montos** (cuánto cuesta cada cosa y cuánto te queda de cada servicio) están en la **Oficina → Costos**,
+Los **montos** (cuánto cuesta cada cosa y cuánto te queda de cada servicio) están en la **Oficina → Costos**, y las fechas de pago (cuándo vence cada cosa, con aviso 7 días antes) en la **Oficina → Pagos**,
 no aquí: este repositorio es público. Aquí va el "dónde se paga y cómo se consigue".
 
 ## 1. Lo que pagas aunque no tengas clientes (fijos)
