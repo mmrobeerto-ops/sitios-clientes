@@ -195,11 +195,13 @@ DEFAULT_SETTINGS = {
     "hero_video_src": "",
     "est_default_package": "",  # slug del servicio con que abre la calculadora (p. ej. leaf-cleanup en otoño). Vacío = el destacado
     "work_first": "0",          # "1" = la galería de antes/después va antes de Servicios
+    "bg_style": "",            # "rich" = fondo con luces suaves, textura de hojas y tarjetas con más profundidad
     "hero_text_cta": "1",       # "1" = debajo de los botones de la portada: "¿Prefiere escribir? Escríbanos al …"
     "agent_on": "1",           # agente de WhatsApp encendido (solo contesta si el servidor tiene sus claves)
     "agent_instructions": "",  # reglas extra del dueño para el agente de WhatsApp (texto libre)      # video corto (sin sonido, en bucle) de fondo de la portada; la foto queda de respaldo
     "banner_src": "",          # foto de un trabajo para el encabezado del panel de administración
     "logo_src": "",            # archivo del logo en uploads/ (se sube desde el panel)
+    "logo_dark_src": "",       # versión clara del logo para fondos oscuros (modo oscuro y footer). Opcional
     "work_days": "012345",
     "daily_capacity": "4",
     "horizon_days": "45",

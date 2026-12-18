@@ -571,7 +571,7 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                                     "promo_text", "payments_text", "top_bar_text", "rating_text", "owner_name", "about_long",
                                     "google_rating", "google_review_count", "google_maps_url", "meta_pixel_id",
                                     "legal_name", "license_text", "est_default_package", "work_first",
-                                    "hero_text_cta")}
+                                    "hero_text_cta", "bg_style")}
         public["about_values"] = [v.strip() for v in s.get("about_values", "").split("|") if v.strip()]
         try:
             public["content_es"] = json.loads(s.get("content_es") or "{}")
@@ -587,6 +587,7 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         public["tel_link"] = tel_link(s["phone_display"])
         public["agent"] = agent_client() is not None
         public["logo_url"] = f"/media/{s['logo_src']}" if s.get("logo_src") else ""
+        public["logo_dark_url"] = f"/media/{s['logo_dark_src']}" if s.get("logo_src") and s.get("logo_dark_src") else ""
         public["hero_url"] = f"/media/{s['hero_src']}" if s.get("hero_src") else ""
         public["hero_video_url"] = f"/media/{s['hero_video_src']}" if s.get("hero_video_src") else ""
         return {"settings": public, "packages": packages(), "addons": simple_rows("addons"),
@@ -1109,7 +1110,7 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
         return {"ok": True}
 
     # imágenes del sitio: logo, foto de fondo de la portada y foto del encabezado del panel
-    SITE_IMAGES = {"logo": ("logo_src", 5), "hero": ("hero_src", 12), "banner": ("banner_src", 12),
+    SITE_IMAGES = {"logo": ("logo_src", 5), "logo_dark": ("logo_dark_src", 5), "hero": ("hero_src", 12), "banner": ("banner_src", 12),
                    "hero_video": ("hero_video_src", 20)}
 
     async def save_site_image(kind: str, file: UploadFile):
@@ -1146,6 +1147,14 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
     @app.delete("/api/admin/logo", dependencies=admin)
     def delete_logo():
         return remove_site_image("logo")
+
+    @app.post("/api/admin/logo-dark", dependencies=admin)
+    async def upload_logo_dark(file: UploadFile = File(...)):
+        return await save_site_image("logo_dark", file)
+
+    @app.delete("/api/admin/logo-dark", dependencies=admin)
+    def delete_logo_dark():
+        return remove_site_image("logo_dark")
 
     @app.post("/api/admin/hero", dependencies=admin)
     async def upload_hero(file: UploadFile = File(...)):

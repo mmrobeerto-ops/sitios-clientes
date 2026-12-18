@@ -163,9 +163,14 @@ function renderChrome(site, opts = {}) {
   $$("[data-sms-only]").forEach(a => { if (s.sms_link) { a.href = s.sms_link; a.hidden = false; } else a.hidden = true; });
   $$("[data-wa]").forEach(a => { if (s.whatsapp_link) { a.href = s.whatsapp_link; a.hidden = false; } else a.hidden = true; });
   $$("[data-quote]").forEach(a => a.href = quoteHref);
+  if (s.bg_style === "rich") document.body.classList.add("bg-rich");
   if (s.logo_url) $$(".brand").forEach(b => b.classList.add("has-logo"));
-  if (s.logo_url) $$("[data-mark]").forEach(m => m.outerHTML = `<img class="logo" src="${esc(s.logo_url)}" alt="${esc(s.business_name)} logo">`);
-  $$("[data-mark-footer]").forEach(m => { if (s.logo_url) m.outerHTML = `<img class="f-logo" src="${esc(s.logo_url)}" alt="">`; });
+  // con versión clara del logo: se usa en modo oscuro y en el footer (que siempre es oscuro)
+  const logoImg = `<img class="logo" src="${esc(s.logo_url)}" alt="${esc(s.business_name)} logo">`;
+  if (s.logo_url) $$("[data-mark]").forEach(m => m.outerHTML = s.logo_dark_url
+    ? `<picture class="logo-pic"><source media="(prefers-color-scheme: dark)" srcset="${esc(s.logo_dark_url)}">${logoImg}</picture>` : logoImg);
+  $$("[data-mark-footer]").forEach(m => { if (s.logo_url) m.outerHTML = s.logo_dark_url
+    ? `<img class="f-logo on-dark" src="${esc(s.logo_dark_url)}" alt="">` : `<img class="f-logo" src="${esc(s.logo_url)}" alt="">`; });
   if ($("#year")) $("#year").textContent = new Date().getFullYear();
   if ($("#f-place")) $("#f-place").textContent = [s.seo_services_text || "Lawn care & landscaping", [s.city, s.region].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
   if ($("#f-legal")) $("#f-legal").textContent = s.legal_name || s.business_name;

@@ -241,6 +241,7 @@ footer .wrap.cols{grid-template-columns:1.4fr 1fr 1fr 1fr}
 footer .flist{display:grid;gap:6px;font-size:14px}footer .flist a,footer .flist span{color:#d9ddd3;text-decoration:none;opacity:.9}
 footer .flist a:hover{color:var(--sun)}
 footer .f-logo{height:64px;width:auto;background:#fff;border-radius:8px;padding:4px;margin-bottom:10px}
+footer .f-logo.on-dark{background:none;padding:0;height:72px}.brand .logo-pic{display:contents}
 footer .legal{border-top:1px solid #2c342e;margin-top:30px;padding-top:16px;font-size:13px;opacity:.7;grid-column:1/-1}
 /* ===== página de servicio ===== */
 .crumbs{font-size:14px;opacity:.85;margin-bottom:14px}.crumbs a{color:#fff}.crumbs span{opacity:.7;margin:0 6px}
@@ -392,3 +393,33 @@ footer .legal{border-top:1px solid #2c342e;margin-top:30px;padding-top:16px;font
   .chat-fab{padding:14px}
 }
 
+/* ---- fondo con más vida (opcional por sitio: settings.bg_style = "rich") ----
+   luces suaves verdes y doradas repartidas a lo largo de la página + textura de hojas muy tenue */
+body.bg-rich{background-color:var(--bg);background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233f8f4f' stroke-width='1.4' stroke-linecap='round' opacity='.09'%3E%3Cpath d='M40 70c18-30 52-36 70-30-6 26-34 48-70 30zM40 70l56-24'/%3E%3Cpath d='M170 170c-14 26-44 32-60 26 6-24 30-42 60-26zM170 170l-50 22'/%3E%3Cpath d='M190 40c4 20-6 38-18 44-8-14-4-34 18-44zM190 40l-16 40'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(1100px 760px at 0% 12%,rgba(63,143,79,.16),transparent 62%),
+  radial-gradient(900px 700px at 100% 24%,rgba(244,196,48,.16),transparent 60%),
+  radial-gradient(1000px 760px at 0% 48%,rgba(244,196,48,.12),transparent 60%),
+  radial-gradient(1100px 800px at 100% 62%,rgba(63,143,79,.15),transparent 62%),
+  radial-gradient(1000px 760px at 0% 82%,rgba(63,143,79,.13),transparent 60%),
+  radial-gradient(900px 700px at 100% 95%,rgba(244,196,48,.12),transparent 60%)}
+@media (prefers-color-scheme:dark){body.bg-rich{background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%239fd4a8' stroke-width='1.4' stroke-linecap='round' opacity='.06'%3E%3Cpath d='M40 70c18-30 52-36 70-30-6 26-34 48-70 30zM40 70l56-24'/%3E%3Cpath d='M170 170c-14 26-44 32-60 26 6-24 30-42 60-26zM170 170l-50 22'/%3E%3Cpath d='M190 40c4 20-6 38-18 44-8-14-4-34 18-44zM190 40l-16 40'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(1100px 760px at 0% 12%,rgba(95,179,111,.13),transparent 62%),
+  radial-gradient(900px 700px at 100% 24%,rgba(244,196,48,.06),transparent 60%),
+  radial-gradient(1000px 760px at 0% 48%,rgba(95,179,111,.09),transparent 60%),
+  radial-gradient(1100px 800px at 100% 62%,rgba(95,179,111,.12),transparent 62%),
+  radial-gradient(1000px 760px at 0% 82%,rgba(244,196,48,.05),transparent 60%),
+  radial-gradient(900px 700px at 100% 95%,rgba(95,179,111,.11),transparent 60%)}}
+/* Nosotros: banda verde profunda en vez de un tono plano */
+body.bg-rich .alt{background:linear-gradient(135deg,#e9efdf 0%,#f3efe2 55%,#f6ecc9 100%);border-block:1px solid var(--line)}
+@media (prefers-color-scheme:dark){body.bg-rich .alt{background:linear-gradient(135deg,#132a1b 0%,#0f1a13 55%,#1d1f12 100%)}}
+/* antes/después: degradado y una luz arriba en vez del verde plano */
+body.bg-rich .work{background:radial-gradient(900px 500px at 85% 0%,rgba(244,196,48,.10),transparent 60%),linear-gradient(180deg,#123d24 0%,#0e2f1c 100%)}
+@media (prefers-color-scheme:dark){body.bg-rich .work{background:radial-gradient(900px 500px at 85% 0%,rgba(244,196,48,.07),transparent 60%),linear-gradient(180deg,#0f2a19 0%,#09170f 100%)}}
+/* tarjetas con más profundidad y un filo de luz arriba */
+body.bg-rich .svc,body.bg-rich .panel,body.bg-rich .plan{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 2px rgba(18,26,20,.06),0 18px 40px -22px rgba(18,61,36,.38);transition:transform .18s,box-shadow .18s}
+body.bg-rich .svc:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px rgba(18,26,20,.06),0 26px 50px -24px rgba(18,61,36,.5)}
+@media (prefers-color-scheme:dark){body.bg-rich .svc,body.bg-rich .panel,body.bg-rich .plan{background:linear-gradient(180deg,#18231b,#131b15);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 44px -24px #000}
+  body.bg-rich .svc.hl{background:linear-gradient(180deg,#1d2a1a,#141c15)}}
+@media (prefers-reduced-motion:reduce){body.bg-rich .svc:hover{transform:none}}
