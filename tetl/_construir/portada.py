@@ -94,6 +94,11 @@ css = '''<style>
 .ding .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
 .ding h2{margin-top:16px;max-width:15ch}
 .ding .lead{color:var(--ink-2);margin-top:24px;max-width:46ch;font-size:clamp(17px,1.4vw,19px)}
+.ding-usos{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;max-width:52ch}
+.ding-usos li{display:grid;grid-template-columns:92px 1fr;gap:12px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.ding-usos b{color:var(--copper);font-weight:600}
+.ding-usos span{color:var(--ink-2)}
+.ding-no{margin-top:14px;color:var(--ink-2);font-size:14px;max-width:52ch}
 .ding-ej{margin-top:32px;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,28px)}
 .ding-ej h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .ding-ej ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:15px}
@@ -601,7 +606,14 @@ body = f'''
     <div class="rv">
       <span class="label">Hecho por Tetl</span>
       <h2>Ding: la mejor combinación, demostrada.</h2>
-      <p class="lead">Ding es nuestro optimizador propio. Elige la mejor combinación cuando hay un límite: campañas con un presupuesto, trabajos en un día, productos en un pedido. Además de darte la respuesta, demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.</p>
+      <p class="lead">Ding es nuestro optimizador propio. Responde una pregunta: <b>si no te alcanza para todo, ¿qué escoges?</b> Le das tus opciones, lo que cuesta cada una, lo que te deja y tu límite. Ding te dice qué combinación deja más y demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.</p>
+      <ul class="ding-usos">
+        <li><b>Presupuesto</b><span>Qué campañas pagar con el dinero del mes.</span></li>
+        <li><b>Horas</b><span>Qué horarios y zonas trabajar con las horas que tienes, contando bonos.</span></li>
+        <li><b>Trabajos</b><span>Qué servicios aceptar en un día para sacar más.</span></li>
+        <li><b>Espacio</b><span>Qué productos meter en un pedido o una camioneta.</span></li>
+      </ul>
+      <p class="ding-no">Ding no traza rutas en el mapa ni reparte a todo tu equipo; para eso usamos otras herramientas.</p>
       <div class="ding-ej">
         <h3>Ejemplo: repartir $18,000 MXN entre 10 campañas</h3>
         <ul>

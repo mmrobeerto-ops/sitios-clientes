@@ -776,3 +776,23 @@ EN.update({
     "¿Me cambian el horario a 8 a 6?": "Can you change my hours to 8 to 6?",
     "¿Quién corta el pasto cerca de Salem?": "Who mows lawns near Salem?",
 })
+EN.update({
+    "Qué escoger cuando no alcanza para todo": "What to pick when you can't afford it all",
+    "Nuestro optimizador propio. Le das una lista de opciones, lo que cuesta cada una (dinero, horas o espacio), lo que te deja, y tu límite. Ding escoge la combinación que más te deja sin pasarte, y demuestra que no hay una mejor. Sirve para repartir presupuesto entre campañas, elegir qué horarios y zonas trabajar con las horas que tienes, o qué trabajos aceptar en un día.": "Our own optimizer. You give it a list of options, what each one costs (money, hours or space), what it brings in, and your limit. Ding picks the combination that brings in the most without going over, and proves there is no better one. Use it to split a budget across campaigns, choose which hours and areas to work with the time you have, or which jobs to take in a day.",
+    "Horarios y zonas": "Hours and areas",
+    "Trabajos del día": "Jobs of the day",
+    "Plan por WhatsApp": "Plan by WhatsApp",
+    "Ding es nuestro optimizador propio. Responde una pregunta:": "Ding is our own optimizer. It answers one question:",
+    "si no te alcanza para todo, ¿qué escoges?": "if you can't afford everything, what do you pick?",
+    "Le das tus opciones, lo que cuesta cada una, lo que te deja y tu límite. Ding te dice qué combinación deja más y demuestra que no existe una mejor. Si no lo puede demostrar, te dice cuánto podría faltar como máximo.": "You give it your options, what each one costs, what it brings in and your limit. Ding tells you which combination brings in the most and proves no better one exists. If it can't prove it, it tells you the most that could be missing.",
+    "Presupuesto": "Budget",
+    "Qué campañas pagar con el dinero del mes.": "Which campaigns to pay for with this month's money.",
+    "Horas": "Hours",
+    "Qué horarios y zonas trabajar con las horas que tienes, contando bonos.": "Which hours and areas to work with the time you have, bonuses included.",
+    "Trabajos": "Jobs",
+    "Qué servicios aceptar en un día para sacar más.": "Which jobs to take in a day to earn the most.",
+    "Espacio": "Space",
+    "Qué productos meter en un pedido o una camioneta.": "Which products to fit in an order or a van.",
+    "Ding no traza rutas en el mapa ni reparte a todo tu equipo; para eso usamos otras herramientas.": "Ding doesn't draw routes on a map or schedule your whole team; we use other tools for that.",
+    "Ding, nuestro optimizador, aplicado a tu negocio: presupuesto, horas de trabajo, servicios o pedidos, con la mejor combinación demostrada.": "Ding, our optimizer, applied to your business: budget, work hours, jobs or orders, with the best combination proven.",
+})

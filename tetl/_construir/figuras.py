@@ -358,9 +358,9 @@ SERVICIOS = [
     ('tzanix', 'Alojamiento con TZANIX', 'Servidores propios, vigilados 24/7',
      'Tu página vive en nuestros propios servidores, no en un hosting compartido. TZANIX la vigila las 24 horas y frena los ataques antes de que lleguen.',
      ['Servidores propios', 'Protección 24/7', 'HTTPS', 'Dominio']),
-    ('ruta', 'Ding', 'Rutas, turnos y presupuesto, con la mejor combinación',
-     'Nuestro optimizador propio, para negocios con equipo en la calle o presupuesto que repartir: acomoda a tus conductores, cuadrillas o técnicos por zona y horario, o reparte tu dinero entre campañas, y te da la mejor combinación. Además de darte la respuesta, demuestra cuándo es la mejor posible.',
-     ['Conductores y cuadrillas', 'Zonas y horarios', 'Presupuesto por campaña', 'Óptimo demostrado', 'Plan diario por WhatsApp']),
+    ('ruta', 'Ding', 'Qué escoger cuando no alcanza para todo',
+     'Nuestro optimizador propio. Le das una lista de opciones, lo que cuesta cada una (dinero, horas o espacio), lo que te deja, y tu límite. Ding escoge la combinación que más te deja sin pasarte, y demuestra que no hay una mejor. Sirve para repartir presupuesto entre campañas, elegir qué horarios y zonas trabajar con las horas que tienes, o qué trabajos aceptar en un día.',
+     ['Presupuesto por campaña', 'Horarios y zonas', 'Trabajos del día', 'Óptimo demostrado', 'Plan por WhatsApp']),
 ]
 FIG = {'web': web_real, 'admin': admin_real, 'tzanix': tzanix_real, 'ads': ads_real, 'ia': ia_real, 'ruta': ruta, 'crm': crm_real, 'aeo': aeo_real, 'reporte': reporte_real}
 

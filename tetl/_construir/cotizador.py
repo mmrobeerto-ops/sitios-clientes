@@ -20,7 +20,7 @@ GRUPOS = [
         ("tab", "Tablero de seguimiento", "Cada prospecto de la página, WhatsApp o anuncios, con su estado.", 5950, 380, "p"),
         ("idioma", "Segundo idioma", "Toda la página en inglés y español.", 2100, 125, ""),
         ("marca", "Identidad de marca", "Logotipo, colores y tipografía.", 5100, 330, ""),
-        ("opt", "Ding a la medida", "Ding, nuestro optimizador, aplicado a tu negocio: rutas, turnos, inventario o presupuesto, con la mejor combinación demostrada.", 0, 0, "q"),
+        ("opt", "Ding a la medida", "Ding, nuestro optimizador, aplicado a tu negocio: presupuesto, horas de trabajo, servicios o pedidos, con la mejor combinación demostrada.", 0, 0, "q"),
     ]),
     ("plan", "radio", "Plan mensual", [
         ("", "Sin plan", "Solo el proyecto.", 0, 0, ""),
