@@ -7,6 +7,7 @@ No usa el motor de `app/`: es HTML estático.
 |---|---|
 | `tetl/sitio/` | **Lo que se publica**: páginas, `en/` (inglés), imágenes, video del showreel, `marca/` (logo, íconos, guía) |
 | `tetl/_construir/` | Scripts que **generan** las páginas. Si cambias un texto, cámbialo aquí y regenera (ver su README) |
+| `tetl/campana-2027/` | **Campaña de publicidad 2027** para conseguir clientes nuevos: plan, imágenes y videos (no se publica en la página) |
 
 Regenerar todo después de un cambio de texto:
 

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Piezas de la campaña Tetl 2027. imagenes.js abre esta página con ?p=<pieza>&f=<formato> y toma la captura. -->
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--carbon:#1A1817;--carbon2:#232120;--marfil:#F1EAE3;--gris:#A79E96;--oro:#D2A083;--cobre:#C8957A;--papel:#EFE9E2}
+html,body{background:var(--carbon);font-family:"Inter Tight",system-ui,sans-serif;color:var(--marfil)}
+#lienzo{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 85% 0%,#3A2C24 0,var(--carbon) 55%);}
+.f-cuadro{width:1080px;height:1080px}.f-feed{width:1080px;height:1350px}.f-historia{width:1080px;height:1920px}
+.pad{position:absolute;inset:0;padding:84px 80px;display:flex;flex-direction:column}
+.f-historia .pad{padding:260px 84px 380px}  /* zonas libres de Reels/Historias */
+.marca{display:flex;align-items:center;gap:18px;height:56px}
+.marca svg{height:56px;width:auto}
+.f-historia .marca{position:absolute;top:110px;left:84px}
+.chip{display:inline-block;align-self:flex-start;border:1.5px solid var(--cobre);color:var(--oro);border-radius:99px;padding:10px 22px;font-size:26px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-family:Fraunces,serif;font-weight:500;letter-spacing:-.02em;line-height:1.02;font-size:92px;margin-top:34px;
+   background:linear-gradient(180deg,#F7E4D6 0%,#E2B79C 55%,#B57C63 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-cuadro h1{font-size:80px}
+p.sub{font-size:36px;line-height:1.32;color:var(--marfil);opacity:.88;margin-top:28px;max-width:30ch}
+.f-cuadro p.sub{font-size:32px}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.btn{background:linear-gradient(90deg,#F2D6C1,#D6A487 55%,#A9705A);color:#1A1817;font-weight:700;font-size:34px;border-radius:99px;padding:24px 40px}
+.url{font-size:30px;color:var(--gris);letter-spacing:.02em}
+.obj{position:absolute;mix-blend-mode:lighten;pointer-events:none}
+.tel{position:absolute;border-radius:46px;background:#0B0A0A;padding:12px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8),0 0 0 2px #3A332E}
+.tel img{display:block;width:100%;border-radius:36px}
+ul.lista{list-style:none;margin-top:40px;display:grid;gap:22px}
+ul.lista li{font-size:36px;display:flex;gap:20px;align-items:flex-start;line-height:1.25}
+ul.lista li b{flex:0 0 46px;height:46px;border-radius:50%;background:var(--carbon2);border:1.5px solid var(--cobre);color:var(--oro);display:grid;place-items:center;font-size:24px}
+.burbuja{position:absolute;font-size:30px;line-height:1.3;padding:20px 26px;border-radius:24px;max-width:600px}
+.burbuja.in{background:#2A2624;color:var(--marfil);border-top-left-radius:6px}
+.burbuja.out{background:#D6A487;color:#1A1817;border-top-right-radius:6px}
+.hora{display:block;font-size:20px;opacity:.6;margin-top:6px}
+</style></head>
+<body><div id="lienzo"><div class="pad" id="pad"></div></div>
+<script>
+const q = new URLSearchParams(location.search), P = q.get('p') || 'diagnostico', F = q.get('f') || 'feed';
+const L = document.getElementById('lienzo'), pad = document.getElementById('pad');
+L.className = 'f-' + F;
+const H = { cuadro: 1080, feed: 1350, historia: 1920 }[F];
+const marca = window.LOGO || '';
+const pie = (btn) => `<div class="cta"><span class="btn">${btn}</span><span class="url">tetldigital.com</span></div>`;
+const img = (src, css, cls = 'obj') => `<img class="${cls}" src="${src}" style="${css}">`;
+const tel = (src, css) => `<div class="tel" style="${css}"><img src="${src}"></div>`;
+const I = '../../sitio/img/';
+
+const PIEZAS = {
+  // 1 · Gancho: dolor del dueño
+  diagnostico: () => ({
+    html: `<div class="marca">${marca}</div>
+      <span class="chip" style="margin-top:${F === 'historia' ? 40 : 70}px">Diagnóstico gratis</span>
+      <h1>¿Cuántos clientes se te van por no contestar a tiempo?</h1>
+      <p class="sub">Revisamos tu página, tu ficha de Google y cómo te contactan. Te decimos qué te está costando clientes y qué arreglar primero.</p>
+      ${pie('Pide tu diagnóstico')}`,
+    extra: img(I + 'objetos/campanas.webp', `width:${F === 'cuadro' ? 360 : 460}px;right:-40px;top:${F === 'historia' ? 1060 : F === 'feed' ? 760 : 560}px;opacity:.95`)
+  }),
+  // 2 · Prueba: caso real Big's Lawn
+  bigs: () => ({
+    html: `<div class="marca">${marca}</div>
+      <span class="chip" style="margin-top:${F === 'historia' ? 40 : 70}px">Caso real · Oregon</span>
+      <h1 style="max-width:${F === 'historia' ? 'none' : F === 'feed' ? '480px' : '560px'}">Su página ahora cotiza sola.</h1>
+      <p class="sub" style="max-width:${F === 'historia' ? '30ch' : '17ch'}">Big's Lawn Service: sitio bilingüe con precio estimado al instante y reservas en línea.</p>
+      ${pie('Quiero una así')}`,
+    extra: F === 'historia'
+      ? tel(I + 'bigs/estimador.webp', 'width:470px;left:84px;top:930px;transform:rotate(-4deg)') + tel(I + 'bigs/movil.webp', 'width:430px;right:84px;top:1000px;transform:rotate(5deg)')
+      : tel(I + 'bigs/estimador.webp', `width:${F === 'cuadro' ? 290 : 400}px;right:70px;top:${F === 'cuadro' ? 200 : 300}px;transform:rotate(4deg)`)
+  }),
+  // 3 · Producto: agente de IA que contesta de noche
+  agente: () => ({
+    html: `<div class="marca">${marca}</div>
+      <span class="chip" style="margin-top:${F === 'historia' ? 40 : 70}px">Agente de IA</span>
+      <h1>Contesta, cotiza y agenda mientras duermes.</h1>
+      <div id="chat" style="position:relative;flex:1"></div>
+      ${pie('Ver la demo')}`,
+    extra: '',
+    despues: () => {
+      const c = document.getElementById('chat'), y0 = F === 'cuadro' ? 30 : F === 'historia' ? 90 : 50, g = F === 'cuadro' ? 120 : F === 'historia' ? 220 : 150;
+      c.innerHTML = `<div class="burbuja in" style="left:0;top:${y0}px">¿Cuánto cuesta el servicio y tienen lugar el sábado?<span class="hora">11:42 p. m.</span></div>
+        <div class="burbuja out" style="right:0;top:${y0 + g}px">¡Hola! Desde $40. El sábado tengo 9:00 o 11:30. ¿Cuál te aparto?<span class="hora">11:42 p. m. · Agente</span></div>
+        ${F === 'cuadro' ? '' : `<div class="burbuja in" style="left:0;top:${y0 + 2 * g + 20}px">9:00 porfa 🙌<span class="hora">11:43 p. m.</span></div>`}`;
+    }
+  }),
+  // 4 · Oferta del sistema: Atraer · Atender · Medir
+  sistema: () => ({
+    html: `<div class="marca">${marca}</div>
+      <span class="chip" style="margin-top:${F === 'historia' ? 40 : 70}px">2027 · Tijuana y EE. UU.</span>
+      <h1>No vendemos una página. Te traemos clientes.</h1>
+      <ul class="lista">
+        <li><b>1</b><span><strong>Atraer:</strong> página, anuncios y aparecer en Google y en la IA.</span></li>
+        <li><b>2</b><span><strong>Atender:</strong> agente de IA en WhatsApp y seguimiento.</span></li>
+        <li><b>3</b><span><strong>Medir:</strong> reporte mensual con lo que entró.</span></li>
+      </ul>
+      ${pie('Empieza gratis')}`,
+    extra: F === 'cuadro' ? '' : img(I + 'objetos/web.webp', `width:${F === 'historia' ? 400 : 340}px;right:${F === 'historia' ? 340 : 60}px;top:${F === 'historia' ? 900 : 820}px;opacity:.95`)
+  }),
+  // 5 · Referidos: Recomienda y gana
+  referidos: () => ({
+    html: `<div class="marca">${marca}</div>
+      <span class="chip" style="margin-top:${F === 'historia' ? 40 : 70}px">Recomienda y gana</span>
+      <h1>Un mes gratis por cada negocio que nos recomiendes.</h1>
+      <p class="sub">¿Conoces a alguien que pierde clientes por no tener página o no contestar? Pásale nuestro contacto.</p>
+      ${pie('Recomendar')}`,
+    extra: img(I + 'objetos/ia.webp', `width:${F === 'cuadro' ? 320 : 420}px;right:-20px;top:${F === 'historia' ? 1050 : F === 'feed' ? 780 : 600}px`)
+  }),
+  // 6 · Seguridad / diferenciador: TZANIX
+  tzanix: () => ({
+    html: `<div class="marca">${marca}</div>
+      <span class="chip" style="margin-top:${F === 'historia' ? 40 : 70}px">Protegido por TZANIX</span>
+      <h1>Tu página, rápida y blindada contra ataques.</h1>
+      <p class="sub">Servidores propios, HTTPS y protección TZANIX incluida en cada sitio que entregamos.</p>
+      ${pie('Revisa tu sitio gratis')}`,
+    extra: img(I + 'objetos/servidores.webp', `width:${F === 'cuadro' ? 330 : 440}px;right:-10px;top:${F === 'historia' ? 1040 : F === 'feed' ? 760 : 580}px`)
+  }),
+};
+
+const d = PIEZAS[P]();
+pad.innerHTML = d.html;
+L.insertAdjacentHTML('beforeend', d.extra);
+if (d.despues) d.despues();
+window.LISTO = true;
+</script></body></html>

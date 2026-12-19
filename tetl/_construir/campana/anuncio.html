@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Anuncios verticales de la campaña Tetl 2027 (1080×1920). videos.js abre ?a=<anuncio> y llama window.render(t) cuadro por cuadro. -->
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1A1817;font-family:"Inter Tight",system-ui,sans-serif;color:#F1EAE3}
+#fondo{position:absolute;inset:0;background:radial-gradient(120% 70% at 80% 0%,#3A2C24 0,#1A1817 60%)}
+.e{position:absolute;opacity:0;will-change:transform,opacity}
+.t{font-family:Fraunces,serif;font-weight:500;letter-spacing:-.02em;line-height:1.04;font-size:104px;left:84px;right:84px;
+   background:linear-gradient(180deg,#F7E4D6 0%,#E2B79C 55%,#B57C63 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s{font-size:44px;line-height:1.3;left:84px;right:120px;color:#F1EAE3}
+.chip{left:84px;border:2px solid #C8957A;color:#D2A083;border-radius:99px;padding:12px 26px;font-size:30px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.b{font-size:38px;line-height:1.3;padding:24px 30px;border-radius:28px;max-width:760px}
+.b.in{left:84px;background:#2A2624;border-top-left-radius:6px}
+.b.out{right:120px;background:#D6A487;color:#1A1817;border-top-right-radius:6px}
+.b small{display:block;font-size:24px;opacity:.6;margin-top:8px}
+.tel{border-radius:60px;background:#0B0A0A;padding:16px;box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 2px #3A332E;overflow:hidden}
+.tel .scr{border-radius:46px;overflow:hidden;position:relative;width:100%;height:100%}
+.tel img{display:block;width:100%;position:absolute;left:0;top:0}
+.obj{mix-blend-mode:lighten}
+.logo svg{width:100%;height:auto;display:block}
+.btn{left:50%;background:linear-gradient(90deg,#F2D6C1,#D6A487 55%,#A9705A);color:#1A1817;font-weight:700;font-size:46px;border-radius:99px;padding:30px 56px;white-space:nowrap}
+.url{left:0;right:0;text-align:center;font-size:40px;color:#A79E96;letter-spacing:.03em}
+.paso{left:84px;right:120px;display:flex;align-items:center;gap:34px}
+.paso img{width:230px;height:230px;mix-blend-mode:lighten;flex:none}
+.paso h3{font-family:Fraunces,serif;font-weight:500;font-size:76px;color:#E2B79C}
+.paso p{font-size:38px;line-height:1.28;margin-top:6px}
+.marca-mini{top:110px;left:84px;width:220px}
+</style></head>
+<body><div id="fondo"></div><div id="esc"></div>
+<script>
+const A = new URLSearchParams(location.search).get('a') || 'noche';
+const LOGO = window.LOGO || '', I = '../../sitio/img/';
+const esc = document.getElementById('esc');
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - cl(x), 3);
+// aparece en [a, a+d], se va en [z, z+d]: devuelve 0..1
+const vis = (t, a, z = 1e9, d = .45) => ease((t - a) / d) * (1 - ease((t - z) / d));
+
+// Cierre común: logo + botón + dirección (últimos 4 s)
+const CIERRE = (btn) => `<div class="e logo" id="cl" style="left:190px;width:700px;top:700px">${LOGO}</div>
+  <div class="e btn" id="cb" style="top:1020px">${btn}</div>
+  <div class="e url" id="cu" style="top:1200px">tetldigital.com</div>`;
+const cierre = (t, a) => {
+  set('cl', vis(t, a), 30); set('cb', vis(t, a + .3), 30, 'translateX(-50%)'); set('cu', vis(t, a + .5), 20);
+};
+function set(id, v, dy = 40, extra = '') {
+  const el = document.getElementById(id); if (!el) return;
+  el.style.opacity = v; el.style.transform = `${extra} translateY(${(1 - v) * dy}px)`;
+}
+const mini = `<div class="e logo marca-mini" id="mm">${LOGO}</div>`;
+
+const ANUNCIOS = {
+  // 1 · "Son las 11:42 p. m." → el agente contesta → diagnóstico gratis
+  noche: {
+    dur: 16,
+    html: mini + `
+      <div class="e t" id="g1" style="top:330px">Son las 11:42 p. m.</div>
+      <div class="e s" id="g2" style="top:500px;font-size:52px">Un cliente te escribe. ¿Quién le contesta?</div>
+      <div class="e b in" id="b1" style="top:760px">Hola, ¿cuánto cuesta y tienen lugar el sábado?<small>11:42 p. m.</small></div>
+      <div class="e b out" id="b2" style="top:980px">¡Hola! Desde $40. El sábado tengo 9:00 o 11:30. ¿Cuál te aparto?<small>11:42 p. m. · Agente de IA</small></div>
+      <div class="e b in" id="b3" style="top:1220px">9:00 porfa 🙌<small>11:43 p. m.</small></div>
+      <div class="e t" id="m1" style="top:500px">Tu agente de IA contesta, cotiza y agenda.</div>
+      <div class="e s" id="m2" style="top:880px">Tú solo ves la cita en tu teléfono en la mañana.</div>
+      <div class="e chip" id="m3" style="top:1080px">Diagnóstico gratis</div>
+      ${CIERRE('Pide tu diagnóstico')}`,
+    render(t) {
+      set('mm', vis(t, .2, 11.6));
+      set('g1', vis(t, .1, 6.2)); set('g2', vis(t, .9, 6.2));
+      set('b1', vis(t, 2.0, 6.2)); set('b2', vis(t, 3.4, 6.2)); set('b3', vis(t, 4.9, 6.2));
+      set('m1', vis(t, 6.7, 11.6)); set('m2', vis(t, 7.6, 11.6)); set('m3', vis(t, 8.6, 11.6));
+      cierre(t, 12.1);
+    }
+  },
+  // 2 · Caso real Big's Lawn: la página que cotiza sola
+  caso: {
+    dur: 16,
+    html: mini + `
+      <div class="e chip" id="c0" style="top:300px">Caso real · Oregon</div>
+      <div class="e t" id="c1" style="top:390px">Su página ahora cotiza sola.</div>
+      <div class="e tel" id="p1" style="left:250px;top:720px;width:580px;height:1060px"><div class="scr"><img id="p1i" src="${I}bigs/movil-largo.webp"></div></div>
+      <div class="e tel" id="p2" style="left:250px;top:720px;width:580px;height:1060px"><div class="scr"><img src="${I}bigs/estimador.webp"></div></div>
+      <div class="e s" id="c2" style="top:640px;font-size:40px;color:#D2A083">Bilingüe · precio al instante · reservas en línea</div>
+      ${CIERRE('Quiero una así')}`,
+    render(t) {
+      set('mm', vis(t, .2, 11.6));
+      set('c0', vis(t, .1, 11.6)); set('c1', vis(t, .4, 11.6));
+      set('p1', vis(t, 1.2, 6.4), 120);
+      document.getElementById('p1i').style.transform = `translateY(${-ease((t - 2) / 4.2) * (580 / 600 * 2384 - 1028)}px)`;
+      set('p2', vis(t, 6.6, 11.6), 120);
+      set('c2', vis(t, 7.2, 11.6));
+      cierre(t, 12.1);
+    }
+  },
+  // 3 · El sistema: Atraer · Atender · Medir
+  sistema: {
+    dur: 16,
+    html: mini + `
+      <div class="e t" id="s1" style="top:330px">No vendemos una página.</div>
+      <div class="e t" id="s2" style="top:560px">Te traemos clientes.</div>
+      <div class="e paso" id="a1" style="top:800px"><img src="${I}objetos/campanas.webp"><div><h3>Atraer</h3><p>Página, anuncios y aparecer en Google y en la IA.</p></div></div>
+      <div class="e paso" id="a2" style="top:1080px"><img src="${I}objetos/ia.webp"><div><h3>Atender</h3><p>Agente de IA en WhatsApp que no deja a nadie esperando.</p></div></div>
+      <div class="e paso" id="a3" style="top:1360px"><img src="${I}objetos/web.webp"><div><h3>Medir</h3><p>Reporte mensual con lo que entró.</p></div></div>
+      ${CIERRE('Empieza gratis')}`,
+    render(t) {
+      set('mm', vis(t, .2, 11.6));
+      set('s1', vis(t, .1, 11.6)); set('s2', vis(t, 1.2, 11.6));
+      set('a1', vis(t, 3.0, 11.6), 60); set('a2', vis(t, 5.0, 11.6), 60); set('a3', vis(t, 7.0, 11.6), 60);
+      cierre(t, 12.1);
+    }
+  },
+};
+
+const AN = ANUNCIOS[A];
+esc.innerHTML = AN.html;
+window.DUR = AN.dur;
+window.render = t => AN.render(t);
+window.render(0);
+window.LISTO = true;
+</script></body></html>

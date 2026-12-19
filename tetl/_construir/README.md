@@ -12,6 +12,7 @@ Las páginas `tetl/sitio/index.html`, `tetl/sitio/casos/*.html` y `tetl/sitio/en
 | `brand2.json` | Trazos del logo (símbolo y palabra TETL) |
 | `tetl/sitio/video/tetl-showreel*` | **El showreel de la portada**: video editado a partir del render de marca (dic 2026). No se genera con scripts: si se cambia, reemplaza los 4 archivos (mp4 completo y mp4/webm ligeros, todos con audio, y póster). El video fuente trae una línea verde en el borde derecho (x=1900): recortar con `crop=1872:1053:22:12` |
 | `showreel/reel.html` + `render.js` | El showreel animado anterior (ya no se usa en la portada): `node tetl/_construir/showreel/render.js es` genera `tetl-animado*` en `tetl/sitio/video/` |
+| `campana/` | Imágenes (`imagenes.js` + `piezas.html`) y videos verticales (`videos.js` + `anuncio.html`) de la campaña 2027 → `tetl/campana-2027/` |
 | `showreel/objetos.html` + `objetos.js` | Los objetos 3D de los servicios: `node tetl/_construir/showreel/objetos.js` → `tetl/sitio/img/objetos/` |
 
 Para regenerar todo:
