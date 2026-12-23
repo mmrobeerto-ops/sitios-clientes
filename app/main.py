@@ -571,7 +571,12 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
                                     "promo_text", "payments_text", "top_bar_text", "rating_text", "owner_name", "about_long",
                                     "google_rating", "google_review_count", "google_maps_url", "meta_pixel_id",
                                     "legal_name", "license_text", "est_default_package", "work_first",
-                                    "hero_text_cta", "bg_style")}
+                                    "hero_text_cta", "bg_style", "why_title", "local_title", "local_text")}
+        public["why_items"] = [{"title": a.strip(), "text": b.strip()} for a, _, b in
+                               (l.partition("|") for l in s.get("why_items", "").splitlines()) if a.strip()]
+        public["local_items"] = [l.strip() for l in s.get("local_items", "").splitlines() if l.strip()]
+        for k in ("why", "local", "cta"):
+            public[f"{k}_url"] = f"/media/{s[k + '_src']}" if s.get(k + "_src") else ""
         public["about_values"] = [v.strip() for v in s.get("about_values", "").split("|") if v.strip()]
         try:
             public["content_es"] = json.loads(s.get("content_es") or "{}")
@@ -1111,7 +1116,9 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
 
     # imágenes del sitio: logo, foto de fondo de la portada y foto del encabezado del panel
     SITE_IMAGES = {"logo": ("logo_src", 5), "logo_dark": ("logo_dark_src", 5), "hero": ("hero_src", 12), "banner": ("banner_src", 12),
-                   "hero_video": ("hero_video_src", 20)}
+                   "hero_video": ("hero_video_src", 20),
+                   "why": ("why_src", 12), "local": ("local_src", 12), "cta": ("cta_src", 12)}
+    SECTION_IMAGES = {"why", "local", "cta"}
 
     async def save_site_image(kind: str, file: UploadFile):
         key, max_mb = SITE_IMAGES[kind]
@@ -1155,6 +1162,19 @@ def create_app(db_path: str | None = None, upload_dir: Path | None = None) -> Fa
     @app.delete("/api/admin/logo-dark", dependencies=admin)
     def delete_logo_dark():
         return remove_site_image("logo_dark")
+
+    # fotos de secciones de la portada: why (por qué elegirnos), local (conocimiento local), cta (banda final)
+    @app.post("/api/admin/site-image/{kind}", dependencies=admin)
+    async def upload_section_image(kind: str, file: UploadFile = File(...)):
+        if kind not in SECTION_IMAGES:
+            raise HTTPException(404, "Unknown image")
+        return await save_site_image(kind, file)
+
+    @app.delete("/api/admin/site-image/{kind}", dependencies=admin)
+    def delete_section_image(kind: str):
+        if kind not in SECTION_IMAGES:
+            raise HTTPException(404, "Unknown image")
+        return remove_site_image(kind)
 
     @app.post("/api/admin/hero", dependencies=admin)
     async def upload_hero(file: UploadFile = File(...)):

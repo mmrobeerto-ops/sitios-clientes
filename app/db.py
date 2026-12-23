@@ -195,6 +195,14 @@ DEFAULT_SETTINGS = {
     "hero_video_src": "",
     "est_default_package": "",  # slug del servicio con que abre la calculadora (p. ej. leaf-cleanup en otoño). Vacío = el destacado
     "work_first": "0",          # "1" = la galería de antes/después va antes de Servicios
+    "why_title": "",           # sección "Por qué elegirnos" (vacía = no aparece)
+    "why_items": "",           # una razón por línea: Título | texto
+    "why_src": "",             # foto de esa sección (se sube desde el panel)
+    "local_title": "",         # banda de conocimiento local (vacía = no aparece)
+    "local_text": "",
+    "local_items": "",         # un punto por línea
+    "local_src": "",
+    "cta_src": "",             # foto de fondo de la banda final "¿Necesita ayuda?" (vacía = amarilla lisa)
     "bg_style": "",            # "rich" = fondo con luces suaves, textura de hojas y tarjetas con más profundidad
     "hero_text_cta": "1",       # "1" = debajo de los botones de la portada: "¿Prefiere escribir? Escríbanos al …"
     "agent_on": "1",           # agente de WhatsApp encendido (solo contesta si el servidor tiene sus claves)

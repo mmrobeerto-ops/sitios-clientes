@@ -66,6 +66,19 @@
   <div class="gallery" id="gallery"></div>
 </div></section>
 
+<section id="why" hidden><div class="wrap why">
+  <figure class="why-media" id="why-media"><img id="why-img" alt="" loading="lazy"><figcaption class="why-badge" id="why-badge"></figcaption></figure>
+  <div><div class="eyebrow">Why choose us</div><h2 class="cond why-h" id="why-title"></h2>
+    <div class="why-grid" id="why-grid"></div>
+    <div class="ctas" style="margin-top:24px"><a class="btn sun" href="#book">Get my free estimate</a><a class="btn line" data-tel hidden><svg class="ico"><use href="#i-phone"/></svg>Call <span data-s="phone_display"></span></a></div></div>
+</div></section>
+
+<section id="local" class="local" hidden><div class="wrap local-in">
+  <div><div class="eyebrow">Local know-how</div><h2 class="cond local-h" id="local-title"></h2><p class="local-p" id="local-text"></p>
+    <ul class="local-list" id="local-list"></ul></div>
+  <div class="local-media" id="local-media"><img id="local-img" alt="" loading="lazy"></div>
+</div></section>
+
 <section id="about" class="alt"><div class="wrap about">
   <div><div class="eyebrow">About us</div><h2 class="cond" style="font-size:clamp(40px,5.4vw,64px);text-transform:uppercase;margin:6px 0 14px">Meet <span data-s="business_name"></span></h2>
     <p id="about-long"></p><p id="owner" style="font-weight:700"></p></div>
@@ -141,7 +154,7 @@
   <div id="faq"><div class="eyebrow">FAQ</div><h2 class="cond" style="font-size:44px;text-transform:uppercase;margin:6px 0 14px">Common questions</h2><div id="faq-list"></div></div>
 </div></section>
 
-<div class="cta-band"><div class="wrap"><h2>Need help with your yard?</h2>
+<div class="cta-band" id="cta-band"><div class="wrap"><h2>Need help with your yard?</h2>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#book">Request a free estimate</a><a class="btn line" data-tel hidden><svg class="ico"><use href="#i-phone"/></svg><span data-s="phone_display"></span></a></div></div></div>
 </main>
 
@@ -193,6 +206,23 @@ function renderStatic() {
   if (s.hero_text_cta !== "0" && s.tel_link && s.sms_link) { $("[data-hero-sms]").href = s.sms_link; $("#hero-text").hidden = false; }
   // galería de antes/después antes de los servicios
   if (s.work_first === "1") $("#services").before($("#work"));
+  // por qué elegirnos: va justo después del antes/después
+  if (s.why_title && s.why_items.length) {
+    $("#why").hidden = false; $("#work").after($("#why"));
+    $("#why-title").textContent = s.why_title;
+    $("#why-grid").innerHTML = s.why_items.map((w, i) => `<div class="why-item"><span class="why-n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(w.title)}</b>${w.text ? `<p>${esc(w.text)}</p>` : ""}</div></div>`).join("");
+    if (s.why_url) { $("#why-img").src = s.why_url; $("#why-img").alt = s.why_title; } else $("#why-media").hidden = true;
+    $("#why-badge").innerHTML = rate >= 4.5 ? `<span class="stars">★★★★★</span><b>${rate.toFixed(1)}</b><span>${nrev ? `${nrev} Google review${nrev === 1 ? "" : "s"}` : "on Google"}</span>` : "";
+    if (!$("#why-badge").innerHTML) $("#why-badge").hidden = true;
+  } else $("#why").remove();
+  // conocimiento local: antes de "Nosotros"
+  if (s.local_title) {
+    $("#local").hidden = false; $("#local-title").textContent = s.local_title; $("#local-text").textContent = s.local_text || "";
+    $("#local-list").innerHTML = s.local_items.map(t => `<li><svg class="ico"><use href="#i-check"/></svg><span>${esc(t)}</span></li>`).join("");
+    if (s.local_url) $("#local-img").src = s.local_url; else { $("#local-media").remove(); $("#local").classList.add("no-photo"); }
+  } else $("#local").remove();
+  // banda final con foto de fondo
+  if (s.cta_url) { const c = $("#cta-band"); c.classList.add("has-photo"); c.style.setProperty("--cta-img", `url("${s.cta_url.replace(/"/g, "")}")`); }
   const c = [];
   if (s.phone_display) c.push(`<a href="${esc(s.tel_link)}">${esc(s.phone_display)}</a>`);
   if (s.sms_link) c.push(`<a href="${esc(s.sms_link)}">Text us</a>`);

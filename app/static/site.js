@@ -49,6 +49,7 @@ const PATTERNS = [
   [/^(\d+)\+ Google reviews$/, m => `Más de ${m[1]} reseñas en Google`],
   [/^Based on (\d+) Google reviews$/, m => `Según ${m[1]} reseñas en Google`],
   [/^(\d\.\d) on Google$/, m => `${m[1]} en Google`],
+  [/^(\d+) Google reviews?$/, m => `${m[1]} ${m[1] === "1" ? "reseña" : "reseñas"} en Google`],
   [/^(\d\.\d) · (\d+) Google reviews?$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "reseña" : "reseñas"} en Google`],
   [/^📷 We got your (\d+) photos?\.$/, m => m[1] === "1" ? "📷 Recibimos su foto." : `📷 Recibimos sus ${m[1]} fotos.`],
 ];

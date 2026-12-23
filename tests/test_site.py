@@ -359,3 +359,25 @@ def test_service_area_regions(client):
     assert s["area_regions"] == [{"name": "Greater Portland", "cities": ["Portland", "Beaverton"]},
                                  {"name": "Salem area", "cities": ["Salem", "Keizer"]}]
     assert s["map_query"] == "Salem, OR"
+
+
+def test_why_local_sections_and_dark_logo(client):
+    s = client.get("/api/site").json()["settings"]
+    assert s["why_items"] == [] and s["why_url"] == "" and s["logo_dark_url"] == ""
+    client.put("/api/admin/settings", headers=ADMIN, json={"why_title": "Why us", "why_items": "On time | We show up.\nInsured\n\n",
+                                                           "local_title": "Local", "local_items": "Moss\n Leaves \n"})
+    s = client.get("/api/site").json()["settings"]
+    assert s["why_items"] == [{"title": "On time", "text": "We show up."}, {"title": "Insured", "text": ""}]
+    assert s["local_items"] == ["Moss", "Leaves"] and s["why_title"] == "Why us"
+    assert client.post("/api/admin/site-image/why", files={"file": ("w.jpg", b"x", "image/jpeg")}).status_code == 401
+    assert client.post("/api/admin/site-image/logo", headers=ADMIN, files={"file": ("w.jpg", b"x", "image/jpeg")}).status_code == 404
+    for k in ("why", "local", "cta"):
+        u = client.post(f"/api/admin/site-image/{k}", headers=ADMIN, files={"file": (f"{k}.jpg", b"\xff\xd8x", "image/jpeg")}).json()[f"{k}_url"]
+        assert client.get("/api/site").json()["settings"][f"{k}_url"] == u and client.get(u).status_code == 200
+        client.delete(f"/api/admin/site-image/{k}", headers=ADMIN)
+        assert client.get(u).status_code == 404
+    # el logo claro solo se publica si también hay logo normal
+    client.post("/api/admin/logo-dark", headers=ADMIN, files={"file": ("d.png", b"\x89PNG", "image/png")})
+    assert client.get("/api/site").json()["settings"]["logo_dark_url"] == ""
+    client.post("/api/admin/logo", headers=ADMIN, files={"file": ("l.png", b"\x89PNG", "image/png")})
+    assert client.get("/api/site").json()["settings"]["logo_dark_url"].startswith("/media/logo_dark_")
